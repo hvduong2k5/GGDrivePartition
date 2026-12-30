@@ -1,0 +1,66 @@
+{
+  "id": "SRC-08",
+  "issue": 52,
+  "pull_request": 308,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/SRC-08.Tests.ps1 (actual issue-token live branch)",
+  "expected": "Fresh signed exact ordinary rclone-v1.76.1.tar.gz, bounded safe extraction into new isolated upstream/v1.76.1; preserve legitimate Unicode spelling, reject invalid UTF8, NFC/case aliases, traversal, link/special/ADS/device paths and collisions, unsigned/existing destination; exact expected digest and complete file/dir/byte counts, go.mod+registries present, protected fixture sentinel unchanged/no partials.",
+  "actual": "2026-12-30T11:13:08.3536480Z SRC-08 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "tested_head": "791d3a338ab3cab4b68d6475db8e16c877de78ed",
+  "task_commits": [
+    "a863c876f91cd56f13556d639602c8a8c8e66c68",
+    "791d3a338ab3cab4b68d6475db8e16c877de78ed"
+  ],
+  "tested_blob_shas": {
+    "scripts/components/src/SRC-08.go": "6f9fa1804fe92cb17ebf9a3e38a4ef81665fc912",
+    "scripts/components/src/SRC-08.ps1": "76a383f1aa4a5530dadd9e6fd29e04d526112419",
+    "tests/unit/SRC-08.Tests.ps1": "7703d08887b2401aa85a79307e229e77f6873b35"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52737845510",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52737845510/job/163223328006",
+  "artifact": {
+    "id": 18234224675,
+    "digest": "sha256:06093f17923d2e52707e63558a86b44b403f461cc20712e0af63e7c2ddd0d11b"
+  },
+  "observed": [
+    "2026-12-30T11:12:57.9361569Z FIXTURE SRC-08 PASS: parser bytes, legitimate Unicode spelling, unsafe Unicode/NFC alias and malicious archive controls, unsigned/existing destination rejection.",
+    "2026-12-30T11:13:07.2414792Z ACTUAL SRC-08 CHECKS: {\"status\":\"PASS\",\"stage\":\"complete\",\"diagnostic\":null,\"destinationMatches\":true,\"digestVerified\":true,\"files\":2850,\"directories\":562,\"bytes\":41878722,\"hasGoMod\":true,\"hasBackend\":true,\"hasCmd\":true,\"moduleMatches\":true,\"partialCount\":0,\"sentinelSafe\":true}",
+    "2026-12-30T11:13:07.2443187Z ACTUAL SRC-08 PASS: rclone-v1.76.1.tar.gz; signed SHA256 94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2; 2850 files, 562 directories, 41878722 bytes; go.mod/registries present; no partials.",
+    "2026-12-30T11:13:08.3199724Z PASS SRC-08: safe bounded tar extraction, malicious fixture and ownership/overwrite controls",
+    "2026-12-30T11:13:08.3536480Z SRC-08 : PASS : Exit code 0"
+  ],
+  "actualExtraction": {
+    "digest": "94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2",
+    "files": 2850,
+    "directories": 562,
+    "bytes": 41878722,
+    "checks": {
+      "status": "PASS",
+      "stage": "complete",
+      "diagnostic": null,
+      "destinationMatches": true,
+      "digestVerified": true,
+      "files": 2850,
+      "directories": 562,
+      "bytes": 41878722,
+      "hasGoMod": true,
+      "hasBackend": true,
+      "hasCmd": true,
+      "moduleMatches": true,
+      "partialCount": 0,
+      "sentinelSafe": true
+    }
+  },
+  "officialTreeComparison": {
+    "commit": "90b51bb9bccc1df9ab0edb9524b30345315ab00b",
+    "tree": "3846817327d4877fc605ce4b0af025c019532cd5",
+    "truncated": false,
+    "files": 2850,
+    "dirs": 562,
+    "totalBytes": 41878722,
+    "url": "https://api.github.com/repos/rclone/rclone/git/trees/3846817327d4877fc605ce4b0af025c019532cd5?recursive=1",
+    "countsAndTotalBytesMatch": true
+  },
+  "scope": "Actual verified official archive extracted into a new disposable Windows workspace with trusted local Go stdlib parser and bounded safe path handling. Counts/total bytes match untruncated Git tree for pinned release commit, not a separate per-file digest comparison. No upstream Rclone code compiled/executed, no user data modifications, no source overwrite."
+}

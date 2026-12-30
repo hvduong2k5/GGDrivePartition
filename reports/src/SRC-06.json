@@ -1,0 +1,27 @@
+{
+  "id": "SRC-06",
+  "issue": 50,
+  "status": "BLOCKED",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/SRC-06.Tests.ps1",
+  "expected": "Official exact release SHA256SUMS verified with full publisher fingerprint and SHA-2, source tar.gz digest from signed plaintext.",
+  "actual": {
+    "source": "https://downloads.rclone.org/v1.76.1/SHA256SUMS",
+    "key_source": "https://rclone.org/KEYS",
+    "expected_artifact": "rclone-v1.76.1.tar.gz",
+    "signature_verification": "GPG exit code 2; keyblock resource could not be resolved by Windows MSYS GPG; no accepted VALIDSIG and no authenticated digest",
+    "observed_claimed_signer": "FBF737ECE9F8AB18604BD2AC93935E02FF3B54FA (unverified signature packet metadata, not a verified signer)",
+    "unit_exit": 1
+  },
+  "reason": "Actual official downloads succeeded; GPG keyring home path is interpreted relative to the checkout by the MSYS Windows GPG build. No checksum can be trusted until GPG verifies the signature and its SHA-2 digest. Do not use unsigned/local expected hash or close issue.",
+  "tested_pr_head": "b0760c2ad8b736f8c09729ea82d680e193534a28",
+  "tested_blob_shas": {
+    "scripts/components/src/SRC-06.ps1": "865cc5c81ed82aff64d7490b0d753c98941a26e1",
+    "tests/unit/SRC-06.Tests.ps1": "e2d26c9b56100cd2ba63d6a18bddf1ed188277c1"
+  },
+  "runner": "GitHub Actions windows-latest",
+  "workflow_run": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52728917001",
+  "job": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52728917001/job/163193158707",
+  "artifact": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52728917001/artifacts/18231616887",
+  "artifact_name": "windows-unit-evidence-52728917001-1",
+  "scope": "No source archive changed, installed or executed; isolated temporary public GPG keyring only. Windows fixture assertions preceded live probe; acceptance failed closed."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ENV-05",
+  "status": "PASS",
+  "command": "pwsh -NoLogo -NoProfile -NonInteractive -File tests/unit/ENV-05.Tests.ps1",
+  "expected": "Free bytes >= 10737418240",
+  "actual": {
+    "AvailableBytes": 157853159424,
+    "FreeGiB": 147.01,
+    "RequiredBytes": 10737418240
+  },
+  "unit_test_result": "Exit code 0; real probe and negative-case assertions passed",
+  "tested_pr_head": "4dfd35c6949879c1ef7a21bb1e82ca75be20068b",
+  "source_blob": "7e4402bdab09fa0e0b5cafecd37b63d76561c613",
+  "test_blob": "455d9f3de7b162e9733605eb8cac9e4c3d280809",
+  "runner": "GitHub Actions windows-latest",
+  "workflow_run": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52719196598",
+  "job": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52719196598/job/163160393070",
+  "artifact": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52719196598/artifacts/18227661775",
+  "artifact_name": "windows-unit-evidence-52719196598-1",
+  "scope": "Ephemeral Windows CI runner only; does not describe a user's workstation."
+}

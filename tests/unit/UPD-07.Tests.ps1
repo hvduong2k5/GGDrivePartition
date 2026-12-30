@@ -21,16 +21,16 @@ try {
     $headRef=[Environment]::GetEnvironmentVariable('GITHUB_HEAD_REF')
     $runLive=$Live -or ($headRef -cmatch '\Abatch/[0-9]{8}(?:-[0-9]{3})+\z' -and $headRef -match '-222(?:-|$)')
     if ($runLive) {
-    $live=Get-RelevantOpenIssues -Modules drive -PageSize 5 -ReportPath $report -ApprovedReportRoot $approved
-    if ($live.repository -cne 'rclone/rclone' -or $live.queries.Count -ne 1 -or
-        $live.queries[0].module -cne 'drive' -or -not [IO.File]::Exists($report)) { throw 'Live search metadata invalid.' }
-    foreach ($item in $live.items) {
+    $liveResult=Get-RelevantOpenIssues -Modules drive -PageSize 5 -ReportPath $report -ApprovedReportRoot $approved
+    if ($liveResult.repository -cne 'rclone/rclone' -or $liveResult.queries.Count -ne 1 -or
+        $liveResult.queries[0].module -cne 'drive' -or -not [IO.File]::Exists($report)) { throw 'Live search metadata invalid.' }
+    foreach ($item in $liveResult.items) {
         if ($item.url -cnotmatch '\Ahttps://github\.com/rclone/rclone/(issues|pull)/[0-9]+\z' -or
             $item.state -cne 'open' -or $item.verification -cne 'not-verified' -or $item.patch_release_status -cne 'not-verified') {
             throw 'Live search item violated scope/classification.'
         }
     }
-    Write-Output ("UPD-07 LIVE PASS: official public GET returned " + $live.queries[0].returned)
+    Write-Output ("UPD-07 LIVE PASS: official public GET returned " + $liveResult.queries[0].returned)
     } else { Write-Output "UPD-07 LIVE SKIPPED: fixture-only regression outside owning batch." }
     # Deterministic fixture: issue labeled security is still just a report;
     # an open PR is still a candidate. Both match two requested scopes.

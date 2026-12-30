@@ -1,0 +1,97 @@
+{
+  "id": "PKG-05",
+  "issue": 204,
+  "status": "PASS",
+  "tested_head": "bc61cb8c23f1f3efa0951a70830cde1cb7edc655",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/PKG-05.Tests.ps1",
+  "expected": "Exact reviewed UTF8 LF Vietnamese beginner guide copied to separate actual fresh private Plus/Core UUID stages; unsafe paths and content refused, no user data/runtime/release.",
+  "actual": "Windows actual: both 14,726-byte docs match reviewed Git/SHA256; distinct stages, earlier and protected fixture preserved; no credential/cache/executable copy, OAuth, actual Drive, install, mount, or release.",
+  "tested_blob_shas": {
+    "docs/README-user.md": "83d701280b99011be830e6280c44a1dc309b67f9",
+    "scripts/components/pkg/PKG-05.ps1": "d9abbf1382f267b13dc70d6e32e6371ec813dd1e",
+    "tests/unit/PKG-05.Tests.ps1": "96efa557de07f4e509def2893221bb00efce1a5a"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52840122368",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52840122368/job/163571350465",
+  "artifact_id": 18278307439,
+  "artifact_digest": "sha256:7a75a9706eaf25c765ad9403b555f369bd2afdf80720b4ae42cdefd5d8c882e7",
+  "relatedPriorCombinedSourceRuns": [
+    {
+      "run": 52837504218,
+      "job": 163562446380,
+      "readmeActual": "PASS",
+      "group": "not accepted; separate notice setup failure"
+    },
+    {
+      "run": 52838738977,
+      "job": 163566680024,
+      "readmeActual": "PASS",
+      "group": "not accepted; distinct notice coverage blocker"
+    }
+  ],
+  "actualVerifiedMetadata": {
+    "Id": "PKG-05",
+    "Status": "PASS",
+    "Stage": "complete",
+    "ActualReadmeCopies": [
+      {
+        "Profile": "plus",
+        "RelativePath": "dist/staging/v1.76.1/plus/98992789afc847e2b64016098ff52f3c/README-user.md",
+        "StagingId": "98992789afc847e2b64016098ff52f3c",
+        "Bytes": 14726,
+        "Sha256": "b93f38a438b350fc5ca6f8c0e906a4b3b4621208a4764c3d8ef839cc4af88573",
+        "TemplateGitBlob": "83d701280b99011be830e6280c44a1dc309b67f9",
+        "ExactCopyVerified": true,
+        "NoOverwrite": true,
+        "NoDelete": true,
+        "NoExecutableRun": true,
+        "NoOAuth": true,
+        "NoRealDrive": true,
+        "NoInstall": true,
+        "NoPackagePublished": true,
+        "NoSignatureClaim": true
+      },
+      {
+        "Profile": "core",
+        "RelativePath": "dist/staging/v1.76.1/core/56510864e2c14c118d7b9b567d6c9147/README-user.md",
+        "StagingId": "56510864e2c14c118d7b9b567d6c9147",
+        "Bytes": 14726,
+        "Sha256": "b93f38a438b350fc5ca6f8c0e906a4b3b4621208a4764c3d8ef839cc4af88573",
+        "TemplateGitBlob": "83d701280b99011be830e6280c44a1dc309b67f9",
+        "ExactCopyVerified": true,
+        "NoOverwrite": true,
+        "NoDelete": true,
+        "NoExecutableRun": true,
+        "NoOAuth": true,
+        "NoRealDrive": true,
+        "NoInstall": true,
+        "NoPackagePublished": true,
+        "NoSignatureClaim": true
+      }
+    ],
+    "DistinctStageUUIDs": true,
+    "PriorStageUnchanged": true,
+    "ProtectedSentinelUnchanged": true,
+    "BeginnerSafetySectionsVerified": true,
+    "TemplateGitBlob": "83d701280b99011be830e6280c44a1dc309b67f9",
+    "TemplateSHA256": "b93f38a438b350fc5ca6f8c0e906a4b3b4621208a4764c3d8ef839cc4af88573",
+    "StagingEvidence": {
+      "ReportGitBlob": "4e80a83f05ce10780248ac316de3f487ba5c4656",
+      "ReportSHA256": "406a5600dfdd3ab7cc2e14bc1db7a9aba0f7f4b82b84045ee2a75e2cacdc6c0a",
+      "SourceRunId": "52823010282",
+      "FinalRunId": "52823716851",
+      "FinalJobId": "163515682929",
+      "FinalArtifactId": "18272210019",
+      "FinalArtifactDigest": "sha256:27ceb4555f3218a101dab1c39d3895994e5c900a49fa5bda783515dfb908b496",
+      "AcceptedMerge": "da46601ff075f41eff9df6b6d2834c4a9d0c1140"
+    },
+    "NoCacheOrCredentialCopy": true,
+    "NoExecutableRun": true,
+    "NoInstall": true,
+    "NoRealOAuth": true,
+    "NoRealDrive": true,
+    "NoPackagePublished": true,
+    "MountRuntimeVerified": false,
+    "UserInstallVerified": false
+  }
+}

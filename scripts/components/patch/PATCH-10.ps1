@@ -93,7 +93,7 @@ function Read-Patch10PinnedTrackedFile {
         $parent=Resolve-Patch02ExactChild -Parent $root -Name 'reports' -Directory $true
         $parent=Resolve-Patch02ExactChild -Parent $parent -Name 'patch' -Directory $true
         $path=Resolve-Patch02ExactChild -Parent $parent -Name 'PATCH-09.json' -Directory $false
-        $expected='204adc5394b9e0c18916d4e6d30ded539c3f6a';$expectedSha='495b7f08a4bd07ebbbd40a5fe53836f9f1c716f8637b2d893fe3c8b90a78ef0f';$expectedBytes=9570;$expectedNewlines=188
+        $expected='204adc5394b9e0c18916d4e4e6d30ded539c3f6a';$expectedSha='495b7f08a4bd07ebbbd40a5fe53836f9f1c716f8637b2d893fe3c8b90a78ef0f';$expectedBytes=9570;$expectedNewlines=188
     } else {
         $parent=Resolve-Patch02ExactChild -Parent $root -Name 'scripts' -Directory $true
         $parent=Resolve-Patch02ExactChild -Parent $parent -Name 'components' -Directory $true

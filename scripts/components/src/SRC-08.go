@@ -13,8 +13,14 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"runtime"
 	"path/filepath"
 	"strings"
+	"syscall"
+	"unicode"
+	"unicode/utf8"
+	"unicode/utf16"
+	"unsafe"
 )
 
 const (
@@ -37,12 +43,85 @@ func reserved(s string) bool {
 	case "CON", "PRN", "AUX", "NUL", "CONIN$", "CONOUT$":
 		return true
 	}
-	return len(s)==4 && (strings.HasPrefix(s,"COM") || strings.HasPrefix(s,"LPT")) && s[3]>='1' && s[3]<='9'
+	rs:=[]rune(s)
+	return len(rs)==4 && (strings.HasPrefix(s,"COM") || strings.HasPrefix(s,"LPT")) &&
+		((rs[3]>='1' && rs[3]<='9') || rs[3]=='¹' || rs[3]=='²' || rs[3]=='³')
+}
+func validSegment(s string) error {
+	if !utf8.ValidString(s) {return errors.New("invalid-utf8-path")}
+	if s=="" || s=="." || s==".." || len(s)>240 || len(utf16.Encode([]rune(s)))>240 || strings.TrimSpace(s)!=s || strings.HasSuffix(s,".") || reserved(s) {
+		return errors.New("unsafe path segment")
+	}
+	for _,r:=range s {
+		if r<32 || r==127 || strings.ContainsRune("\\:<>\"|?*~",r) {return errors.New("unsafe or ambiguous path character")}
+		if r>126 {
+			// Legitimate upstream test data includes Unicode scripts and
+			// combining marks. Only letters, marks and numbers are allowed;
+			// reject format/control/bidi/default-ignorable codepoints.
+			otherIgnorable:=unicode.Properties["Other_Default_Ignorable_Code_Point"]
+			if !(unicode.IsLetter(r)||unicode.IsMark(r)||unicode.IsNumber(r)) ||
+				(otherIgnorable!=nil && unicode.Is(otherIgnorable,r)) ||
+				r==0x034f || (r>=0xfe00 && r<=0xfe0f) || (r>=0xe0100 && r<=0xe01ef) {
+				return errors.New("unsupported-unicode-path-character")
+			}
+		}
+	}
+	return nil
 }
 
+// The extractor runs only in a Windows local lab. Use Windows' own Unicode
+// NFC implementation with the system DLL loaded by absolute path, no network
+// modules. Never replace the original spelling: NFC is only a collision key.
+var normalizeProc *syscall.LazyProc
+func normalizeNFC(s string) (string,error) {
+	if len(s)==utf8.RuneCountInString(s) {return s,nil}
+	if normalizeProc==nil {
+		// kernel32 is a Windows KnownDLL; retrieve actual system directory.
+		dirBuf:=make([]uint16,32768)
+		kernel:=syscall.NewLazyDLL("kernel32.dll")
+		getDir:=kernel.NewProc("GetSystemDirectoryW")
+		if err:=getDir.Find();err!=nil{return "",errors.New("normalization-unavailable")}
+		n,_,_:=getDir.Call(uintptr(unsafe.Pointer(&dirBuf[0])),uintptr(len(dirBuf)))
+		if n==0 || n>=uintptr(len(dirBuf)){return "",errors.New("normalization-unavailable")}
+		systemDir:=syscall.UTF16ToString(dirBuf[:int(n)])
+		if !filepath.IsAbs(systemDir){return "",errors.New("normalization-unavailable")}
+		lib:=syscall.NewLazyDLL(filepath.Join(systemDir,"Normaliz.dll"))
+		if err:=lib.Load();err!=nil{return "",errors.New("normalization-unavailable")}
+		proc:=lib.NewProc("NormalizeString")
+		if err:=proc.Find();err!=nil{return "",errors.New("normalization-unavailable")}
+		normalizeProc=proc
+	}
+	src,err:=syscall.UTF16FromString(s)
+	if err!=nil || len(src)<2{return "",errors.New("normalization-invalid-input")}
+	n,_,_:=normalizeProc.Call(1,uintptr(unsafe.Pointer(&src[0])),uintptr(len(src)-1),0,0)
+	runtime.KeepAlive(src)
+	need:=int32(n)
+	if need<0 {need=-need}
+	if need<=0 || need>4096{return "",errors.New("normalization-failed")}
+	for tries:=0;tries<2;tries++ {
+		dst:=make([]uint16,int(need))
+		n,_,_:=normalizeProc.Call(1,uintptr(unsafe.Pointer(&src[0])),uintptr(len(src)-1),uintptr(unsafe.Pointer(&dst[0])),uintptr(len(dst)))
+		runtime.KeepAlive(src)
+		runtime.KeepAlive(dst)
+		written:=int32(n)
+		if written>0 && written<=int32(len(dst)) {return syscall.UTF16ToString(dst[:int(written)]),nil}
+		if written<0 && -written>need && -written<=4096 {need=-written;continue}
+		break
+	}
+	return "",errors.New("normalization-failed")
+}
+func pathKey(parts []string)(string,error) {
+	key:=make([]string,len(parts))
+	for i,p:=range parts {
+		n,err:=normalizeNFC(p)
+		if err!=nil{return "",err}
+		if err=validSegment(n);err!=nil{return "",err}
+		key[i]=strings.ToUpper(n)
+	}
+	return strings.Join(key,"/"),nil
+}
 func partsFor(name, prefix string, dir bool) ([]string, error) {
-	// Archive paths are intentionally conservative ASCII to avoid filesystem
-	// case-fold/Unicode aliases. Reject rather than normalize ambiguous names.
+	if !utf8.ValidString(name) {return nil,errors.New("invalid-utf8-path")}
 	if dir && strings.HasSuffix(name, "/") { name = strings.TrimSuffix(name, "/") }
 	if name==prefix && dir { return []string{},nil }
 	if !strings.HasPrefix(name,prefix+"/") { return nil,errors.New("entry outside exact source root") }
@@ -51,24 +130,21 @@ func partsFor(name, prefix string, dir bool) ([]string, error) {
 	parts:=strings.Split(rel,"/")
 	if len(parts)>maxDepth { return nil,errors.New("entry path too deep") }
 	for _,p:=range parts {
-		if p=="" || p=="." || p==".." || len(p)>240 || p[0]==' ' || strings.HasSuffix(p,".") || strings.HasSuffix(p," ") || reserved(p) {
-			return nil,errors.New("unsafe path segment")
-		}
-		for _,b:=range []byte(p) {
-			if b<32 || b>126 || strings.ContainsRune("\\:<>\"|?*~",rune(b)) { return nil,errors.New("unsafe or ambiguous path character") }
-		}
+		if err:=validSegment(p);err!=nil{return nil,err}
 	}
 	return parts,nil
 }
 
-func safeGlobal(h *tar.Header) bool {
+func validateGlobal(h *tar.Header) error {
 	// git archive emits a metadata-only global PAX comment containing commit
 	// ID. No other global metadata allowed; this entry is never materialized.
-	if h.Name!="pax_global_header" || h.Size!=0 || h.Linkname!="" || len(h.PAXRecords)!=1 { return false }
+	if h.Name!="pax_global_header" {return errors.New("global-pax-name")}
+	if h.Size!=0 || h.Linkname!="" {return errors.New("global-pax-size-link")}
+	if len(h.PAXRecords)!=1 {return errors.New("global-pax-key-count")}
 	comment,ok:=h.PAXRecords["comment"]
-	if !ok || (len(comment)!=40 && len(comment)!=64) { return false }
-	_,err:=hex.DecodeString(comment)
-	return err==nil
+	if !ok || (len(comment)!=40 && len(comment)!=64) { return errors.New("global-pax-comment-format") }
+	if _,err:=hex.DecodeString(comment);err!=nil {return errors.New("global-pax-comment-format")}
+	return nil
 }
 func validatePAX(h *tar.Header) error {
 	for key:=range h.PAXRecords {
@@ -119,7 +195,8 @@ func extract(archive, destination, prefix string) (result,error) {
 		entries++
 		if entries>maxEntries {return r,errors.New("archive entry limit exceeded")}
 		if h.Typeflag==tar.TypeXGlobalHeader {
-			if globalSeen || entries!=1 || !safeGlobal(h) {return r,errors.New("unapproved global PAX header")}
+			if globalSeen || entries!=1 {return r,errors.New("global-pax-position")}
+			if e=validateGlobal(h);e!=nil{return r,e}
 			globalSeen=true
 			continue
 		}
@@ -139,7 +216,8 @@ func extract(archive, destination, prefix string) (result,error) {
 		}
 		for i:=0;i<len(parts);i++ {
 			spelling:=strings.Join(parts[:i+1],"/")
-			key:=strings.ToUpper(spelling)
+			key,e:=pathKey(parts[:i+1])
+			if e!=nil{return r,e}
 			wantDir:=i<len(parts)-1 || isDir
 			explicit:=i==len(parts)-1
 			if old,ok:=seen[key];ok {
@@ -187,6 +265,48 @@ func extract(archive, destination, prefix string) (result,error) {
 	return r,nil
 }
 
+
+// Only fixed diagnostic codes are written; never include the tar path, header,
+// archive content, generated filesystem error strings or user values.
+func diagnostic(e error) string {
+	switch e.Error() {
+	case "entry outside exact source root": return "entry-outside-prefix"
+	case "invalid entry path length": return "path-length"
+	case "entry path too deep": return "path-depth"
+	case "unsafe path segment": return "unsafe-path-segment"
+	case "unsafe or ambiguous path character": return "unsafe-path-character"
+	case "invalid-utf8-path", "unsupported-unicode-path-character", "normalization-unavailable", "normalization-invalid-input", "normalization-failed": return e.Error()
+	case "global-pax-name", "global-pax-size-link", "global-pax-key-count", "global-pax-comment-format", "global-pax-position": return e.Error()
+	case "unapproved PAX metadata": return "unapproved-pax-metadata"
+	case "links and special entries are not allowed": return "entry-link-or-special"
+	case "link target not allowed": return "entry-link-target"
+	case "duplicate/invalid source root": return "duplicate-root"
+	case "file/data limit exceeded": return "file-data-limit"
+	case "case alias, duplicate or file/directory collision": return "path-collision"
+	case "archive node limit exceeded": return "node-limit"
+	case "archive entry limit exceeded": return "entry-limit"
+	case "entry escaped destination": return "entry-escaped-destination"
+	case "file extraction failed or truncated": return "file-extraction-truncated"
+	case "archive contains no regular files": return "empty-archive"
+	case "nonzero content after tar end": return "nonzero-trailing-tar"
+	case "missing tar end blocks": return "missing-tar-end-blocks"
+	case "expanded stream bound exceeded": return "expanded-stream-limit"
+	case "unexpected compressed trailing content": return "trailing-gzip-content"
+	case "invalid compressed archive size/type": return "invalid-archive"
+	case "invalid destination root", "destination is not empty": return "invalid-stage-root"
+	}
+	switch {
+	case errors.Is(e,tar.ErrHeader):return "malformed-tar-header"
+	case errors.Is(e,tar.ErrInsecurePath):return "insecure-tar-path"
+	case errors.Is(e,gzip.ErrHeader):return "malformed-gzip-header"
+	case errors.Is(e,gzip.ErrChecksum):return "gzip-checksum-failed"
+	case errors.Is(e,io.ErrUnexpectedEOF):return "unexpected-eof"
+	case errors.Is(e,os.ErrExist):return "filesystem-existing-entry"
+	case errors.Is(e,os.ErrPermission):return "filesystem-permission"
+	default:return "other-io-or-parser-error"
+	}
+}
+
 func main() {
 	archive:=flag.String("archive","","verified source archive")
 	stage:=flag.String("stage","","empty private staging directory")
@@ -194,6 +314,6 @@ func main() {
 	flag.Parse()
 	if *archive==""||*stage==""||*prefix==""||flag.NArg()!=0 {fmt.Fprintln(os.Stderr,"invalid extractor arguments");os.Exit(2)}
 	res,e:=extract(*archive,*stage,*prefix)
-	if e!=nil {fmt.Fprintln(os.Stderr,"safe extraction refused or failed");os.Exit(1)}
+	if e!=nil {fmt.Fprintln(os.Stderr,"SRC08_DIAG:"+diagnostic(e));os.Exit(1)}
 	if e=json.NewEncoder(os.Stdout).Encode(res);e!=nil{os.Exit(1)}
 }

@@ -8,7 +8,7 @@ $root=Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 . (Join-Path $root 'scripts/fetch.ps1')
 
 function Set-Src08FixtureField([byte[]]$HeaderBytes,[int]$Offset,[int]$Width,[string]$Value) {
-    $valueBytes=[Text.Encoding]::ASCII.GetBytes($Value)
+    $valueBytes=[Text.UTF8Encoding]::new($false,$true).GetBytes($Value)
     if ($valueBytes.Length -gt $Width) { throw 'Fixture tar field too long.' }
     [Array]::Copy($valueBytes,0,$HeaderBytes,$Offset,$valueBytes.Length)
 }
@@ -67,12 +67,23 @@ try {
     $prefix="rclone-$fixtureTag"
     $fixtureDir=[IO.Directory]::CreateDirectory((Join-Path $workspace 'tests/fixtures/src08')).FullName
     $downloads=[IO.Directory]::CreateDirectory((Join-Path $workspace 'upstream/downloads')).FullName
-    $ordinary=@((New-Src08Entry "$prefix/" '5'),(New-Src08Entry "$prefix/sub/" '5'),(New-Src08Entry "$prefix/sub/a.txt" '0' 'hello'))
+    $accented='cafe'+[char]0x0301
+    $ordinary=@(
+        (New-Src08Entry "$prefix/" '5'),
+        (New-Src08Entry "$prefix/sub/" '5'),
+        (New-Src08Entry "$prefix/sub/a.txt" '0' 'hello'),
+        (New-Src08Entry "$prefix/測試/Русский.txt" '0' 'abc'),
+        (New-Src08Entry "$prefix/sub/ěáñ.txt" '0' 'def'),
+        (New-Src08Entry "$prefix/sub/$accented.txt" '0' 'ghi')
+    )
     $fixtureArchive=Join-Path $downloads "$prefix.tar.gz"
     New-Src08FixtureArchive -ArchivePath $fixtureArchive -Entries $ordinary
     $validStage=[IO.Directory]::CreateDirectory((Join-Path $fixtureDir 'valid')).FullName
     $valid=Invoke-Src08Extractor -Archive $fixtureArchive -Stage $validStage -Prefix $prefix -TimeoutSeconds 45
-    if ($valid.Files -ne 1 -or $valid.Bytes -ne 5 -or [IO.File]::ReadAllText((Join-Path $validStage 'sub/a.txt')) -cne 'hello') {
+    if ($valid.Files -ne 4 -or $valid.Bytes -ne 14 -or [IO.File]::ReadAllText((Join-Path $validStage 'sub/a.txt')) -cne 'hello' -or
+        [IO.File]::ReadAllText((Join-Path $validStage '測試/Русский.txt')) -cne 'abc' -or
+        [IO.File]::ReadAllText((Join-Path $validStage 'sub/ěáñ.txt')) -cne 'def' -or
+        [IO.File]::ReadAllText((Join-Path $validStage "sub/$accented.txt")) -cne 'ghi') {
         throw 'Safe fixture parser did not expand expected source bytes.'
     }
     # All invalid archives are lab-only. No mock result is presented as
@@ -91,6 +102,12 @@ try {
         @{Name='special';Entries=@((New-Src08Entry "$prefix/device" '3'))},
         @{Name='duplicate';Entries=@((New-Src08Entry "$prefix/file"),(New-Src08Entry "$prefix/file"))},
         @{Name='case-collision';Entries=@((New-Src08Entry "$prefix/A/file"),(New-Src08Entry "$prefix/a/other"))},
+        @{Name='unicode-case';Entries=@((New-Src08Entry "$prefix/Русский/file"),(New-Src08Entry "$prefix/русский/other"))},
+        @{Name='unicode-nfc';Entries=@((New-Src08Entry "$prefix/café/file"),(New-Src08Entry "$prefix/$accented/other"))},
+        @{Name='unicode-bidi';Entries=@((New-Src08Entry ("$prefix/file"+[char]0x202e+'.txt')))},
+        @{Name='unicode-private';Entries=@((New-Src08Entry ("$prefix/file"+[char]0xe000+'.txt')))},
+        @{Name='unicode-noncharacter';Entries=@((New-Src08Entry ("$prefix/file"+[char]0xfdd0+'.txt')))},
+        @{Name='superscript-device';Entries=@((New-Src08Entry "$prefix/COM¹.txt"))},
         @{Name='parent-file';Entries=@((New-Src08Entry "$prefix/file"),(New-Src08Entry "$prefix/file/child"))},
         @{Name='missing-trailer';Entries=$ordinary;OmitTrailer=$true}
     )
@@ -129,7 +146,7 @@ try {
             throw 'Existing source was not safely preserved.'
         }
     } finally { Set-Item -Path function:Verify-SourceArchive -Value $saved }
-    Write-Output 'FIXTURE SRC-08 PASS: parser bytes, malicious archive controls, unsigned and existing-destination rejection.'
+    Write-Output 'FIXTURE SRC-08 PASS: parser bytes, legitimate Unicode spelling, unsafe Unicode/NFC alias and malicious archive controls, unsigned/existing destination rejection.'
 
     $isBatch=($env:GITHUB_HEAD_REF -cmatch '^batch/[0-9]{8}(?:-[0-9]{3})+\z' -and $env:GITHUB_HEAD_REF -match '-052(?:-|$)')
     if ($Live -or $isBatch) {
@@ -144,14 +161,24 @@ try {
         if ($download.Status -cne 'PASS' -or $download.HashVerified -or $download.Length -ne $asset[0].size) { throw 'Official archive not completely downloaded.' }
         $destination=Join-Path $workspace "upstream/$tag"
         $expanded=Expand-SourceArchive -Path $download.Path -Destination $destination -LabRoot $labRoot -ProtectedRoots @($protectedRoot) -VerificationTimeoutSeconds 10 -ExtractionTimeoutSeconds 45
-        if ($expanded.Status -cne 'PASS' -or $expanded.Destination -cne $destination -or $expanded.AuthenticatedDigest -cnotmatch '\A[0-9a-f]{64}\z' -or
+        $hasGoMod=Test-Path -LiteralPath (Join-Path $destination 'go.mod') -PathType Leaf
+        $hasBackend=Test-Path -LiteralPath (Join-Path $destination 'backend/all/all.go') -PathType Leaf
+        $hasCmd=Test-Path -LiteralPath (Join-Path $destination 'cmd/all/all.go') -PathType Leaf
+        $moduleMatches=$hasGoMod -and [IO.File]::ReadAllText((Join-Path $destination 'go.mod')) -match '(?m)^module github\.com/rclone/rclone'
+        $partialCount=@(Get-ChildItem -LiteralPath (Join-Path $workspace 'upstream') -Force -Filter '.expand-*.partial').Count
+        $sentinelSafe=([IO.File]::ReadAllText($sentinel) -ceq 'must remain unchanged')
+        $summary=[ordered]@{
+            status=$expanded.Status;stage=$expanded.Stage;diagnostic=$expanded.Diagnostic
+            destinationMatches=($expanded.Destination -ceq $destination)
+            digestVerified=($expanded.AuthenticatedDigest -cmatch '\A[0-9a-f]{64}\z')
+            files=$expanded.Files;directories=$expanded.Directories;bytes=$expanded.Bytes
+            hasGoMod=$hasGoMod;hasBackend=$hasBackend;hasCmd=$hasCmd;moduleMatches=$moduleMatches
+            partialCount=$partialCount;sentinelSafe=$sentinelSafe
+        }
+        Write-Output ('ACTUAL SRC-08 CHECKS: '+(ConvertTo-Json -InputObject $summary -Compress))
+        if ($expanded.Status -cne 'PASS' -or -not $summary.destinationMatches -or -not $summary.digestVerified -or
             $expanded.Files -le 1000 -or $expanded.Bytes -le 0 -or
-            -not (Test-Path -LiteralPath (Join-Path $destination 'go.mod') -PathType Leaf) -or
-            -not (Test-Path -LiteralPath (Join-Path $destination 'backend/all/all.go') -PathType Leaf) -or
-            -not (Test-Path -LiteralPath (Join-Path $destination 'cmd/all/all.go') -PathType Leaf) -or
-            [IO.File]::ReadAllText((Join-Path $destination 'go.mod')) -notmatch '(?m)^module github\.com/rclone/rclone' -or
-            @(Get-ChildItem -LiteralPath (Join-Path $workspace 'upstream') -Force -Filter '.expand-*.partial').Count -ne 0 -or
-            [IO.File]::ReadAllText($sentinel) -cne 'must remain unchanged') {
+            -not $hasGoMod -or -not $hasBackend -or -not $hasCmd -or -not $moduleMatches -or $partialCount -ne 0 -or -not $sentinelSafe) {
             throw 'ACTUAL SRC-08 BLOCKED: authenticated extraction or source verification did not PASS.'
         }
         # Only public archive identity and bounded summary; no lab paths.

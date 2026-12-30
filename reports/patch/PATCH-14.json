@@ -1,0 +1,359 @@
+{
+  "id": "PATCH-14",
+  "issue": 80,
+  "pull_request": 331,
+  "status": "PASS",
+  "command": "Standalone owning -080 Windows PowerShell CI: verify accepted actual PATCH-13 exported patch and report, create two private independently authenticated source/work copies, deterministic patch/diff/Core full-scope proof, repeat patch on both modified trees and confirm refusal before writes, fresh signed original/work tree and exact AST verification.",
+  "expected": "Two independent pristine signed workspaces yield identical complete Core thin patch bytes matching previously accepted tracked artifact; rerun refused before mutations with duplicate-free exact registries, full scope and all protected files unchanged. No upstream mutation, compile, formatter rerun or exported patch application.",
+  "actual": "Actual two independent verified signed source extractions/copies; both regenerated exact canonical 7066-byte LF Core patch, same accepted Git blob and SHA256. Both actual reruns BLOCKED at structure with zero commit attempts/publications, exact duplicate-free registry AST (2 backend / 28 command imports), verified entire signed original/work snapshots unchanged, eleven protected representative files unchanged in each. Both independent content hashes identical; checkout artifact mode and exact byte proof recorded. Actual elapsed 151796ms; local safety fixtures passed. No Git apply, build, real Drive or runtime execution.",
+  "runner": "GitHub-hosted Windows unit CI, owning PATCH-14 test-only 360s enclosing deadline; production per-operation bounds unchanged",
+  "tested_head": "f244d1ffbd21fe05e9bf7d746e03b548e9c530d1",
+  "task_commits": [
+    "03289ee54a6a05e7f7f2b637ec94dea3760996f5",
+    "f244d1ffbd21fe05e9bf7d746e03b548e9c530d1"
+  ],
+  "tested_blob_shas": {
+    "scripts/components/patch/PATCH-14.ps1": "86e357bd5b5b2eeaa49827725fba312613fae917",
+    "tests/unit/PATCH-14.Tests.ps1": "ae141636f8191e141e4fb6f0e3fe6e17524f1865",
+    ".github/workflows/windows-unit.yml": "753e99d39b99f154206c89f47a5940a0de3b5c5a"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52798942183",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52798942183/job/163431124100",
+  "artifact_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52798942183/artifacts/18262190537",
+  "artifact_id": 18262190537,
+  "artifact_digest": "sha256:89d349ce81c266a8cc44a84b0deb26bb524abff8690bd2275dfc20ee4b3e68cb",
+  "actualVerifiedMetadata": {
+    "Id": "PATCH-14",
+    "Status": "PASS",
+    "Stage": "complete",
+    "Profile": "core",
+    "Version": "v1.76.1",
+    "SourceCommit": "90b51bb9bccc1df9ab0edb9524b30345315ab00b",
+    "AuthenticatedDigest": "94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2",
+    "WorkspaceCount": 2,
+    "CompletedRuns": 2,
+    "AcceptedPatchSHA256": "97e1d36b71503e9de604d072ef73c6cb27ff9cb3b93c83b218180e747cca01aa",
+    "AcceptedPatchBytes": 7066,
+    "AcceptedArtifactBlob": "e593208599694f91fef07a6d3c7ab411a03b190c",
+    "AcceptedReportBlob": "9b5db7bbe8aa960e5166951869112de860313339",
+    "AcceptedReportRun": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52795358942",
+    "AcceptedReportJob": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52795358942/job/163418942475",
+    "AcceptedReportFinalRun": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52796460100",
+    "AcceptedReportFinalJob": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52796460100/job/163422712685",
+    "ArtifactCheckoutMode": "FullCRLFCheckoutCanonicalized",
+    "ArtifactCheckoutBytes": 7234,
+    "ArtifactCheckoutSHA256": "82ca169183f46694642602a9900e5faba176e072e65354a722bfba3ca9e55ce2",
+    "Runs": [
+      {
+        "WorkspaceIndex": 1,
+        "PatchSHA256": "97e1d36b71503e9de604d072ef73c6cb27ff9cb3b93c83b218180e747cca01aa",
+        "PatchBytes": 7066,
+        "PatchGitBlob": "e593208599694f91fef07a6d3c7ab411a03b190c",
+        "RemovedLines": 118,
+        "AddedLines": 0,
+        "OriginalContentHash": "4c2a9d9707691d6466e056f580c24e5eb200105c3e568743ff20973ebffd713f",
+        "OriginalMetadataHash": "8a9290de552e29061200bc89eb85bd2f180876e84c4c7506e78a4d20ca5f349c",
+        "WorkContentHash": "8cdca827cffa9b78438722336418d3f7faf4b558ff0441218988cf350ef3a587",
+        "WorkMetadataHashBeforeRerun": "4ae82ee5ee7ec660c5205631f469892c97d1277f8a3bbcc9a54afcd20c847a04",
+        "WorkMetadataHashAfterRerun": "4ae82ee5ee7ec660c5205631f469892c97d1277f8a3bbcc9a54afcd20c847a04",
+        "ProtectedChecks": [
+          {
+            "Area": "VFS",
+            "RelativePath": "vfs/vfs.go",
+            "OfficialGitBlobSHA1": "2020bd1881c29dbec4f72976f331798efb998d21",
+            "OriginalSHA256": "e26f44ec109de5e01b19b3cbd8057e7dabec9fa17540bc7c25c25f2b01a51fc5",
+            "WorkSHA256": "e26f44ec109de5e01b19b3cbd8057e7dabec9fa17540bc7c25c25f2b01a51fc5",
+            "Bytes": 28783,
+            "Unchanged": true
+          },
+          {
+            "Area": "Drive",
+            "RelativePath": "backend/drive/drive.go",
+            "OfficialGitBlobSHA1": "34305b0365fdd4257e00e7fbb65333952c9e9af1",
+            "OriginalSHA256": "8e2c130ee237d31c8adc5f19eba04e703d2d49a84c757aaef2c8a690b186ec16",
+            "WorkSHA256": "8e2c130ee237d31c8adc5f19eba04e703d2d49a84c757aaef2c8a690b186ec16",
+            "Bytes": 150594,
+            "Unchanged": true
+          },
+          {
+            "Area": "VFS cache",
+            "RelativePath": "vfs/vfscache/cache.go",
+            "OfficialGitBlobSHA1": "ca79f228b86d32d24f973e25f662e9b8d0cc2b8b",
+            "OriginalSHA256": "01bb773ba6ccac11076559d1dfc1518b934e29255acd0d328566f7e81d16b9ee",
+            "WorkSHA256": "01bb773ba6ccac11076559d1dfc1518b934e29255acd0d328566f7e81d16b9ee",
+            "Bytes": 27504,
+            "Unchanged": true
+          },
+          {
+            "Area": "Backend cache",
+            "RelativePath": "backend/cache/cache.go",
+            "OfficialGitBlobSHA1": "59aeb995afc96eecc32160c41ef05196cd688a84",
+            "OriginalSHA256": "deda2212c6c4e6142c76da7df80f4f3a51e179c2534a25be53913604598dec4d",
+            "WorkSHA256": "deda2212c6c4e6142c76da7df80f4f3a51e179c2534a25be53913604598dec4d",
+            "Bytes": 60329,
+            "Unchanged": true
+          },
+          {
+            "Area": "FS cache",
+            "RelativePath": "fs/cache/cache.go",
+            "OfficialGitBlobSHA1": "45ba69b99cceed6d178a5257ebc69a85007cf06b",
+            "OriginalSHA256": "420650ba916c1a0048754032ed26c1c0e430df51907d751d9510e18aa649d343",
+            "WorkSHA256": "420650ba916c1a0048754032ed26c1c0e430df51907d751d9510e18aa649d343",
+            "Bytes": 8544,
+            "Unchanged": true
+          },
+          {
+            "Area": "Mount library",
+            "RelativePath": "cmd/mountlib/mount.go",
+            "OfficialGitBlobSHA1": "b46b23565bca21b7a3f0e726fc7f5a33cca5e89b",
+            "OriginalSHA256": "6e7efa73bbb928eae17913fc56ebdf7f6a77d0b42c9486517daedee989e88feb",
+            "WorkSHA256": "6e7efa73bbb928eae17913fc56ebdf7f6a77d0b42c9486517daedee989e88feb",
+            "Bytes": 13403,
+            "Unchanged": true
+          },
+          {
+            "Area": "Mount command",
+            "RelativePath": "cmd/mount/mount.go",
+            "OfficialGitBlobSHA1": "b700f064522bc3642b18cd8980d643d5352688c0",
+            "OriginalSHA256": "78c92300cfedd22e0d8adbe1cd2e161ddeec5c69f11bb0e77712657a2faaf2df",
+            "WorkSHA256": "78c92300cfedd22e0d8adbe1cd2e161ddeec5c69f11bb0e77712657a2faaf2df",
+            "Bytes": 2944,
+            "Unchanged": true
+          },
+          {
+            "Area": "WinFsp/cmount entry",
+            "RelativePath": "cmd/cmount/mount.go",
+            "OfficialGitBlobSHA1": "d044a4e790fd69b6e2e6a82585600bb15d122977",
+            "OriginalSHA256": "0e3d83d65c545e38228a7746ccc656a5e82ec75dd3ed0a19b348658768ba140d",
+            "WorkSHA256": "0e3d83d65c545e38228a7746ccc656a5e82ec75dd3ed0a19b348658768ba140d",
+            "Bytes": 6528,
+            "Unchanged": true
+          },
+          {
+            "Area": "WinFsp/cmount filesystem glue",
+            "RelativePath": "cmd/cmount/fs.go",
+            "OfficialGitBlobSHA1": "739ccbed08f47b1cf953c87878b5580de6d5eb29",
+            "OriginalSHA256": "906ce4185d97801846664fcce73a4d40e5f89cd5f83ca32676fcc3318e27849c",
+            "WorkSHA256": "906ce4185d97801846664fcce73a4d40e5f89cd5f83ca32676fcc3318e27849c",
+            "Bytes": 19415,
+            "Unchanged": true
+          },
+          {
+            "Area": "OAuth",
+            "RelativePath": "lib/oauthutil/oauthutil.go",
+            "OfficialGitBlobSHA1": "0f5907e084009cccac871f8c78090aa527c3d0cb",
+            "OriginalSHA256": "46c5c87cc95f9b319cfa7e9b6320f4d3ec9af266efce9b53d3634109fe4c7118",
+            "WorkSHA256": "46c5c87cc95f9b319cfa7e9b6320f4d3ec9af266efce9b53d3634109fe4c7118",
+            "Bytes": 39612,
+            "Unchanged": true
+          },
+          {
+            "Area": "Configuration source",
+            "RelativePath": "fs/config/config.go",
+            "OfficialGitBlobSHA1": "3b24f22952e682d2857311a3773e9c0e0fcdbdf2",
+            "OriginalSHA256": "85fb92c7673dbb5f7cc363de29d5b832b5f9a77a0093edc2b3fc7c46c15d396b",
+            "WorkSHA256": "85fb92c7673dbb5f7cc363de29d5b832b5f9a77a0093edc2b3fc7c46c15d396b",
+            "Bytes": 26379,
+            "Unchanged": true
+          }
+        ],
+        "ProtectedCount": 11,
+        "RegistryChecks": [
+          {
+            "RelativePath": "backend/all/all.go",
+            "OriginalSHA256": "e059ee8a99fb77e9a7f8dfbe48a3baf8e2f183c7c81df53877179193a93dfd35",
+            "WorkSHA256": "598ceafe63ce2797260e1eed118f65c2dc5887e6619af366d4c06fe0650bf688",
+            "ImportListSHA256": "a93dc3eb17dfadecb9209046f67db3b4b4e98e0741f312f29d4ca72df5e1f68a",
+            "ImportCount": 2,
+            "Bytes": 176,
+            "ExactReviewedLayout": true,
+            "DuplicateFree": true
+          },
+          {
+            "RelativePath": "cmd/all/all.go",
+            "OriginalSHA256": "11e0282f2441fd9cde5dcc2944436a36ef23eee6ff1ea65deda4673f4652ebe5",
+            "WorkSHA256": "67e780312220a838fe3d787823a4750ec7d9ed02be792415f6ad75d2b149a2a1",
+            "ImportListSHA256": "d722edc3c9eb1f95ee13998c34009413ff36b95c4e17b780487109e8ef4e196f",
+            "ImportCount": 28,
+            "Bytes": 1214,
+            "ExactReviewedLayout": true,
+            "DuplicateFree": true
+          }
+        ],
+        "RerunStatus": "BLOCKED",
+        "RerunStage": "structure",
+        "RerunCommitAttempts": 0,
+        "RerunPublishedCount": 0,
+        "RerunNoMutation": true,
+        "DuplicateFree": true,
+        "SignedScopeRechecked": true,
+        "MatchesAcceptedArtifact": true
+      },
+      {
+        "WorkspaceIndex": 2,
+        "PatchSHA256": "97e1d36b71503e9de604d072ef73c6cb27ff9cb3b93c83b218180e747cca01aa",
+        "PatchBytes": 7066,
+        "PatchGitBlob": "e593208599694f91fef07a6d3c7ab411a03b190c",
+        "RemovedLines": 118,
+        "AddedLines": 0,
+        "OriginalContentHash": "4c2a9d9707691d6466e056f580c24e5eb200105c3e568743ff20973ebffd713f",
+        "OriginalMetadataHash": "7f91f90737812ac3527199859bd7f1aeb0c03d0e7c72981eea7ebfd050b6ae62",
+        "WorkContentHash": "8cdca827cffa9b78438722336418d3f7faf4b558ff0441218988cf350ef3a587",
+        "WorkMetadataHashBeforeRerun": "3bb201f7e6c9526fd35b31ccae5bad14b569beea1e54425daf3f3ccc45d51a7f",
+        "WorkMetadataHashAfterRerun": "3bb201f7e6c9526fd35b31ccae5bad14b569beea1e54425daf3f3ccc45d51a7f",
+        "ProtectedChecks": [
+          {
+            "Area": "VFS",
+            "RelativePath": "vfs/vfs.go",
+            "OfficialGitBlobSHA1": "2020bd1881c29dbec4f72976f331798efb998d21",
+            "OriginalSHA256": "e26f44ec109de5e01b19b3cbd8057e7dabec9fa17540bc7c25c25f2b01a51fc5",
+            "WorkSHA256": "e26f44ec109de5e01b19b3cbd8057e7dabec9fa17540bc7c25c25f2b01a51fc5",
+            "Bytes": 28783,
+            "Unchanged": true
+          },
+          {
+            "Area": "Drive",
+            "RelativePath": "backend/drive/drive.go",
+            "OfficialGitBlobSHA1": "34305b0365fdd4257e00e7fbb65333952c9e9af1",
+            "OriginalSHA256": "8e2c130ee237d31c8adc5f19eba04e703d2d49a84c757aaef2c8a690b186ec16",
+            "WorkSHA256": "8e2c130ee237d31c8adc5f19eba04e703d2d49a84c757aaef2c8a690b186ec16",
+            "Bytes": 150594,
+            "Unchanged": true
+          },
+          {
+            "Area": "VFS cache",
+            "RelativePath": "vfs/vfscache/cache.go",
+            "OfficialGitBlobSHA1": "ca79f228b86d32d24f973e25f662e9b8d0cc2b8b",
+            "OriginalSHA256": "01bb773ba6ccac11076559d1dfc1518b934e29255acd0d328566f7e81d16b9ee",
+            "WorkSHA256": "01bb773ba6ccac11076559d1dfc1518b934e29255acd0d328566f7e81d16b9ee",
+            "Bytes": 27504,
+            "Unchanged": true
+          },
+          {
+            "Area": "Backend cache",
+            "RelativePath": "backend/cache/cache.go",
+            "OfficialGitBlobSHA1": "59aeb995afc96eecc32160c41ef05196cd688a84",
+            "OriginalSHA256": "deda2212c6c4e6142c76da7df80f4f3a51e179c2534a25be53913604598dec4d",
+            "WorkSHA256": "deda2212c6c4e6142c76da7df80f4f3a51e179c2534a25be53913604598dec4d",
+            "Bytes": 60329,
+            "Unchanged": true
+          },
+          {
+            "Area": "FS cache",
+            "RelativePath": "fs/cache/cache.go",
+            "OfficialGitBlobSHA1": "45ba69b99cceed6d178a5257ebc69a85007cf06b",
+            "OriginalSHA256": "420650ba916c1a0048754032ed26c1c0e430df51907d751d9510e18aa649d343",
+            "WorkSHA256": "420650ba916c1a0048754032ed26c1c0e430df51907d751d9510e18aa649d343",
+            "Bytes": 8544,
+            "Unchanged": true
+          },
+          {
+            "Area": "Mount library",
+            "RelativePath": "cmd/mountlib/mount.go",
+            "OfficialGitBlobSHA1": "b46b23565bca21b7a3f0e726fc7f5a33cca5e89b",
+            "OriginalSHA256": "6e7efa73bbb928eae17913fc56ebdf7f6a77d0b42c9486517daedee989e88feb",
+            "WorkSHA256": "6e7efa73bbb928eae17913fc56ebdf7f6a77d0b42c9486517daedee989e88feb",
+            "Bytes": 13403,
+            "Unchanged": true
+          },
+          {
+            "Area": "Mount command",
+            "RelativePath": "cmd/mount/mount.go",
+            "OfficialGitBlobSHA1": "b700f064522bc3642b18cd8980d643d5352688c0",
+            "OriginalSHA256": "78c92300cfedd22e0d8adbe1cd2e161ddeec5c69f11bb0e77712657a2faaf2df",
+            "WorkSHA256": "78c92300cfedd22e0d8adbe1cd2e161ddeec5c69f11bb0e77712657a2faaf2df",
+            "Bytes": 2944,
+            "Unchanged": true
+          },
+          {
+            "Area": "WinFsp/cmount entry",
+            "RelativePath": "cmd/cmount/mount.go",
+            "OfficialGitBlobSHA1": "d044a4e790fd69b6e2e6a82585600bb15d122977",
+            "OriginalSHA256": "0e3d83d65c545e38228a7746ccc656a5e82ec75dd3ed0a19b348658768ba140d",
+            "WorkSHA256": "0e3d83d65c545e38228a7746ccc656a5e82ec75dd3ed0a19b348658768ba140d",
+            "Bytes": 6528,
+            "Unchanged": true
+          },
+          {
+            "Area": "WinFsp/cmount filesystem glue",
+            "RelativePath": "cmd/cmount/fs.go",
+            "OfficialGitBlobSHA1": "739ccbed08f47b1cf953c87878b5580de6d5eb29",
+            "OriginalSHA256": "906ce4185d97801846664fcce73a4d40e5f89cd5f83ca32676fcc3318e27849c",
+            "WorkSHA256": "906ce4185d97801846664fcce73a4d40e5f89cd5f83ca32676fcc3318e27849c",
+            "Bytes": 19415,
+            "Unchanged": true
+          },
+          {
+            "Area": "OAuth",
+            "RelativePath": "lib/oauthutil/oauthutil.go",
+            "OfficialGitBlobSHA1": "0f5907e084009cccac871f8c78090aa527c3d0cb",
+            "OriginalSHA256": "46c5c87cc95f9b319cfa7e9b6320f4d3ec9af266efce9b53d3634109fe4c7118",
+            "WorkSHA256": "46c5c87cc95f9b319cfa7e9b6320f4d3ec9af266efce9b53d3634109fe4c7118",
+            "Bytes": 39612,
+            "Unchanged": true
+          },
+          {
+            "Area": "Configuration source",
+            "RelativePath": "fs/config/config.go",
+            "OfficialGitBlobSHA1": "3b24f22952e682d2857311a3773e9c0e0fcdbdf2",
+            "OriginalSHA256": "85fb92c7673dbb5f7cc363de29d5b832b5f9a77a0093edc2b3fc7c46c15d396b",
+            "WorkSHA256": "85fb92c7673dbb5f7cc363de29d5b832b5f9a77a0093edc2b3fc7c46c15d396b",
+            "Bytes": 26379,
+            "Unchanged": true
+          }
+        ],
+        "ProtectedCount": 11,
+        "RegistryChecks": [
+          {
+            "RelativePath": "backend/all/all.go",
+            "OriginalSHA256": "e059ee8a99fb77e9a7f8dfbe48a3baf8e2f183c7c81df53877179193a93dfd35",
+            "WorkSHA256": "598ceafe63ce2797260e1eed118f65c2dc5887e6619af366d4c06fe0650bf688",
+            "ImportListSHA256": "a93dc3eb17dfadecb9209046f67db3b4b4e98e0741f312f29d4ca72df5e1f68a",
+            "ImportCount": 2,
+            "Bytes": 176,
+            "ExactReviewedLayout": true,
+            "DuplicateFree": true
+          },
+          {
+            "RelativePath": "cmd/all/all.go",
+            "OriginalSHA256": "11e0282f2441fd9cde5dcc2944436a36ef23eee6ff1ea65deda4673f4652ebe5",
+            "WorkSHA256": "67e780312220a838fe3d787823a4750ec7d9ed02be792415f6ad75d2b149a2a1",
+            "ImportListSHA256": "d722edc3c9eb1f95ee13998c34009413ff36b95c4e17b780487109e8ef4e196f",
+            "ImportCount": 28,
+            "Bytes": 1214,
+            "ExactReviewedLayout": true,
+            "DuplicateFree": true
+          }
+        ],
+        "RerunStatus": "BLOCKED",
+        "RerunStage": "structure",
+        "RerunCommitAttempts": 0,
+        "RerunPublishedCount": 0,
+        "RerunNoMutation": true,
+        "DuplicateFree": true,
+        "SignedScopeRechecked": true,
+        "MatchesAcceptedArtifact": true
+      }
+    ],
+    "Repeatable": true,
+    "MatchesAcceptedArtifact": true,
+    "NoDuplicateImports": true,
+    "OriginalUnchanged": true,
+    "ProtectedCoreUnchanged": true,
+    "RerunNoMutation": true,
+    "NoApplyOfExportedPatch": true,
+    "NoBuild": true,
+    "FormatterRerun": false,
+    "RuntimeVerified": false,
+    "OverallElapsedMs": 151796
+  },
+  "observed": [
+    "2026-12-30T17:08:09.2570896Z \u001b[36;1m    if ([string]::Equals($case.Name,'PATCH-14.Tests.ps1',[StringComparison]::Ordinal) -and\u001b[0m",
+    "2026-12-30T17:10:34.5338918Z FIXTURE PATCH-14 PASS: independent deterministic pure regenerated bytes/hash, different manifest/content/path/CRLF/NUL and artifact pin refusal, exact distinct marked roots and overlap/alias/protected refusal. No actual export or repeatability claim from fixtures.",
+    "2026-12-30T17:11:19.4220771Z ACTUAL PATCH-14 COPY CHECKS: A=PASS/complete; B=PASS/complete; elapsedMs=48425",
+    "2026-12-30T17:13:02.7823381Z ACTUAL PATCH-14 CHECKS: status=PASS; stage=complete; workspace=2; completed=2; patchAttempts=2; last=BLOCKED/structure; elapsedMs=103349; overallMs=151783",
+    "2026-12-30T17:13:06.5252595Z PASS PATCH-14: exact deterministic repeatability and duplicate refusal; actual proof separate as required.",
+    "2026-12-30T17:13:06.6118524Z PATCH-14 : PASS : Exit code 0"
+  ],
+  "limits": "Only disposable Core source and work copies with authenticated ordinary archive. No real build, module fetch, release, production/user data, exported patch application or actual mount."
+}

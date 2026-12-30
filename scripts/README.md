@@ -12,7 +12,7 @@ Chỉ chạy trong thư mục lab riêng, không trong dữ liệu cá nhân. [W
 New-Workspace -Root 'C:\DedicatedLab\GGDrivePartition-work'
 ```
 
-Thư mục cha phải tồn tại, thuộc lab riêng trên máy cục bộ, không junction/reparse point. Tạo thư mục trống hoặc tái dùng thư mục có marker workspace hợp lệ; không xóa/ghi đè file. Chỉ tạo skeleton, không clone hay tạo GitHub repo. Không dùng root ổ đĩa hoặc thư mục dữ liệu thật. Với checkout, facade dùng đường dẫn trong chính checkout chứ không load code từ workspace người dùng. Mỗi thư mục rỗng được tạo lúc bootstrap; Git chỉ lưu các path có file.
+Thư mục cha phải tồn tại, thuộc lab riêng trên máy cục bộ, không junction/reparse point. Tạo thư mục trống hoặc tái dùng thư mục có marker workspace hợp lệ; không xóa/ghi đè file. Chỉ tạo skeleton, không clone hay tạo GitHub repo. Không dùng root ổ đĩa hoặc thư mục dữ liệu thật. Bootstrap kiểm tra ổ Windows loại fixed có partition tương ứng, không phải subst/net mapping; không nhận UNC, ổ mount-only hoặc volume không kiểm chứng được. Kiểm tra bảo thủ có thể từ chối một số cấu hình ổ cục bộ hợp lệ và không chứng minh mọi virtual disk đều local; chỉ chọn parent lab cục bộ riêng được người dùng chấp thuận. Với checkout, facade dùng đường dẫn trong chính checkout chứ không load code từ workspace người dùng. Mỗi thư mục rỗng được tạo lúc bootstrap; Git chỉ lưu các path có file.
 
 ## Facade
 

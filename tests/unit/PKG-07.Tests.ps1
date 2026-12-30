@@ -85,8 +85,16 @@ try{
             throw 'BLOCKED: actual signed notice lab only on approved hosted Windows.'
         }
         $tag='v1.76.1'
-        $metadata=Join-Path $workspace 'reports/selected-release-pkg07.json'
+        # SRC-02/SRC-04/SRC-05 require this exact snapshot basename.
+        # Use fresh existing private reports parent, as accepted SRC-08 test.
+        $metadata=Join-Path $workspace 'reports/selected-release.json'
+        if((ConvertTo-Src05LocalPath -RawPath $metadata) -cne $metadata -or
+           -not (Test-PathWithinWorkspace -Path $metadata -WorkspaceRoot $workspace) -or (Test-Path -LiteralPath $metadata)){throw 'Fresh private release snapshot required.'}
+        Assert-Src05DirectoryChain -Directory ([IO.DirectoryInfo]::new([IO.Path]::GetDirectoryName($metadata)))
         $release=Select-StableRelease -Version $tag -Releases (Invoke-RcloneReleasePage -Page 1 -TimeoutSec 10) -ReportPath $metadata
+        $snapshot=Get-Item -LiteralPath $metadata -Force -ErrorAction Stop
+        if($snapshot -isnot [IO.FileInfo] -or ($snapshot.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+           $snapshot.FullName -cne $metadata){throw 'Private selected-release snapshot differs.'}
         $assets=@{Source=@{Name='rclone-v1.76.1.tar.gz';Length=17326632};Vendor=@{Name='rclone-v1.76.1-vendor.tar.gz';Length=17562899}}
         foreach($kind in @('Source','Vendor')){
             $pin=$assets[$kind]

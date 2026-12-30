@@ -76,6 +76,38 @@ try{
         throw 'Absent signed input or existing-stage preservation fixture failed.'
     }
     if([IO.File]::ReadAllText($sentinel) -cne 'protected synthetic unchanged'){throw 'Protected fixture changed.'}
+    # Exact checked-in legal notice bytes, not a fixture pretending to be
+    # signed vendor inventory. No network or full module/source download.
+    $supplementModules=[Collections.Generic.Dictionary[string,object]]::new([StringComparer]::Ordinal)
+    $supplementModules.Add('github.com/onsi/ginkgo',[pscustomobject]@{Version='v1.16.5'})
+    $supplementModules.Add('github.com/smartystreets/goconvey',[pscustomobject]@{Version='v1.8.1'})
+    $supplementRequirements=[ordered]@{'github.com/onsi/ginkgo'='v1.16.5';'github.com/smartystreets/goconvey'='v1.8.1'}
+    $gapNames=@('github.com/onsi/ginkgo','github.com/smartystreets/goconvey')
+    $supplementCatalog=[pscustomobject]@{Modules=$supplementModules}
+    $pins=@(Get-Pkg07SupplementPlan -Catalog $supplementCatalog -Requirements $supplementRequirements -Missing $gapNames)
+    if($pins.Count -ne 2 -or @(Get-Pkg07SupplementPlan -Catalog $supplementCatalog -Requirements $supplementRequirements -Missing @()).Count -ne 0){throw 'Exact two-module fixture plan failed.'}
+    Expect-Pkg07Refused {Get-Pkg07SupplementPlan -Catalog $supplementCatalog -Requirements $supplementRequirements -Missing @($gapNames+'unreviewed.example/module')}
+    Expect-Pkg07Refused {Get-Pkg07SupplementPlan -Catalog $supplementCatalog -Requirements $supplementRequirements -Missing @($gapNames[0],$gapNames[0])}
+    $supplementRequirements['github.com/onsi/ginkgo']='v1.16.4'
+    Expect-Pkg07Refused {Get-Pkg07SupplementPlan -Catalog $supplementCatalog -Requirements $supplementRequirements -Missing $gapNames}
+    $supplementRequirements['github.com/onsi/ginkgo']='v1.16.5'
+    Expect-Pkg07Refused {Get-Pkg07SupplementPin -Module 'github.com/onsi/ginkgo' -Version 'v1.16.4'}
+    $supplementWork=[IO.Directory]::CreateDirectory((Join-Path $workspace ('work/pkg07-'+[guid]::NewGuid().ToString('N')))).FullName
+    $supplementBundle=[IO.Directory]::CreateDirectory((Join-Path $supplementWork 'licenses')).FullName
+    foreach($knownPin in $pins){
+        $original=Read-Pkg07SupplementOriginal -Module $knownPin.Module -Version $knownPin.Version
+        $text=[Text.UTF8Encoding]::new($false,$true).GetString($original)
+        $crlf=[Text.UTF8Encoding]::new($false,$true).GetBytes($text.Replace(([string][char]10),([string][char]13+[char]10)))
+        $normal=ConvertFrom-Pkg07SupplementCheckoutBytes -Module $knownPin.Module -Version $knownPin.Version -Bytes $crlf
+        if([Convert]::ToBase64String($normal) -cne [Convert]::ToBase64String($original)){throw 'Complete checkout CRLF not restored to exact LF.'}
+        $damaged=[byte[]]$original.Clone();$damaged[0]=$damaged[0] -bxor 1
+        Expect-Pkg07Refused {ConvertFrom-Pkg07SupplementCheckoutBytes -Module $knownPin.Module -Version $knownPin.Version -Bytes $damaged}
+        $one=Write-Pkg07Supplement -Module $knownPin.Module -Version $knownPin.Version -BundleRoot $supplementBundle -WorkspaceRoot $workspace -Clock $clock -TimeoutSeconds 45
+        if($one.Tree -cne 'upstream-supplement' -or $one.Sha256 -cne $knownPin.Sha256 -or $one.Bytes -ne $knownPin.Bytes -or
+           -not $one.NotFromSignedVendorArchive -or -not $one.ExactOriginalBytesCopied){throw 'Tracked original supplemental byte copy mismatch.'}
+        Expect-Pkg07Refused {Write-Pkg07Supplement -Module $knownPin.Module -Version $knownPin.Version -BundleRoot $supplementBundle -WorkspaceRoot $workspace -Clock $clock -TimeoutSeconds 45}
+    }
+    Write-Output 'FIXTURE PKG-07 SUPPLEMENTS PASS: exact tracked notices, version/gap refusal, approved checkout normalization, mutation and overwrite refusal; actual signed inventory separate.'
     Write-Output 'FIXTURE PKG-07 PASS: exact mixed-byte copy, no overwrite, notice name filter, coverage inventory, real hardlink/junction refusal, missing signed inputs block; no actual upstream copy claim.'
 
     $ownBatch=($env:GITHUB_HEAD_REF -cmatch '\Abatch/[0-9]{8}(?:-[0-9]{3})+\z' -and $env:GITHUB_HEAD_REF -cmatch '-208(?:-|\z)')
@@ -112,14 +144,19 @@ try{
         $actual=Copy-LicenseNotices -Profile plus -WorkspaceRoot $workspace -LabRoot $lab -ProtectedRoots @($protected) -TimeoutSeconds 240
         $summary=[ordered]@{Id=$actual.Id;Status=$actual.Status;Stage=$actual.Stage;Reason=$actual.Reason;Tag=$actual.Tag;Profile=$actual.Profile
             SourceSha256=$actual.SourceSha256;VendorSha256=$actual.VendorSha256;SourceFiles=$actual.SourceFiles;VendorFiles=$actual.VendorFiles
-            NoticeCount=$actual.NoticeCount;NoticeBytes=$actual.NoticeBytes;NoticeManifestSHA256=$actual.NoticeManifestSHA256;CopyingSHA256=$actual.CopyingSHA256
+            NoticeCount=$actual.NoticeCount;NoticeBytes=$actual.NoticeBytes;SignedArchiveNoticeCount=$actual.SignedArchiveNoticeCount;SignedArchiveNoticeBytes=$actual.SignedArchiveNoticeBytes
+            OriginalMissingModuleNotices=$actual.OriginalMissingModuleNotices;SupplementalNoticeCount=$actual.SupplementalNoticeCount;SupplementalNotices=$actual.SupplementalNotices;SupplementNetworkFetch=$actual.SupplementNetworkFetch
+            NoticeManifestSHA256=$actual.NoticeManifestSHA256;CopyingSHA256=$actual.CopyingSHA256
             ModuleCount=$actual.ModuleCount;MissingModuleNotices=$actual.MissingModuleNotices;AncestorCandidateCount=$actual.AncestorCandidateCount
             CopyBytesVerified=$actual.CopyBytesVerified;SourceUnchanged=$actual.SourceUnchanged;ArchivesUnchanged=$actual.ArchivesUnchanged
             LegalComplianceCertified=$actual.LegalComplianceCertified;WinFspBundled=$actual.WinFspBundled;NoUpstreamExecutableRun=$actual.NoUpstreamExecutableRun
             NoSourceBuild=$actual.NoSourceBuild;NoPackagePublished=$actual.NoPackagePublished;OldStageUnchanged=([IO.File]::ReadAllText($oldFile) -ceq 'existing private package fixture')
             ProtectedSentinelUnchanged=([IO.File]::ReadAllText($sentinel) -ceq 'protected synthetic unchanged')}
         Write-Output ('ACTUAL PKG-07 CHECKS: '+(ConvertTo-Json -InputObject $summary -Depth 10 -Compress))
-        if($actual.Status -cne 'PASS' -or $actual.Stage -cne 'complete' -or $actual.NoticeCount -lt 1 -or $actual.NoticeBytes -lt 1 -or $actual.ModuleCount -ne 270 -or
+        if($actual.Status -cne 'PASS' -or $actual.Stage -cne 'complete' -or $actual.NoticeCount -ne 356 -or $actual.NoticeBytes -ne 1439840 -or $actual.ModuleCount -ne 270 -or
+           $actual.SignedArchiveNoticeCount -ne 354 -or $actual.SignedArchiveNoticeBytes -ne 1437492 -or $actual.SupplementalNoticeCount -ne 2 -or $actual.SupplementNetworkFetch -or
+           $actual.OriginalMissingModuleNotices.Count -ne 2 -or @($actual.OriginalMissingModuleNotices|Where-Object {$_ -ceq 'github.com/onsi/ginkgo'}).Count -ne 1 -or
+           @($actual.OriginalMissingModuleNotices|Where-Object {$_ -ceq 'github.com/smartystreets/goconvey'}).Count -ne 1 -or
            $actual.MissingModuleNotices.Count -ne 0 -or -not $actual.CopyBytesVerified -or -not $actual.SourceUnchanged -or -not $actual.ArchivesUnchanged -or
            -not $summary.OldStageUnchanged -or -not $summary.ProtectedSentinelUnchanged -or $actual.LegalComplianceCertified -or $actual.WinFspBundled -or
            -not $actual.NoUpstreamExecutableRun -or -not $actual.NoSourceBuild -or -not $actual.NoPackagePublished){throw 'Actual signed notice copy blocked or failed; no release.'}
@@ -130,7 +167,24 @@ try{
         if((Get-Sha256 -Path $manifest) -cne $actual.NoticeManifestSHA256 -or (Get-Sha256 -Path (Join-Path $licenses 'COPYING')) -cne $actual.CopyingSHA256 -or
            -not [IO.File]::Exists((Join-Path $licenses 'THIRD-PARTY-NOTICES.txt'))){throw 'Published private notice bundle differs.'}
         $manifestData=Read-JsonFile -Path $manifest
-        if($manifestData.Notices.Count -ne $actual.NoticeCount -or $manifestData.ModuleCoverage.Count -ne 270){throw 'Actual private manifest count mismatch.'}
+        if($manifestData.Notices.Count -ne $actual.NoticeCount -or $manifestData.ModuleCoverage.Count -ne 270 -or
+           $manifestData.SupplementalNotices.Count -ne 2 -or @($manifestData.ModuleCoverage|Where-Object Coverage -ceq 'SupplementalExactUpstream').Count -ne 2){throw 'Actual private manifest/coverage count mismatch.'}
+        $known=@(
+            @{Module='github.com/onsi/ginkgo';Version='v1.16.5';Bytes=1062;SHA='3da40f6328f42cbc970672f8129e0ecb6e2cc4f5117a072593ba247276354454';Blob='9415ee72c17f87d26fc640a1b198ae12c675704c';Path='upstream-supplement/github.com/onsi/ginkgo/v1.16.5/LICENSE'},
+            @{Module='github.com/smartystreets/goconvey';Version='v1.8.1';Bytes=1286;SHA='1781d9a48516850d16ca31d53f15aaea89c588148b1c64c73e3167d0345aa8f2';Blob='99ce426bbaa351c50f05c505e3b787e58f92edbb';Path='upstream-supplement/github.com/smartystreets/goconvey/v1.8.1/LICENSE.md'}
+        )
+        foreach($expected in $known){
+            $matchesSupplement=@($manifestData.SupplementalNotices|Where-Object {$_.Module -ceq $expected.Module -and $_.Version -ceq $expected.Version})
+            $coverageEntry=@($manifestData.ModuleCoverage|Where-Object {$_.Module -ceq $expected.Module -and $_.Version -ceq $expected.Version})
+            $target=[IO.Path]::GetFullPath((Join-Path $licenses $expected.Path))
+            if(-not (Test-PathWithinWorkspace -Path $target -WorkspaceRoot $licenses) -or $matchesSupplement.Count -ne 1 -or $coverageEntry.Count -ne 1 -or
+               $coverageEntry[0].Coverage -cne 'SupplementalExactUpstream' -or $matchesSupplement[0].BundlePath -cne $expected.Path -or
+               -not $matchesSupplement[0].NotFromSignedVendorArchive -or -not $matchesSupplement[0].ExactOriginalBytesCopied -or
+               (Get-Sha256 -Path $target) -cne $expected.SHA -or ([IO.FileInfo]::new($target)).Length -ne $expected.Bytes -or
+               (Get-Patch10GitBlobIdentity -Bytes ([IO.File]::ReadAllBytes($target))) -cne $expected.Blob){
+                throw 'Final exact supplemental original bytes/provenance mismatch.'
+            }
+        }
         if((Get-Sha256 -Path $manifest) -cne $actual.NoticeManifestSHA256 -or [IO.File]::ReadAllText($oldFile) -cne 'existing private package fixture'){throw 'Private package output or earlier stage changed.'}
         # These safe synthetic relative UUID paths are reported only after
         # exact actual path, manifest, COPYING, count and old-stage postchecks.

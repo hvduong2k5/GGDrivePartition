@@ -4,6 +4,7 @@
 . (Join-Path $PSScriptRoot '../build/BUILD-03.ps1')
 . (Join-Path $PSScriptRoot '../build/BUILD-05.ps1')
 . (Join-Path $PSScriptRoot '../build/BUILD-08.ps1')
+. (Join-Path $PSScriptRoot 'PKG-07.Supplement.ps1')
 function Test-Pkg07NoticeName {
     param([string]$Name)
     if($Name -match '\.(?:go|c|cpp|h|hpp|cc|rs|py|js|ts|ps1|bat|cmd|sh|exe|dll|lib|so|zip|gz|tar|png|jpg|jpeg|gif|bin|class|jar|o)$'){return $false}
@@ -128,7 +129,7 @@ function Copy-LicenseNotices {
     param([Parameter(Mandatory)][ValidateSet('core','plus',IgnoreCase=$false)][string]$Profile,[Parameter(Mandatory)][string]$WorkspaceRoot,[Parameter(Mandatory)][string]$LabRoot,
         [Parameter(Mandatory)][object[]]$ProtectedRoots,[ValidateRange(60,300)][int]$TimeoutSeconds=240)
     $result=[ordered]@{Id='PKG-07';Status='BLOCKED';Stage='scope';Reason=$null;Tag='v1.76.1';Profile=$null;RelativeOutput=$null;SourceSha256=$null;VendorSha256=$null;SourceFiles=$null;VendorFiles=$null;
-        NoticeCount=0;NoticeBytes=0;NoticeManifestSHA256=$null;CopyingSHA256=$null;ModuleCount=0;MissingModuleNotices=@();AncestorCandidateCount=0;CopyBytesVerified=$false;
+        NoticeCount=0;NoticeBytes=0;SignedArchiveNoticeCount=0;SignedArchiveNoticeBytes=0;SupplementalNoticeCount=0;SupplementalNotices=@();SupplementNetworkFetch=$false;OriginalMissingModuleNotices=@();NoticeManifestSHA256=$null;CopyingSHA256=$null;ModuleCount=0;MissingModuleNotices=@();AncestorCandidateCount=0;CopyBytesVerified=$false;
         SourceUnchanged=$false;ArchivesUnchanged=$false;LegalComplianceCertified=$false;WinFspBundled=$false;NoUpstreamExecutableRun=$true;TrustedArchiveParserOnly=$true;NoSourceBuild=$true;NoPackagePublished=$true;NoUserConfig=$true}
     $clock=[Diagnostics.Stopwatch]::StartNew()
     $ordinaryGuard=$null;$vendorGuard=$null
@@ -190,9 +191,32 @@ function Copy-LicenseNotices {
         $result.ModuleCount=$coverage.Count
         $result.MissingModuleNotices=@($coverage|Where-Object Coverage -ceq 'MissingStandaloneCandidate'|ForEach-Object Module)
         $result.AncestorCandidateCount=@($coverage|Where-Object Coverage -ceq 'AncestorCandidate').Count
+        $result.SignedArchiveNoticeCount=$result.NoticeCount;$result.SignedArchiveNoticeBytes=$result.NoticeBytes
+        $result.OriginalMissingModuleNotices=@($result.MissingModuleNotices)
+        # Preserve prior actual signed inventory without reclassifying it.
+        if($result.SignedArchiveNoticeCount -ne 354 -or $result.SignedArchiveNoticeBytes -ne 1437492 -or $result.ModuleCount -ne 270){
+            throw 'Signed archive notice inventory differs from prior actual Windows proof.'
+        }
+        if((Get-Sha256 -Path (Join-Path $source 'go.mod')) -cne '524c87dc5a14e9933c48e2aeac64397e15fd2023ef315a19e26190928fbc3e64'){
+            throw 'Signed ordinary go.mod differs from accepted dependency evidence.'
+        }
+        $requirements=Get-Build03Requirements -Text (Read-Build03BoundedText -Path (Join-Path $source 'go.mod') -WorkspaceRoot $root -LimitBytes 262144)
+        $rPlan=@(Get-Pkg07SupplementPlan -Catalog $catalog -Requirements $requirements.Requirements -Missing $result.OriginalMissingModuleNotices)
+        $result.Stage='exact upstream notice supplements'
+        $supplementRecords=[Collections.Generic.List[object]]::new()
+        foreach($pin in $rPlan){
+            $gap=@($coverage|Where-Object {$_.Module -ceq $pin.Module -and $_.Version -ceq $pin.Version -and $_.Coverage -ceq 'MissingStandaloneCandidate'})
+            if($gap.Count -ne 1 -or -not $seen.Add($pin.Relative)){throw 'Exact reviewed supplement coverage gap is missing or ambiguous.'}
+            $supplement=Write-Pkg07Supplement -Module $pin.Module -Version $pin.Version -BundleRoot $bundle -WorkspaceRoot $root -Clock $clock -TimeoutSeconds $TimeoutSeconds
+            $supplementRecords.Add($supplement);$records.Add($supplement);$result.NoticeBytes+=$supplement.Bytes
+            $gap[0].Coverage='SupplementalExactUpstream';$gap[0].Candidates=@($supplement.BundlePath)
+        }
+        $result.SupplementalNotices=$supplementRecords.ToArray();$result.SupplementalNoticeCount=$supplementRecords.Count
+        $result.NoticeCount=$records.Count;$result.MissingModuleNotices=@($coverage|Where-Object Coverage -ceq 'MissingStandaloneCandidate'|ForEach-Object Module)
+        if($result.NoticeBytes -gt 32MB){throw 'Combined notice byte bound exceeded.'}
         $manifest=[ordered]@{Schema=1;Tag='v1.76.1';Commit='90b51bb9bccc1df9ab0edb9524b30345315ab00b';OrdinaryArchiveSHA256=$sourceDigest;VendorArchiveSHA256=$vendorDigest
-            Policy='All signed source/vendor standalone notices; no legal certification.'
-            WinFsp='Separate official installation, not distributed in this bundle.';Notices=$records.ToArray();DependencyCatalog=$moduleRecord;ModuleCoverage=$coverage}
+            Policy='All signed source/vendor standalone notices plus independently reviewed exact-version legal supplements; no legal certification.'
+            WinFsp='Separate official installation, not distributed in this bundle.';Notices=$records.ToArray();DependencyCatalog=$moduleRecord;ModuleCoverage=$coverage;OriginalSignedArchiveMissing=$result.OriginalMissingModuleNotices;SupplementalNotices=$result.SupplementalNotices}
         $manifestPath=Join-Path $bundle 'THIRD-PARTY-NOTICES.json'
         Write-JsonFile -Path $manifestPath -Data $manifest
         $indexLines=[Collections.Generic.List[string]]::new()
@@ -201,6 +225,8 @@ function Copy-LicenseNotices {
         $indexLines.Add('WinFsp is separate and is not bundled. Review applicable Go runtime/other distribution terms before release.')
         $indexLines.Add('')
         foreach($record in $records){$indexLines.Add(('{0}  {1} bytes  {2}' -f $record.Sha256,$record.Bytes,$record.BundlePath))}
+        $indexLines.Add('');$indexLines.Add('Exact-version official upstream supplements (not contained in signed vendor archive; see JSON provenance):')
+        foreach($supplement in $result.SupplementalNotices){$indexLines.Add(('{0} {1} {2} {3}' -f $supplement.Module,$supplement.Version,$supplement.OfficialCommitUrl,$supplement.BundlePath))}
         $indexLines.Add('');$indexLines.Add('Modules without standalone candidate (review before package release):')
         foreach($missing in $result.MissingModuleNotices){$indexLines.Add($missing)}
         $indexPath=Join-Path $bundle 'THIRD-PARTY-NOTICES.txt'

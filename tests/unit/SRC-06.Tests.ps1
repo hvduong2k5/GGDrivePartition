@@ -1,7 +1,10 @@
 #requires -Version 7.2
 $ErrorActionPreference='Stop'
 Set-StrictMode -Version Latest
-. (Join-Path $PSScriptRoot '../../scripts/components/src/SRC-06.ps1')
+$facade = Join-Path $PSScriptRoot '../../scripts/fetch.ps1'
+if (Test-Path -LiteralPath $facade -PathType Leaf) { . $facade }
+else { . (Join-Path $PSScriptRoot '../../scripts/components/src/SRC-06.ps1') } # branch created before ENV-09
+if (!(Get-Command Get-ReleaseChecksums -CommandType Function -ErrorAction SilentlyContinue)) { throw 'Checksum function not loaded.' }
 function Assert-Throws([scriptblock]$Action) {
     $thrown=$false; try {$null=& $Action} catch {$thrown=$true}
     if (!$thrown) { throw 'Expected failure.' }

@@ -1,0 +1,36 @@
+{
+  "profile": "core",
+  "backends": [
+    "drive",
+    "local"
+  ],
+  "commands": [
+    "about",
+    "authorize",
+    "backend",
+    "cat",
+    "check",
+    "checksum",
+    "cmount",
+    "config",
+    "copy",
+    "copyto",
+    "delete",
+    "deletefile",
+    "listremotes",
+    "ls",
+    "lsd",
+    "lsf",
+    "lsjson",
+    "mkdir",
+    "mount",
+    "move",
+    "moveto",
+    "obscure",
+    "rc",
+    "rmdir",
+    "rmdirs",
+    "size",
+    "version"
+  ]
+}

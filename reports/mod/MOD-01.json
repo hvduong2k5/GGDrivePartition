@@ -1,0 +1,23 @@
+{
+  "id": "MOD-01",
+  "issue": 58,
+  "status": "PASS",
+  "scope": "Pinned Rclone Core registration manifest only; not a build or mount test.",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/MOD-01.Tests.ps1",
+  "expected": "Every assertion in the reviewed issue-specific test must succeed; exit code 0.",
+  "actual": "2026-12-30T09:11:20.8929433Z MOD-01 : PASS : Exit code 0",
+  "checks": "Drive/local, 27 allowed commands, missing mount, forbidden sync, extra backend.",
+  "runner": "GitHub-hosted windows-latest, pwsh",
+  "verified_head": "63a60dbc99caaebdbaf74619a65120cdcb8cc883",
+  "source_blobs": {
+    "config/modules-core.json": "497ebb4abf2bd4bdd34de6eed0bb6908394794f2",
+    "tests/unit/MOD-01.Tests.ps1": "db2a3e95cc4bc14fa76828fcc8be79ea2add92c2"
+  },
+  "evidence": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52718535738/job/163158189676",
+  "artifact": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52718535738/artifacts/18228090223",
+  "artifact_digest": "sha256:ccc93dcab8ca823aedac6de26259936c94d8f97ff1d45c6677d3538df19f623d",
+  "upstream_registry_blobs": {
+    "backend/all/all.go": "825f3b3eca09237677e3f4996470b223bf56e0db",
+    "cmd/all/all.go": "d17601dfe153bf2a91ee97d2960f701d748e651a"
+  }
+}

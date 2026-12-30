@@ -1,0 +1,89 @@
+{
+  "id": "SRC-11",
+  "issue": 55,
+  "pull_request": 316,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/SRC-11.Tests.ps1",
+  "expected": "Deterministic tracked lock derived from exact accepted upstream tag/commit and signed source checksum, original verified Go/toolchain provenance, target; actual guarded local atomic create/readback semantic match, idempotence and fail-closed invalid/missing/different existing preservation.",
+  "actual": "2026-12-30T14:06:06.0361594Z SRC-11 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "tested_head": "3bde5746f29640b70a1241f77b36e98a4a0065fd",
+  "task_commits": [
+    "3bde5746f29640b70a1241f77b36e98a4a0065fd"
+  ],
+  "tested_blob_shas": {
+    "scripts/components/src/SRC-11.ps1": "a85be8548d8cd46fc0db958403415024b2676732",
+    "tests/unit/SRC-11.Tests.ps1": "e3bfddf91dc3ea6a2865619372bae304ed968d1c",
+    "config/upstream-lock.json": "f373cb4d9748b208638604a60d3bfb81012c08b7"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52765845969",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52765845969/job/163317904618",
+  "artifact": {
+    "id": 18247562359,
+    "digest": "sha256:f91bc77b1fcd6d85a5a689e45d2fe85e87715f1bc80c889d20458d6503f15f2d"
+  },
+  "actualLock": {
+    "Id": "SRC-11",
+    "Status": "PASS",
+    "Tag": "v1.76.1",
+    "Commit": "90b51bb9bccc1df9ab0edb9524b30345315ab00b",
+    "RefObjectSha": "3f37f040b8c8eb13ec633489cf3a44ab60dca308",
+    "SourceArchive": "rclone-v1.76.1.tar.gz",
+    "SourceSha256": "94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2",
+    "GoVersion": "1.27.5",
+    "GoSha256": "d32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1847",
+    "Target": "windows/amd64",
+    "CreatedLockSha256": "4eb8e108f79fcc7c22360abb9bbcd320b679b375b73dffbfa7f5aef9f4e481f9",
+    "TrackedLockSha256": "992389fe20d620ef375b96f58cb94fe7fae655d5e4ffda4243e599c3b794d554",
+    "SemanticMatch": true,
+    "Idempotent": true,
+    "DifferingLockPreserved": true,
+    "UnownedAndReparseRejected": true,
+    "TrackedAndNeighborSentinelsUnchanged": true,
+    "Provenance": {
+      "src03": {
+        "report": "reports/src/SRC-03.json",
+        "testedHead": "7e7cf2ac401feaf0644e981dd0ac82890c737153",
+        "runUrl": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52722326642"
+      },
+      "src07": {
+        "report": "reports/src/SRC-07.json",
+        "testedHead": "ae5f6fa0009cfc7e5f2aa1710c3c460de881c8dd",
+        "runUrl": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52735992418"
+      },
+      "src09": {
+        "report": "reports/src/SRC-09.json",
+        "testedHead": "7d5018f41b1a369873c874bfb96418426063555d",
+        "runUrl": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52739206900"
+      },
+      "src10": {
+        "report": "reports/src/SRC-10.json",
+        "testedHead": "7aa56cdfe7b06ce32d7befdf5e201d252ee1841e",
+        "runUrl": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52763788290"
+      },
+      "com08": {
+        "report": "reports/com/COM-08.json",
+        "testedHead": "d80a67c0ad6b2034a45553b26b53aee3bc523b9c",
+        "jobUrl": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52718666941/job/163158623296"
+      }
+    },
+    "NoBuild": true,
+    "NoNetwork": true
+  },
+  "trackedBlobSha256LF": "041e80a5714ef18d2d808f2ce529d2a35ad679db469f26ea0addc84dda442678",
+  "windowsCheckoutSha256CRLF": "992389fe20d620ef375b96f58cb94fe7fae655d5e4ffda4243e599c3b794d554",
+  "sourceGoFinalGate": {
+    "issue": 54,
+    "manualRun": 52764314564,
+    "ordinaryUnitRun": 52764213771,
+    "mergedHead": "f3bb5560db5f0bca9e59a0ac160113ec54365d7d",
+    "scope": "Original accepted source evidence retained in lock; separate actual final acceptance gate verified before SRC-11."
+  },
+  "observed": [
+    "2026-12-30T14:06:03.2438187Z FIXTURE SRC-11 PASS: synthetic missing, ambiguous, inconsistent provenance and toolchain rejection cases (no claim of new upstream verification).",
+    "2026-12-30T14:06:05.9672156Z {\"Id\":\"SRC-11\",\"Status\":\"PASS\",\"Tag\":\"v1.76.1\",\"Commit\":\"90b51bb9bccc1df9ab0edb9524b30345315ab00b\",\"RefObjectSha\":\"3f37f040b8c8eb13ec633489cf3a44ab60dca308\",\"SourceArchive\":\"rclone-v1.76.1.tar.gz\",\"SourceSha256\":\"94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2\",\"GoVersion\":\"1.27.5\",\"GoSha256\":\"d32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1847\",\"Target\":\"windows/amd64\",\"CreatedLockSha256\":\"4eb8e108f79fcc7c22360abb9bbcd320b679b375b73dffbfa7f5aef9f4e481f9\",\"TrackedLockSha256\":\"992389fe20d620ef375b96f58cb94fe7fae655d5e4ffda4243e599c3b794d554\",\"SemanticMatch\":true,\"Idempotent\":true,\"DifferingLockPreserved\":true,\"UnownedAndReparseRejected\":true,\"TrackedAndNeighborSentinelsUnchanged\":true,\"Provenance\":{\"src03\":{\"report\":\"reports/src/SRC-03.json\",\"testedHead\":\"7e7cf2ac401feaf0644e981dd0ac82890c737153\",\"runUrl\":\"https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52722326642\"},\"src07\":{\"report\":\"reports/src/SRC-07.json\",\"testedHead\":\"ae5f6fa0009cfc7e5f2aa1710c3c460de881c8dd\",\"runUrl\":\"https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52735992418\"},\"src09\":{\"report\":\"reports/src/SRC-09.json\",\"testedHead\":\"7d5018f41b1a369873c874bfb96418426063555d\",\"runUrl\":\"https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52739206900\"},\"src10\":{\"report\":\"reports/src/SRC-10.json\",\"testedHead\":\"7aa56cdfe7b06ce32d7befdf5e201d252ee1841e\",\"runUrl\":\"https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52763788290\"},\"com08\":{\"report\":\"reports/com/COM-08.json\",\"testedHead\":\"d80a67c0ad6b2034a45553b26b53aee3bc523b9c\",\"jobUrl\":\"https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52718666941/job/163158623296\"}},\"NoBuild\":true,\"NoNetwork\":true}",
+    "2026-12-30T14:06:05.9682748Z ACTUAL SRC-11 PASS: accepted provenance reconstructed into atomic Windows local lock; checked-in lock matches, missing-field/differing file preserved, no upstream or config mutation beyond test fixture.",
+    "2026-12-30T14:06:06.0361594Z SRC-11 : PASS : Exit code 0"
+  ],
+  "scope": "No network/build/install; reconstructs previously accepted source provenance. Tracked Git LF file and actual Windows CRLF checkout have distinct byte hashes corroborated independently; created JSON serialization may differ, verified semantic exact match and idempotence. No upstream or real config mutation."
+}

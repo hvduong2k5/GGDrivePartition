@@ -107,7 +107,7 @@ function Get-ReleaseChecksums {
         [IO.File]::WriteAllBytes($keyPath,$keys); [IO.File]::WriteAllBytes($sumPath,$sums)
         # Use the downloaded public-key packets as an explicit, isolated keyring
         # without importing into any default key database. Pin VALIDSIG below.
-        $keyRing=[IO.Path]::Combine($dir.FullName,'release.gpg')
+        $keyRing=[IO.Path]::Combine($gpgHome,'release.gpg')
         $dearmor=Invoke-Src06Gpg -Executable $gpg.Source -GpgHome $gpgHome -Arguments @('--output',$keyRing,'--dearmor',$keyPath) -TimeoutSeconds $TimeoutSeconds
         if ($dearmor.ExitCode -ne 0 -or ![IO.File]::Exists($keyRing) -or (Get-Item -LiteralPath $keyRing).Length -le 0) {
             $detail=$dearmor.Status.Replace($dir.FullName,'<isolated-temp>')
@@ -115,7 +115,7 @@ function Get-ReleaseChecksums {
             if ($detail.Length -gt 500) {$detail=$detail.Substring(0,500)}
             throw ('GPG public key decoding failed (exit '+$dearmor.ExitCode+'): '+$detail)
         }
-        $verify=Invoke-Src06Gpg -Executable $gpg.Source -GpgHome $gpgHome -Arguments @('--no-default-keyring','--keyring',$keyRing,'--decrypt',$sumPath) -TimeoutSeconds $TimeoutSeconds
+        $verify=Invoke-Src06Gpg -Executable $gpg.Source -GpgHome $gpgHome -Arguments @('--no-default-keyring','--keyring','release.gpg','--decrypt',$sumPath) -TimeoutSeconds $TimeoutSeconds
         if ($verify.ExitCode -ne 0) {
             $detail=$verify.Status.Replace($dir.FullName,'<isolated-temp>')
             $detail=($detail -replace '[\r\n]+','; ')

@@ -1,0 +1,21 @@
+{
+  "id": "ENV-04",
+  "status": "PASS",
+  "command": "pwsh -NoLogo -NoProfile -NonInteractive -File tests/unit/ENV-04.Tests.ps1",
+  "expected": "PowerShell >= 7, script execution",
+  "actual": {
+    "Version": "7.6.11",
+    "Edition": "Core",
+    "ScriptResult": 42
+  },
+  "unit_test_result": "Exit code 0; real probe and negative-case assertions passed",
+  "tested_pr_head": "8a44e29a2325d8db87afe87eb32d718b2f8a34b3",
+  "source_blob": "da4498123e3084a55ddaa5b902067830465d02b4",
+  "test_blob": "1c46ab1665b1184d62b640cb0d8a1898d4660a80",
+  "runner": "GitHub Actions windows-latest",
+  "workflow_run": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52719022003",
+  "job": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52719022003/job/163159812226",
+  "artifact": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52719022003/artifacts/18227851742",
+  "artifact_name": "windows-unit-evidence-52719022003-1",
+  "scope": "Ephemeral Windows CI runner only; does not describe a user's workstation."
+}

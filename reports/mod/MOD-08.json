@@ -1,0 +1,43 @@
+{
+  "id": "MOD-08",
+  "issue": 65,
+  "pull_request": 310,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/MOD-08.Tests.ps1 (actual issue-token live branch)",
+  "expected": "All selected exact Core/Plus module paths present in official authenticated Rclone v1.76.1 source; reject missing/changed/alias/invalid registry; read-only source and static mount/cmount identity.",
+  "actual": "2026-12-30T11:42:41.9599691Z MOD-08 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "tested_head": "b13c500edb774bc5bab7b017312a8b82f1953661",
+  "task_commits": [
+    "3702b65cf366965b7d955b7158d399c6b0b9b938"
+  ],
+  "tested_blob_shas": {
+    "scripts/components/mod/MOD-08.ps1": "9875e282b6fed049da2129d75418f0fdfaf854a1",
+    "tests/unit/MOD-08.Tests.ps1": "b97cb574f0185b127b888736af4237df286df68e"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52742513398",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52742513398/job/163239015445",
+  "artifact": {
+    "id": 18237498283,
+    "digest": "sha256:268ff74ff2a79a1489f9f86be8bdca1b3cb6a472e7e332c42164862f4355caca"
+  },
+  "observed": [
+    "2026-12-30T11:42:32.6014349Z MOD-08 FIXTURES PASS: exact selected paths, required/optional policy, missing/changed/case alias rejection; not actual upstream proof.",
+    "2026-12-30T11:42:41.4213736Z ACTUAL MOD-08 PASS: v1.76.1; signed SHA256 94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2; backend registry SHA256 e059ee8a99fb77e9a7f8dfbe48a3baf8e2f183c7c81df53877179193a93dfd35; command registry SHA256 11e0282f2441fd9cde5dcc2944436a36ef23eee6ff1ea65deda4673f4652ebe5; core=29/29, plus=33/33, total=62/62; missing=0 changed=0; read-only",
+    "2026-12-30T11:42:41.8930455Z PASS MOD-08: fixture policy and path controls; actual proof separate as required.",
+    "2026-12-30T11:42:41.9599691Z MOD-08 : PASS : Exit code 0"
+  ],
+  "actualVerifiedMetadata": {
+    "tag": "v1.76.1",
+    "signedSHA256": "94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2",
+    "backendRegistrySHA256": "e059ee8a99fb77e9a7f8dfbe48a3baf8e2f183c7c81df53877179193a93dfd35",
+    "commandRegistrySHA256": "11e0282f2441fd9cde5dcc2944436a36ef23eee6ff1ea65deda4673f4652ebe5",
+    "coreMatches": 29,
+    "plusMatches": 33,
+    "totalMatches": 62,
+    "missing": 0,
+    "changed": 0,
+    "runtimeVerified": false
+  },
+  "scope": "Actual 29/29 Core and 33/33 Plus entries match exact registered Go source packages, no missing/changed, both registry SHA256 independently match accepted pinned official source. No installed toolchain/WinFsp, runtime mount, actual Drive data, binary execution, release or source modification claimed."
+}

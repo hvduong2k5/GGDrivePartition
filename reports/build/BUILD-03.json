@@ -1,0 +1,51 @@
+{
+  "id": "BUILD-03",
+  "issue": 83,
+  "pull_request": 310,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/BUILD-03.Tests.ps1 (actual issue-token live branch)",
+  "expected": "Fresh signed ordinary and vendor archives, verify immutable ordinary go.mod against authenticated copy and every required module version/explicit marker plus every listed Go package in private vendor extraction; if vendor absent, BLOCKED without fetch; no arbitrary dependency fetch/build.",
+  "actual": "2026-12-30T11:41:58.4945960Z BUILD-03 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "tested_head": "b13c500edb774bc5bab7b017312a8b82f1953661",
+  "task_commits": [
+    "b13c500edb774bc5bab7b017312a8b82f1953661"
+  ],
+  "tested_blob_shas": {
+    "scripts/components/build/BUILD-03.ps1": "8b18990fe288769508cd816353e6232059b9a7ac",
+    "tests/unit/BUILD-03.Tests.ps1": "eac1968457459972aa0b743061d788a81a378a14",
+    "docs/BUILD-03-vendor.md": "552360f6642f4ebb1453bb41b32989823d0404dd"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52742513398",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52742513398/job/163239015445",
+  "artifact": {
+    "id": 18237498283,
+    "digest": "sha256:268ff74ff2a79a1489f9f86be8bdca1b3cb6a472e7e332c42164862f4355caca"
+  },
+  "observed": [
+    "2026-12-30T11:41:39.8392100Z ACTUAL BUILD-03 SOURCE: freshly extracted ordinary archive has no vendor dir; early BLOCKED without claiming authenticated module metadata; no implicit dependency download.",
+    "2026-12-30T11:41:57.4540403Z ACTUAL BUILD-03 CHECKS: {\"status\":\"PASS\",\"stage\":\"complete\",\"reason\":null,\"sourceDigest\":\"94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2\",\"sourceSigner\":\"FBF737ECE9F8AB18604BD2AC93935E02FF3B54FA\",\"authenticatedGoModDigest\":\"524c87dc5a14e9933c48e2aeac64397e15fd2023ef315a19e26190928fbc3e64\",\"vendorDigest\":\"ced1d4ebbdd66e402fb1fa14c1b7f27f04b0c24d0dcdc494fb64812c8274fe9e\",\"vendorSigner\":\"FBF737ECE9F8AB18604BD2AC93935E02FF3B54FA\",\"vendorFiles\":8611,\"vendorDirectories\":1633,\"vendorBytes\":85824103,\"requiredModules\":270,\"vendorModules\":270,\"vendorPackages\":1187,\"go\":\"1.26.0\",\"metadataConsistent\":true,\"buildExecuted\":false}",
+    "2026-12-30T11:41:57.4567126Z ACTUAL BUILD-03 PASS: tag=v1.76.1; sourceSHA=94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2; vendorSHA=ced1d4ebbdd66e402fb1fa14c1b7f27f04b0c24d0dcdc494fb64812c8274fe9e; signer=FBF737ECE9F8AB18604BD2AC93935E02FF3B54FA; required=270; vendorModules=270; vendorPackages=1187; vendorFiles=8611; authenticatedGoModSHA=524c87dc5a14e9933c48e2aeac64397e15fd2023ef315a19e26190928fbc3e64; official vendor dependencies materialized only in disposable validation copy and removed; immutable source unchanged; no build.",
+    "2026-12-30T11:41:58.4945960Z BUILD-03 : PASS : Exit code 0"
+  ],
+  "actualVerifiedMetadata": {
+    "status": "PASS",
+    "stage": "complete",
+    "reason": null,
+    "sourceDigest": "94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2",
+    "sourceSigner": "FBF737ECE9F8AB18604BD2AC93935E02FF3B54FA",
+    "authenticatedGoModDigest": "524c87dc5a14e9933c48e2aeac64397e15fd2023ef315a19e26190928fbc3e64",
+    "vendorDigest": "ced1d4ebbdd66e402fb1fa14c1b7f27f04b0c24d0dcdc494fb64812c8274fe9e",
+    "vendorSigner": "FBF737ECE9F8AB18604BD2AC93935E02FF3B54FA",
+    "vendorFiles": 8611,
+    "vendorDirectories": 1633,
+    "vendorBytes": 85824103,
+    "requiredModules": 270,
+    "vendorModules": 270,
+    "vendorPackages": 1187,
+    "go": "1.26.0",
+    "metadataConsistent": true,
+    "buildExecuted": false
+  },
+  "scope": "Actual authenticated separate vendor archive 8611 files, 1633 directories, 85824103 expanded bytes; 270/270 required modules and 1187 listed packages present. Fresh ordinary/vendored signatures match trusted publisher; actual authenticated go.mod digest equals SRC09. Private validation copy cleaned; immutable upstream untouched. No Go build or execution. No installed toolchain/WinFsp, runtime mount, actual Drive data, binary execution, release or source modification claimed."
+}

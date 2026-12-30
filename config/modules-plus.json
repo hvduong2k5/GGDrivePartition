@@ -1,0 +1,40 @@
+{
+  "profile": "plus",
+  "backends": [
+    "crypt",
+    "drive",
+    "local",
+    "union"
+  ],
+  "commands": [
+    "about",
+    "authorize",
+    "backend",
+    "cat",
+    "check",
+    "checksum",
+    "cmount",
+    "config",
+    "copy",
+    "copyto",
+    "cryptcheck",
+    "dedupe",
+    "delete",
+    "deletefile",
+    "listremotes",
+    "ls",
+    "lsd",
+    "lsf",
+    "lsjson",
+    "mkdir",
+    "mount",
+    "move",
+    "moveto",
+    "obscure",
+    "rc",
+    "rmdir",
+    "rmdirs",
+    "size",
+    "version"
+  ]
+}

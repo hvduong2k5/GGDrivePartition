@@ -23,7 +23,13 @@ foreach ($bytes in @(2,3,4)) {
     try {
         $action={ Copy-Src05ExactBody -InputStream $inputStream -OutputStream $outputStream -ExpectedBytes 3 -CancellationToken ([Threading.CancellationToken]::None) }
         if ($bytes -ne 3) { Expect-Rejected $action }
-        elseif ((& $action) -ne 3 -or $outputStream.Length -ne 3) { throw 'Exact-body copy failed.' }
+        else {
+            $result=@(& $action)
+            if ($result.Count -ne 1 -or $result[0] -isnot [long] -or $result[0] -ne 3 -or $outputStream.Length -ne 3) {
+                $types=@($result | ForEach-Object { if ($null -eq $_) {'null'} else {$_.GetType().FullName} }) -join ','
+                throw "Exact-body copy failed: result count=$($result.Count); types=$types; output bytes=$($outputStream.Length)."
+            }
+        }
     } finally { $inputStream.Dispose(); $outputStream.Dispose() }
 }
 if (-not (Test-Src05ReleaseRedirect ([uri]'https://release-assets.githubusercontent.com/github-production-release-asset-2e65be/1/fixture?signature=fixture'))) { throw 'Known release CDN origin rejected.' }

@@ -36,11 +36,11 @@ function Copy-Src05ExactBody {
     [long]$total=0
     while (($n=$InputStream.ReadAsync($buffer,0,$buffer.Length,$CancellationToken).GetAwaiter().GetResult()) -gt 0) {
         if ($total+$n -gt $ExpectedBytes) { throw [IO.InvalidDataException]::new('Archive body exceeds expected length.') }
-        $OutputStream.WriteAsync($buffer,0,$n,$CancellationToken).GetAwaiter().GetResult()
+        [void]$OutputStream.WriteAsync($buffer,0,$n,$CancellationToken).GetAwaiter().GetResult()
         $total+=$n
     }
     if ($total -ne $ExpectedBytes) { throw [IO.InvalidDataException]::new('Archive body is truncated.') }
-    return $total
+    return [long]$total
 }
 function Invoke-Src05ArchiveAttempt {
     param([uri]$Url,[IO.Stream]$Target,[long]$ExpectedBytes,[int]$TimeoutSeconds)
@@ -137,7 +137,7 @@ function Download-SourceArchive {
             $file=[IO.File]::Open($partial,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
             $owned=$true
             $bytes=Invoke-Src05ArchiveAttempt -Url ([uri]$Url) -Target $file -ExpectedBytes $expected -TimeoutSeconds $TimeoutSeconds
-            $file.Flush($true); $file.Dispose(); $file=$null
+            [void]$file.Flush($true); [void]$file.Dispose(); $file=$null
             Assert-Src05ParentChain -RequireDownloads
             $pi=Get-Item -LiteralPath $partial -Force -ErrorAction Stop
             if ($pi -isnot [IO.FileInfo] -or ($pi.Attributes -band [IO.FileAttributes]::ReparsePoint) -or $pi.Length -ne $bytes) { throw 'Partial file no longer matches completed download.' }

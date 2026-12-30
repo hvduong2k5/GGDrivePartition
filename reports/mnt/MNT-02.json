@@ -1,0 +1,16 @@
+{
+  "id": "MNT-02",
+  "issue": 106,
+  "status": "PASS",
+  "scope": "Pure Windows drive-letter syntax and normalization only; no drive was mounted or modified.",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/MNT-02.Tests.ps1",
+  "expected": "All 128 ASCII first-character cases, malformed/non-string cases and canonical output assertions succeed; exit code 0.",
+  "actual": "2026-12-30T09:10:49.8112570Z MNT-02 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest, pwsh",
+  "verified_head": "0b564c032aeae41ede4579c2664cf4c98e1fc594",
+  "source_blob": "8adb2d7d5555637aab6761b6ed7a58e8a9c42210",
+  "test_blob": "506c0696369a06d9b86af9a6e2e60684c20cd8da",
+  "evidence": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52718453252/job/163157909666",
+  "artifact": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52718453252/artifacts/18227071741",
+  "artifact_digest": "sha256:a918d339ad7d1a9bac72660880cafb20fe25cca064721a07ada8e1643ea8a1f5"
+}

@@ -126,11 +126,49 @@ if ($Live -or $batchLive) {
         $checkWorkspace=New-Workspace -Root (Join-Path $lab 'check-workspace')
         $checkSaved=Save-UpstreamLockFile -WorkspaceRoot $checkWorkspace
         Assert-Patch13 ($checkSaved.Status -ceq 'PASS' -and $checkSaved.Lock['sha256'] -ceq $locked['sha256']) 'same accepted check source lock'
-        $archiveTarget=[IO.Path]::Combine($checkWorkspace,'upstream','downloads',$assetName)
-        if (-not (Test-PathWithinWorkspace -Path $download.Path -WorkspaceRoot $workspace) -or -not (Test-PathWithinWorkspace -Path $archiveTarget -WorkspaceRoot $checkWorkspace) -or
-            (Get-Sha256 -Path $download.Path) -cne $locked['sha256']) { throw 'ACTUAL PATCH-13 BLOCKED: unsafe check archive fixture.' }
-        [IO.File]::Copy($download.Path,$archiveTarget,$false)
-        Assert-Patch13 ((Get-Sha256 -Path $archiveTarget) -ceq $locked['sha256']) 'pristine check archive bytes match separately verified source'
+        # ENV-09 creates upstream/ but not its downloads/ child. Establish
+        # both marked local workspaces, then create ONLY this exact missing
+        # directory. Never follow an alias or overwrite an existing file.
+        Assert-Patch13Isolation -Workspace $workspace -LabRoot $lab -ProtectedRoots @($protected)
+        Assert-Patch13Isolation -Workspace $checkWorkspace -LabRoot $lab -ProtectedRoots @($protected)
+        $checkUpstream=Resolve-Patch02ExactChild -Parent $checkWorkspace -Name 'upstream' -Directory $true
+        $checkDownloads=[IO.Path]::Combine($checkUpstream,'downloads')
+        if (-not (Test-Patch11ExactString -Actual $checkUpstream -Expected ([IO.Path]::Combine($checkWorkspace,'upstream'))) -or
+            -not (Test-PathWithinWorkspace -Path $checkDownloads -WorkspaceRoot $checkWorkspace)) { throw 'ACTUAL PATCH-13 BLOCKED: unsafe check downloads parent.' }
+        $entryCount=0
+        foreach ($entry in [IO.Directory]::EnumerateFileSystemEntries($checkUpstream)) {
+            $entryCount++;if ($entryCount -gt 4096) { throw 'ACTUAL PATCH-13 BLOCKED: check upstream entries exceeded bound.' }
+            if ([string]::Equals([IO.Path]::GetFileName($entry),'downloads',[StringComparison]::OrdinalIgnoreCase)) { throw 'ACTUAL PATCH-13 BLOCKED: check downloads path unexpectedly occupied or aliased.' }
+        }
+        [void][IO.Directory]::CreateDirectory($checkDownloads)
+        $actualDownloads=Resolve-Patch02ExactChild -Parent $checkUpstream -Name 'downloads' -Directory $true
+        if (-not (Test-Patch11ExactString -Actual $actualDownloads -Expected $checkDownloads) -or
+            -not (Test-PathWithinWorkspace -Path $actualDownloads -WorkspaceRoot $checkWorkspace)) { throw 'ACTUAL PATCH-13 BLOCKED: created check downloads is not exact ordinary directory.' }
+        Assert-Src05DirectoryChain -Directory ([IO.DirectoryInfo]::new($actualDownloads))
+        $archiveTarget=[IO.Path]::Combine($actualDownloads,$assetName)
+        if (-not (Test-PathWithinWorkspace -Path $archiveTarget -WorkspaceRoot $checkWorkspace)) { throw 'ACTUAL PATCH-13 BLOCKED: unsafe archive target.' }
+        $entryCount=0
+        foreach ($entry in [IO.Directory]::EnumerateFileSystemEntries($actualDownloads)) {
+            $entryCount++;if ($entryCount -gt 4096) { throw 'ACTUAL PATCH-13 BLOCKED: downloads entries exceeded bound.' }
+            if ([string]::Equals([IO.Path]::GetFileName($entry),$assetName,[StringComparison]::OrdinalIgnoreCase)) { throw 'ACTUAL PATCH-13 BLOCKED: check archive target unexpectedly occupied.' }
+        }
+        $sourceUpstream=Resolve-Patch02ExactChild -Parent $workspace -Name 'upstream' -Directory $true
+        $sourceDownloads=Resolve-Patch02ExactChild -Parent $sourceUpstream -Name 'downloads' -Directory $true
+        $sourceArchive=Resolve-Patch02ExactChild -Parent $sourceDownloads -Name $assetName -Directory $false
+        $checkedArchive=Get-Src07CheckedArchive -Path $sourceArchive
+        if (-not (Test-Patch11ExactString -Actual $sourceArchive -Expected $download.Path) -or
+            -not (Test-PathWithinWorkspace -Path $sourceArchive -WorkspaceRoot $workspace) -or
+            -not (Test-Patch11ExactString -Actual $checkedArchive.Version -Expected $tag) -or
+            -not (Test-Patch11ExactString -Actual $checkedArchive.AssetName -Expected $assetName) -or
+            $checkedArchive.Length -ne $locked['sourceArchiveBytes'] -or
+            -not (Test-Patch11ExactString -Actual (Get-Sha256 -Path $sourceArchive) -Expected $locked['sha256'])) { throw 'ACTUAL PATCH-13 BLOCKED: original signed archive fixture changed.' }
+        [IO.File]::Copy($sourceArchive,$archiveTarget,$false)
+        $copiedArchive=Resolve-Patch02ExactChild -Parent $actualDownloads -Name $assetName -Directory $false
+        $copiedArchiveCheck=Get-Src07CheckedArchive -Path $copiedArchive
+        Assert-Patch13 ((Test-Patch11ExactString -Actual $copiedArchive -Expected $archiveTarget) -and
+            $copiedArchiveCheck.Length -eq $locked['sourceArchiveBytes'] -and
+            (Test-Patch11ExactString -Actual (Get-Sha256 -Path $copiedArchive) -Expected $locked['sha256'])) 'pristine check archive bytes match separately verified source'
+        Write-Output ("ACTUAL PATCH-13 CHECK ARCHIVE COPY: exact downloads directory; bytes={0}; SHA256 verified; elapsedMs={1}" -f $copiedArchiveCheck.Length,$timer.ElapsedMilliseconds)
         $checkOriginal=[IO.Path]::Combine($checkWorkspace,'upstream',$tag)
         $checkExpanded=Expand-SourceArchive -Path $archiveTarget -Destination $checkOriginal -LabRoot $lab -ProtectedRoots @($protected) -VerificationTimeoutSeconds 10 -ExtractionTimeoutSeconds 40
         Assert-Patch13 ($checkExpanded.Status -ceq 'PASS' -and $checkExpanded.AuthenticatedDigest -ceq $locked['sha256']) 'actual check signed extraction'

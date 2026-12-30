@@ -1,0 +1,10 @@
+{
+  "id": "PATCH-04",
+  "status": "BLOCKED",
+  "command": "pwsh -NoProfile -File tests/unit/PATCH-04.Tests.ps1",
+  "expected": "Go AST parser returns exact 78 pinned upstream imports plus synthetic aliases/comments/build constraints/offsets and rejects malformed syntax.",
+  "actual": "Pinned fixture fetched and helper/wrapper authored. Initial Linux stage lacks PowerShell; actual test pending.",
+  "upstream": "https://github.com/rclone/rclone/blob/v1.76.1/cmd/all/all.go",
+  "fixture_blob": "d17601dfe153bf2a91ee97d2960f701d748e651a",
+  "scope": "Read-only parser; no upstream edit; no auth, VFS, cache or driver operation."
+}

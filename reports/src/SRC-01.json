@@ -1,0 +1,23 @@
+{
+  "id": "SRC-01",
+  "issue": 45,
+  "pull_request": 290,
+  "status": "PASS",
+  "scope": "Windows CI official unauthenticated public Rclone Releases API GET plus deterministic fixture success/failure cases; no upstream writes or artifact execution",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/SRC-01.Tests.ps1",
+  "expected": "Exit code 0, live official tag+URL+date and saved valid list, fixture cases for failure/untrusted URL/incomplete pagination preserve prior report",
+  "actual": "Exit code 0",
+  "tested_head": "5f666aa3077aa0a6685e0457c1fcf81056bad5a4",
+  "source_blob_sha": "ca7ea9819b8667fec904b3ecc3cb6622d7a1f858",
+  "test_blob_sha": "822022fb155ca31d163821839437b462a0e8b6d3",
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52720516766",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52720516766/job/163164836926",
+  "artifact_name": "windows-unit-evidence-52720516766-1",
+  "artifact_id": 18227024229,
+  "artifact_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52720516766/artifacts/18227024229",
+  "artifact_status_at_check": "available",
+  "observed": [
+    "2026-12-30T09:23:58.3315761Z SRC-01 LIVE PASS: count=135; tag=v1.76.1; published=2026-12-09T20:24:19.0000000+00:00; url=https://github.com/rclone/rclone/releases/tag/v1.76.1",
+    "2026-12-30T09:23:58.5899043Z SRC-01 : PASS : Exit code 0"
+  ]
+}

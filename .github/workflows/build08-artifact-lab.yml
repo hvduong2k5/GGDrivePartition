@@ -1,0 +1,85 @@
+name: BUILD-08 approved retained artifact checks
+on:
+  workflow_dispatch:
+    inputs:
+      approve_retained_artifacts:
+        description: 'Approve read-only retrieval of three exact existing build artifacts to hosted Windows only'
+        required: true
+        type: boolean
+        default: false
+      batch_branch:
+        description: 'Reviewed batch/YYYYMMDD-... task branch'
+        required: true
+        type: string
+      reviewed_sha:
+        description: 'Exact reviewed 40-character task HEAD'
+        required: true
+        type: string
+      task:
+        description: 'Exact ready reviewed artifact check(s)'
+        required: true
+        type: choice
+        options: ['088', '089', '090', '092', '089-090-092']
+        default: '088'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: approved-retained-artifact-lab
+  cancel-in-progress: false
+jobs:
+  artifact-check:
+    if: github.ref == 'refs/heads/main' && github.repository == 'hvduong2k5/GGDrivePartition' && inputs.approve_retained_artifacts
+    runs-on: windows-2025
+    timeout-minutes: 15
+    env:
+      GGDP_ARTIFACT_APPROVED: 'true'
+      GGDP_ARTIFACT_BRANCH: ${{ inputs.batch_branch }}
+      GGDP_ARTIFACT_SHA: ${{ inputs.reviewed_sha }}
+      GGDP_ARTIFACT_TASK: ${{ inputs.task }}
+    steps:
+      - name: Validate explicit reviewed task target
+        shell: pwsh
+        env:
+          GGDP_RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: |
+          $ErrorActionPreference='Stop'
+          if ($env:GITHUB_EVENT_NAME -cne 'workflow_dispatch' -or $env:GGDP_RUNNER_ENVIRONMENT -cne 'github-hosted' -or
+              $env:GITHUB_REF -cne 'refs/heads/main' -or $env:GITHUB_REPOSITORY -cne 'hvduong2k5/GGDrivePartition' -or
+              $env:GGDP_ARTIFACT_BRANCH -cnotmatch '\Abatch/[0-9]{8}(?:-[0-9]{3})+\z' -or
+              $env:GGDP_ARTIFACT_SHA -cnotmatch '\A[0-9a-f]{40}\z' -or
+              $env:GGDP_ARTIFACT_TASK -cnotin @('088','089','090','092','089-090-092')) { throw 'Unapproved target.' }
+          foreach ($task in ($env:GGDP_ARTIFACT_TASK -split '-')) {
+            if ($env:GGDP_ARTIFACT_BRANCH -cnotmatch ('-'+$task+'(?:-|\z)')) { throw 'Task not included in reviewed branch.' }
+          }
+      - name: Check out reviewed batch branch only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: refs/heads/${{ inputs.batch_branch }}
+          persist-credentials: false
+          fetch-depth: 1
+          submodules: false
+          lfs: false
+      - name: Verify exact reviewed checkout
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $actual=& git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or ([string]$actual).Trim() -cne $env:GGDP_ARTIFACT_SHA) { throw 'Reviewed task branch HEAD changed.' }
+      - name: Retrieve exact retained artifacts and run selected test only
+        id: artifact_lab
+        shell: pwsh
+        env:
+          GGDP_RUNNER_ENVIRONMENT: ${{ runner.environment }}
+          GGDP_ARTIFACT_READ_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference='Stop'
+          & ./tests/runtime/BUILD-08.ArtifactLab.ps1
+      - name: Retain only bounded nonsecret verification evidence
+        if: always() && steps.artifact_lab.outputs.evidence_path != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: artifact-check-${{ inputs.task }}-${{ inputs.reviewed_sha }}
+          path: ${{ steps.artifact_lab.outputs.evidence_path }}
+          if-no-files-found: error
+          retention-days: 7

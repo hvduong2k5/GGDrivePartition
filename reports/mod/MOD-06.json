@@ -1,0 +1,39 @@
+{
+  "id": "MOD-06",
+  "issue": 63,
+  "pull_request": 309,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/MOD-06.Tests.ps1 (actual issue-token live branch)",
+  "expected": "Actual read-only inventory of verified extracted backend registry and Go package directories, exact 70 registered imports and drive/local/crypt/union, bounded traversal/registry parser; fixture invalid proof and collisions denied.",
+  "actual": "2026-12-30T11:21:21.2538698Z MOD-06 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "tested_head": "7d5018f41b1a369873c874bfb96418426063555d",
+  "task_commits": [
+    "7431e42d4495dfcedafa532bcfd00e79f72d624e"
+  ],
+  "tested_blob_shas": {
+    "scripts/components/mod/MOD-06.ps1": "c4989eb0de0cc9a9a0c9646977e5b4e18ea9a408",
+    "tests/unit/MOD-06.Tests.ps1": "76ee0cc075dc96a5ff8f30f9e70f673735689ef0"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52739206900",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52739206900/job/163227904281",
+  "artifact": {
+    "id": 18235768839,
+    "digest": "sha256:7895f6ac12b07820db918679aec8c25cb0aec9629a34df104144778d9c82ab1c"
+  },
+  "observed": [
+    "2026-12-30T11:21:07.9207793Z MOD-06 FIXTURES PASS: read-only synthetic inventory and rejected unverified receipt; not official source proof.",
+    "2026-12-30T11:21:20.3793844Z ACTUAL MOD-06 PASS: rclone-v1.76.1.tar.gz; signed SHA256 94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2; extraction files=2850; registry SHA256 e059ee8a99fb77e9a7f8dfbe48a3baf8e2f183c7c81df53877179193a93dfd35; imports=70; packages=119; GoFiles=280; exact drive/local/crypt/union; read-only",
+    "2026-12-30T11:21:21.2152552Z PASS MOD-06: backend registry/package inventory controls; actual proof separate as required.",
+    "2026-12-30T11:21:21.2538698Z MOD-06 : PASS : Exit code 0"
+  ],
+  "scope": "Actual signed extracted upstream read-only source and trusted local Go parser helper only. 70 registry imports,119 package directories,280 non-test Go files; not count of enabled Lite modules. No upstream Rclone compilation/execution.",
+  "actualRegistryInventory": {
+    "sha": "94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2",
+    "files": 2850,
+    "registrySha": "e059ee8a99fb77e9a7f8dfbe48a3baf8e2f183c7c81df53877179193a93dfd35",
+    "imports": 70,
+    "packages": 119,
+    "goFiles": 280
+  }
+}

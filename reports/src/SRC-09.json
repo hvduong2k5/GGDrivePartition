@@ -1,0 +1,80 @@
+{
+  "id": "SRC-09",
+  "issue": 53,
+  "pull_request": 309,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/SRC-09.Tests.ps1 (actual issue-token live branch)",
+  "expected": "Actual signed extracted source VERSION/go.mod/Windows release workflow/changelog read-only, minimum Go and deterministic pin with source file hashes, no inference historical compiler.",
+  "actual": "2026-12-30T11:22:12.5929731Z SRC-09 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "tested_head": "7d5018f41b1a369873c874bfb96418426063555d",
+  "task_commits": [
+    "d0431455621cfcc535487f15c3026b1a6485dcde"
+  ],
+  "tested_blob_shas": {
+    "scripts/components/src/SRC-09.ps1": "fc93970a3b9da15322367e7795c73beb93c4f492",
+    "tests/unit/SRC-09.Tests.ps1": "b033981725f65203e8fba9f507aefa0a66d2efdf"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52739206900",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52739206900/job/163227904281",
+  "artifact": {
+    "id": 18235768839,
+    "digest": "sha256:7895f6ac12b07820db918679aec8c25cb0aec9629a34df104144778d9c82ab1c"
+  },
+  "observed": [
+    "2026-12-30T11:22:01.4707034Z FIXTURE SRC-09 PASS: bounded read, go.mod minimum, exact Windows release matrix, corroboration, malformed/duplicate/override and unverified source rejection.",
+    "2026-12-30T11:22:10.9350407Z {\"Id\":\"SRC-09\",\"Status\":\"PASS\",\"Stage\":\"complete\",\"Version\":\"v1.76.1\",\"Archive\":\"rclone-v1.76.1.tar.gz\",\"AuthenticatedDigest\":\"94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2\",\"RequiredGoVersion\":\"1.26.0\",\"PinnedGoVersion\":\"1.27.5\",\"WindowsGoSetting\":\"~1.27.5\",\"ToolchainDirective\":null,\"CheckLatest\":true,\"PinBasis\":\"Workflow tilde floor corroborated by exact release changelog; deterministic project pin, not observed build compiler.\",\"ExactReleaseCompilerVerified\":false,\"PublishedReleaseGoUpgrades\":[\"1.27.4\",\"1.27.5\"],\"Sources\":[{\"RelativePath\":\"VERSION\",\"Official\":\"https://github.com/rclone/rclone/blob/v1.76.1/VERSION\",\"SHA256\":\"2620e73ea06d6e8069e501ca645b6eaa577c0f6d6fd8ce8e4b13f47d0d0e5b71\",\"Bytes\":8},{\"RelativePath\":\"go.mod\",\"Official\":\"https://github.com/rclone/rclone/blob/v1.76.1/go.mod\",\"SHA256\":\"524c87dc5a14e9933c48e2aeac64397e15fd2023ef315a19e26190928fbc3e64\",\"Bytes\":13791},{\"RelativePath\":\".github/workflows/build.yml\",\"Official\":\"https://github.com/rclone/rclone/blob/v1.76.1/.github/workflows/build.yml\",\"SHA256\":\"f81ce76968b87b77277bcde1fafa4e42689e1516fb8e41ef5aa8c9abb3eeba51\",\"Bytes\":19935},{\"RelativePath\":\"docs/content/changelog.md\",\"Official\":\"https://github.com/rclone/rclone/blob/v1.76.1/docs/content/changelog.md\",\"SHA256\":\"3ba8314aaf287484fad903bc4bd50b66c6e5ca920f84f5e526db2d455bd0670e\",\"Bytes\":411840}],\"SentinelSafe\":true,\"SourceFilesUnchanged\":true,\"DifferentPathRejected\":true,\"Reason\":null}",
+    "2026-12-30T11:22:10.9356577Z ACTUAL SRC-09 PASS: source minimum and deterministic pin verified from authenticated official files; exact historical build compiler not independently verified.",
+    "2026-12-30T11:22:12.5929731Z SRC-09 : PASS : Exit code 0"
+  ],
+  "scope": "Actual Windows signed archive then read-only metadata; minimum Go1.26.0, deterministic Go1.27.5 based on ~1.27.5 workflow floor and exact changelog. No Go install/build/toolchain switch; historical actual compiler not independently verified.",
+  "actualUpstreamGoMetadata": {
+    "Id": "SRC-09",
+    "Status": "PASS",
+    "Stage": "complete",
+    "Version": "v1.76.1",
+    "Archive": "rclone-v1.76.1.tar.gz",
+    "AuthenticatedDigest": "94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2",
+    "RequiredGoVersion": "1.26.0",
+    "PinnedGoVersion": "1.27.5",
+    "WindowsGoSetting": "~1.27.5",
+    "ToolchainDirective": null,
+    "CheckLatest": true,
+    "PinBasis": "Workflow tilde floor corroborated by exact release changelog; deterministic project pin, not observed build compiler.",
+    "ExactReleaseCompilerVerified": false,
+    "PublishedReleaseGoUpgrades": [
+      "1.27.4",
+      "1.27.5"
+    ],
+    "Sources": [
+      {
+        "RelativePath": "VERSION",
+        "Official": "https://github.com/rclone/rclone/blob/v1.76.1/VERSION",
+        "SHA256": "2620e73ea06d6e8069e501ca645b6eaa577c0f6d6fd8ce8e4b13f47d0d0e5b71",
+        "Bytes": 8
+      },
+      {
+        "RelativePath": "go.mod",
+        "Official": "https://github.com/rclone/rclone/blob/v1.76.1/go.mod",
+        "SHA256": "524c87dc5a14e9933c48e2aeac64397e15fd2023ef315a19e26190928fbc3e64",
+        "Bytes": 13791
+      },
+      {
+        "RelativePath": ".github/workflows/build.yml",
+        "Official": "https://github.com/rclone/rclone/blob/v1.76.1/.github/workflows/build.yml",
+        "SHA256": "f81ce76968b87b77277bcde1fafa4e42689e1516fb8e41ef5aa8c9abb3eeba51",
+        "Bytes": 19935
+      },
+      {
+        "RelativePath": "docs/content/changelog.md",
+        "Official": "https://github.com/rclone/rclone/blob/v1.76.1/docs/content/changelog.md",
+        "SHA256": "3ba8314aaf287484fad903bc4bd50b66c6e5ca920f84f5e526db2d455bd0670e",
+        "Bytes": 411840
+      }
+    ],
+    "SentinelSafe": true,
+    "SourceFilesUnchanged": true,
+    "DifferentPathRejected": true,
+    "Reason": null
+  }
+}

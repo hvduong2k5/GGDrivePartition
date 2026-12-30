@@ -52,7 +52,7 @@ import (
 import rawAlias {{BT}}example.org/five{{BT}}
 func x() {}
 '@
-    [IO.File]::WriteAllText($fixture,($code.Replace('{{BT}}',[string][char]96) -replace '\r?\n',"\r\n"),[Text.UTF8Encoding]::new($false))
+    [IO.File]::WriteAllText($fixture,($code.Replace('{{BT}}',[string][char]96) -replace '\r?\n',([string][char]13+[char]10)),[Text.UTF8Encoding]::new($false))
     $r = Read-RegistryImports $fixture -Verbose
     Assert-Offsets $r $fixture
     if (($r.Imports.Alias -join ',') -cne '_,dotAlias,.,,rawAlias' -or

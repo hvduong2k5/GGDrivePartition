@@ -77,105 +77,159 @@ function Read-Build07PlusPreflight {
     return [pscustomobject]@{Profile=$normalized;Manifest=$manifest;ManifestSha256=$manifestSha;ExpectedOutput=$target;Vector=$vector;PatchPlan=$patchPlan}
 }
 function New-Build07Blocked {
-    param([string]$Stage,[string]$Reason,[AllowNull()][object]$Actual=$null)
+    param([string]$Stage,[string]$Reason,[AllowNull()][object]$Actual=$null,[string]$FailureStage='none',[string]$FailureField='none')
     $attempted=$false;$executed=$false
     if ($null -ne $Actual) {
         if ($Actual.PSObject.Properties['BuildAttempted'] -and $Actual.BuildAttempted -is [bool]) { $attempted=$Actual.BuildAttempted }
         if ($Actual.PSObject.Properties['BuildExecuted'] -and $Actual.BuildExecuted -is [bool]) { $executed=$Actual.BuildExecuted }
     }
     return [pscustomobject]@{Id='BUILD-07';Profile='plus';Status='BLOCKED';Stage=$Stage;Reason=$Reason
-        BuildAttempted=$attempted;BuildExecuted=$executed;PlusWrapperValidated=$false;RuntimeVerified=$false}
+        BuildAttempted=$attempted;BuildExecuted=$executed;PlusWrapperValidated=$false;RuntimeVerified=$false;FailureStage=$FailureStage;FailureField=$FailureField}
 }
 
+function Assert-Build07Proof {
+    param([bool]$Passed,[string]$Stage,[string]$Field)
+    if (-not $Passed) { throw ('BUILD07_RECEIPT:'+ $Stage + ':' + $Field) }
+}
+function Assert-Build07ExactChildSettings {
+    param([object]$Settings)
+    # This is an environment map, NOT a general PATCH-11 receipt field map.
+    # CGO_ENABLED legitimately includes an underscore. Exact key names,
+    # ordinal uniqueness/case-alias rejection and exact string values only.
+    $wanted=[ordered]@{GOOS='windows';GOARCH='amd64';CGO_ENABLED='0';GOTOOLCHAIN='local';GOPROXY='off';GOSUMDB='off';GOVCS='*:off'}
+    Assert-Build07Proof -Passed ($null -ne $Settings -and $Settings -isnot [array] -and ($Settings -is [Collections.IDictionary] -or $Settings -is [pscustomobject])) -Stage 'child-environment' -Field 'ChildSettings'
+    $names=if ($Settings -is [Collections.IDictionary]) {@($Settings.Keys)} else {@($Settings.PSObject.Properties.Name)}
+    Assert-Build07Proof -Passed ($names.Count -eq $wanted.Count) -Stage 'child-environment' -Field 'KeyCount'
+    foreach ($keyName in $wanted.Keys) {
+        $exact=@($names | Where-Object {$_ -is [string] -and [string]::Equals($_,$keyName,[StringComparison]::Ordinal)}).Count
+        $aliases=@($names | Where-Object {$_ -is [string] -and [string]::Equals($_,$keyName,[StringComparison]::OrdinalIgnoreCase)}).Count
+        Assert-Build07Proof -Passed ($exact -eq 1 -and $aliases -eq 1) -Stage 'child-environment' -Field $keyName
+        $actualValue=if ($Settings -is [Collections.IDictionary]) {$Settings[$keyName]} else {$Settings.$keyName}
+        Assert-Build07Proof -Passed (Test-Patch11ExactString -Actual $actualValue -Expected $wanted[$keyName]) -Stage 'child-environment' -Field $keyName
+    }
+}
+function Assert-Build07PlusReceiptMetadata {
+    # Pure validation of the exact shared result shape. Does not reread an
+    # artifact or prove actual compilation from a fixture. Caller must still
+    # validate the final real file with Assert-Build07PlusReceipt.
+    param([object]$Actual,[object]$Preflight)
+    $checkStage='receipt-shape';$checkField='Receipt'
+    try {
+        Assert-Patch11ReceiptFields -Record $Actual -Required @('Id','Profile','Status','Stage','Reason','BuildAttempted','BuildExecuted','BuildExitCode','VersionExitCode','Version','Target',
+            'SourceSha256','VendorSha256','GoVersion','GoExeSha256','GoZipSha256','PatchProof','SelectedBackends','SelectedCommands','RegistryChecks','ProfileSourceScopeVerified','ProtectedCount',
+            'OriginalUnchanged','ArgVector','ChildSettings','Artifact','ArtifactSha256','ArtifactBytes','Format','Machine','SourceTreeBefore','SourceTreeAfter','ArchivesUnchanged',
+            'NoUserConfig','ModuleDownloadDisabled','RuntimeVerified','RequiredModules','VendorModules','VendorPackages','VendorExtraction','PriorRepeatability')
+        $checkStage='build-identity'
+        foreach ($checkField in @('BuildAttempted','BuildExecuted','ProfileSourceScopeVerified','OriginalUnchanged','ArchivesUnchanged','NoUserConfig','ModuleDownloadDisabled')) {
+            Assert-Build07Proof -Passed ($Actual.$checkField -is [bool] -and $Actual.$checkField) -Stage $checkStage -Field $checkField
+        }
+        $expectedStrings=[ordered]@{
+            Id='BUILD-07';Profile='plus';Status='PASS';Stage='complete';Version='rclone v1.76.1-lite-plus';Target='windows/amd64'
+            SourceSha256='94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2'
+            VendorSha256='ced1d4ebbdd66e402fb1fa14c1b7f27f04b0c24d0dcdc494fb64812c8274fe9e';GoVersion='1.27.5'
+            GoExeSha256='cd2b16395b939317e74e2237612ebd7a95cca6d423427f71905fb26341cdb109'
+            GoZipSha256='d32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1847';Format='PE32+';Machine='amd64'
+        }
+        foreach ($checkField in $expectedStrings.Keys) {
+            Assert-Build07Proof -Passed (Test-Patch11ExactString -Actual $Actual.$checkField -Expected $expectedStrings[$checkField]) -Stage $checkStage -Field $checkField
+        }
+        Assert-Build07Proof -Passed ($null -eq $Actual.Reason) -Stage $checkStage -Field 'Reason'
+        foreach ($checkField in @('BuildExitCode','VersionExitCode')) {
+            Assert-Build07Proof -Passed (Test-Patch11Integer -Value $Actual.$checkField -Expected 0) -Stage $checkStage -Field $checkField
+        }
+        Assert-Build07Proof -Passed ($Actual.ArtifactSha256 -is [string] -and $Actual.ArtifactSha256 -cmatch '\A[0-9a-f]{64}\z') -Stage $checkStage -Field 'ArtifactSha256'
+        Assert-Build07Proof -Passed (($Actual.ArtifactBytes -is [int] -or $Actual.ArtifactBytes -is [long]) -and $Actual.ArtifactBytes -ge 1 -and $Actual.ArtifactBytes -le 512MB) -Stage $checkStage -Field 'ArtifactBytes'
+        Assert-Build07Proof -Passed ($Actual.RuntimeVerified -is [bool] -and -not $Actual.RuntimeVerified) -Stage $checkStage -Field 'RuntimeVerified'
+        $numbers=[ordered]@{ProtectedCount=11;RequiredModules=270;VendorModules=270;VendorPackages=1187}
+        foreach ($checkField in $numbers.Keys) {
+            Assert-Build07Proof -Passed (Test-Patch11Integer -Value $Actual.$checkField -Expected $numbers[$checkField]) -Stage $checkStage -Field $checkField
+        }
+
+        $checkStage='signed-vendor';$checkField='VendorExtraction'
+        Assert-Patch11ReceiptFields -Record $Actual.VendorExtraction -Required @('Files','Directories','Bytes')
+        $vendorCounts=[ordered]@{Files=8611;Directories=1633;Bytes=85824103}
+        foreach ($checkField in $vendorCounts.Keys) {
+            Assert-Build07Proof -Passed (Test-Patch11Integer -Value $Actual.VendorExtraction.$checkField -Expected $vendorCounts[$checkField]) -Stage $checkStage -Field $checkField
+        }
+        $checkStage='plus-selection';$checkField='SelectedBackends'
+        Assert-Build07ExactSet -Actual $Actual.SelectedBackends -Expected ([string[]]$Preflight.Manifest.backends)
+        $checkField='SelectedCommands'
+        Assert-Build07ExactSet -Actual $Actual.SelectedCommands -Expected ([string[]]$Preflight.Manifest.commands)
+        $checkStage='typed-vector';$checkField='ArgVector'
+        Assert-Build07PlusVector -Normalized $Preflight.Profile -Vector $Actual.ArgVector -ExpectedOutput 'dist/rclone-lite-plus.exe'
+        $checkStage='plus-patch';$checkField='PatchProof'
+        $patch=$Actual.PatchProof;$expected=$Preflight.PatchPlan
+        Assert-Patch11ReceiptFields -Record $patch -Required @('Mode','ManifestSHA256','DiffSHA256','ChangedPaths','WorkContentHash','WorkMetadataHash','OriginalUnchanged','OnlyRegistryChanges','FreshFormatterCount')
+        foreach ($checkField in @('OriginalUnchanged','OnlyRegistryChanges')) {
+            Assert-Build07Proof -Passed ($patch.$checkField -is [bool] -and $patch.$checkField) -Stage $checkStage -Field $checkField
+        }
+        $patchExpected=[ordered]@{Mode='FreshPlusIndependentSignedScope';ManifestSHA256=$Preflight.ManifestSha256;DiffSHA256=$expected.DiffSHA256}
+        foreach ($checkField in $patchExpected.Keys) {Assert-Build07Proof -Passed (Test-Patch11ExactString -Actual $patch.$checkField -Expected $patchExpected[$checkField]) -Stage $checkStage -Field $checkField}
+        Assert-Build07Proof -Passed (Test-Patch11Integer -Value $patch.FreshFormatterCount -Expected 2) -Stage $checkStage -Field 'FreshFormatterCount'
+        Assert-Build07Proof -Passed ($patch.ChangedPaths -is [array] -and $patch.ChangedPaths.Count -eq 2) -Stage $checkStage -Field 'ChangedPaths'
+        foreach ($checkField in @('WorkContentHash','WorkMetadataHash')) {
+            Assert-Build07Proof -Passed ($patch.$checkField -is [string] -and $patch.$checkField -cmatch '\A[0-9a-f]{64}\z') -Stage $checkStage -Field $checkField
+        }
+        Assert-Build07Proof -Passed ($Actual.RegistryChecks -is [array] -and $Actual.RegistryChecks.Count -eq 2) -Stage $checkStage -Field 'RegistryChecks'
+
+        # Historical Core repeatability is separate, never Plus patch proof.
+        $checkStage='historical-core-gate';$checkField='PriorRepeatability'
+        $prior=$Actual.PriorRepeatability
+        Assert-Patch11ReceiptFields -Record $prior -Required @('TestedHead','RunUrl','ArtifactRelativePath','ArtifactSHA256','ArtifactBytes','ArtifactGitBlob','HistoricalProfile')
+        Assert-Build07Proof -Passed ($prior.TestedHead -is [string] -and $prior.TestedHead -cmatch '\A[0-9a-f]{40}\z') -Stage $checkStage -Field 'TestedHead'
+        Assert-Build07Proof -Passed ($prior.RunUrl -is [string] -and $prior.RunUrl -cmatch '\Ahttps://github\.com/hvduong2k5/GGDrivePartition/actions/runs/[1-9][0-9]*\z') -Stage $checkStage -Field 'RunUrl'
+        Assert-Build07Proof -Passed (Test-Patch11ExactString -Actual $prior.ArtifactRelativePath -Expected 'patches/v1.76.1-core.patch') -Stage $checkStage -Field 'ArtifactRelativePath'
+        Assert-Build07Proof -Passed (Test-Patch11ExactString -Actual $prior.ArtifactSHA256 -Expected '97e1d36b71503e9de604d072ef73c6cb27ff9cb3b93c83b218180e747cca01aa') -Stage $checkStage -Field 'ArtifactSHA256'
+        Assert-Build07Proof -Passed (Test-Patch11Integer -Value $prior.ArtifactBytes -Expected 7066) -Stage $checkStage -Field 'ArtifactBytes'
+        Assert-Build07Proof -Passed ($prior.ArtifactGitBlob -is [string] -and $prior.ArtifactGitBlob -cmatch '\A[0-9a-f]{40}\z') -Stage $checkStage -Field 'ArtifactGitBlob'
+        Assert-Build07Proof -Passed (Test-Patch11ExactString -Actual $prior.HistoricalProfile -Expected 'core') -Stage $checkStage -Field 'HistoricalProfile'
+
+        for ($i=0;$i -lt 2;$i++) {
+            $checkStage=if ($i -eq 0) {'registry-backend'} else {'registry-command'}
+            $checkField='RegistryChecks'
+            $entry=$expected.RegistryChecks[$i];$verified=$Actual.RegistryChecks[$i]
+            Assert-Patch11ReceiptFields -Record $verified -Required @('RelativePath','BeforeSHA256','AfterSHA256','ImportCount','SelectedCount','ByteIdentical','AstUnchanged')
+            foreach ($checkField in @('ByteIdentical','AstUnchanged')) {Assert-Build07Proof -Passed ($verified.$checkField -is [bool] -and $verified.$checkField) -Stage $checkStage -Field $checkField}
+            Assert-Build07Proof -Passed (Test-Patch11ExactString -Actual $patch.ChangedPaths[$i] -Expected $entry.RelativePath) -Stage $checkStage -Field 'ChangedPaths'
+            foreach ($checkField in @('RelativePath','BeforeSHA256','AfterSHA256')) {Assert-Build07Proof -Passed (Test-Patch11ExactString -Actual $verified.$checkField -Expected $entry.$checkField) -Stage $checkStage -Field $checkField}
+            foreach ($checkField in @('ImportCount','SelectedCount')) {Assert-Build07Proof -Passed (Test-Patch11Integer -Value $verified.$checkField -Expected $entry.$checkField) -Stage $checkStage -Field $checkField}
+        }
+        $checkStage='child-environment';$checkField='ChildSettings'
+        Assert-Build07ExactChildSettings -Settings $Actual.ChildSettings
+        $checkStage='source-tree';$checkField='SourceTreeBefore'
+        foreach ($tree in @($Actual.SourceTreeBefore,$Actual.SourceTreeAfter)) {
+            Assert-Patch11ReceiptFields -Record $tree -Required @('Sha256','Files','Directories','Bytes')
+            Assert-Build07Proof -Passed ($tree.Sha256 -is [string] -and $tree.Sha256 -cmatch '\A[0-9a-f]{64}\z' -and $tree.Files -ge 1 -and $tree.Directories -ge 1 -and $tree.Bytes -ge 1) -Stage $checkStage -Field 'TreeIdentity'
+            $checkField='SourceTreeAfter'
+        }
+        Assert-Build07Proof -Passed (Test-Patch11ExactString -Actual $Actual.SourceTreeBefore.Sha256 -Expected $Actual.SourceTreeAfter.Sha256) -Stage $checkStage -Field 'Sha256'
+        foreach ($checkField in @('Files','Directories','Bytes')) {
+            Assert-Build07Proof -Passed ($Actual.SourceTreeBefore.$checkField -eq $Actual.SourceTreeAfter.$checkField) -Stage $checkStage -Field $checkField
+        }
+    } catch {
+        # Propagate only controlled enum Stage/Field messages. For a lower
+        # helper or unexpected type/property error use the tracked stage/field.
+        $message=$_.Exception.Message
+        if ($message -cmatch '\ABUILD07_RECEIPT:[a-z-]+:[A-Za-z0-9_]+\z') { throw $message }
+        throw ('BUILD07_RECEIPT:'+$checkStage+':'+$checkField)
+    }
+}
 function Assert-Build07PlusReceipt {
-    # Shared actual build receipt must bind to independently generated exact
-    # Plus selectors/vector and the actual produced PE; never relabel a Core
-    # result or a partial/failed operation as a successful Plus build.
     param([object]$Actual,[object]$Preflight,[string]$WorkspaceRoot)
-    Assert-Patch11ReceiptFields -Record $Actual -Required @('Id','Profile','Status','Stage','Reason','BuildAttempted','BuildExecuted','BuildExitCode','VersionExitCode','Version','Target',
-        'SourceSha256','VendorSha256','GoVersion','GoExeSha256','GoZipSha256','PatchProof','SelectedBackends','SelectedCommands','RegistryChecks','ProfileSourceScopeVerified','ProtectedCount',
-        'OriginalUnchanged','ArgVector','ChildSettings','Artifact','ArtifactSha256','ArtifactBytes','Format','Machine','SourceTreeBefore','SourceTreeAfter','ArchivesUnchanged',
-        'NoUserConfig','ModuleDownloadDisabled','RuntimeVerified','RequiredModules','VendorModules','VendorPackages','VendorExtraction','PriorRepeatability')
-    Assert-Patch10True -Record $Actual -Names @('BuildAttempted','BuildExecuted','ProfileSourceScopeVerified','OriginalUnchanged','ArchivesUnchanged','NoUserConfig','ModuleDownloadDisabled')
-    if (-not (Test-Patch11ExactString -Actual $Actual.Id -Expected 'BUILD-07') -or
-        -not (Test-Patch11ExactString -Actual $Actual.Profile -Expected 'plus') -or
-        -not (Test-Patch11ExactString -Actual $Actual.Status -Expected 'PASS') -or
-        -not (Test-Patch11ExactString -Actual $Actual.Stage -Expected 'complete') -or $null -ne $Actual.Reason -or
-        -not (Test-Patch11Integer -Value $Actual.BuildExitCode -Expected 0) -or -not (Test-Patch11Integer -Value $Actual.VersionExitCode -Expected 0) -or
-        -not (Test-Patch11ExactString -Actual $Actual.Version -Expected 'rclone v1.76.1-lite-plus') -or
-        -not (Test-Patch11ExactString -Actual $Actual.Target -Expected 'windows/amd64') -or
-        -not (Test-Patch11ExactString -Actual $Actual.SourceSha256 -Expected '94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2') -or
-        -not (Test-Patch11ExactString -Actual $Actual.VendorSha256 -Expected 'ced1d4ebbdd66e402fb1fa14c1b7f27f04b0c24d0dcdc494fb64812c8274fe9e') -or
-        -not (Test-Patch11ExactString -Actual $Actual.GoVersion -Expected '1.27.5') -or
-        -not (Test-Patch11ExactString -Actual $Actual.GoExeSha256 -Expected 'cd2b16395b939317e74e2237612ebd7a95cca6d423427f71905fb26341cdb109') -or
-        -not (Test-Patch11ExactString -Actual $Actual.GoZipSha256 -Expected 'd32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1847') -or
-        -not (Test-Patch11ExactString -Actual $Actual.Format -Expected 'PE32+') -or
-        -not (Test-Patch11ExactString -Actual $Actual.Machine -Expected 'amd64') -or
-        $Actual.ArtifactSha256 -isnot [string] -or $Actual.ArtifactSha256 -cnotmatch '\A[0-9a-f]{64}\z' -or
-        ($Actual.ArtifactBytes -isnot [int] -and $Actual.ArtifactBytes -isnot [long]) -or $Actual.ArtifactBytes -lt 1 -or $Actual.ArtifactBytes -gt 512MB -or
-        $Actual.RuntimeVerified -isnot [bool] -or $Actual.RuntimeVerified -or $Actual.ProtectedCount -ne 11 -or
-        $Actual.RequiredModules -ne 270 -or $Actual.VendorModules -ne 270 -or $Actual.VendorPackages -ne 1187) { throw 'Shared Plus actual build receipt disagrees with exact source, vendor, Go, PE or build gate.' }
-    Assert-Patch11ReceiptFields -Record $Actual.VendorExtraction -Required @('Files','Directories','Bytes')
-    if ($Actual.VendorExtraction.Files -ne 8611 -or $Actual.VendorExtraction.Directories -ne 1633 -or $Actual.VendorExtraction.Bytes -ne 85824103) { throw 'Actual Plus signed vendor materialization count differs.' }
-    Assert-Build07ExactSet -Actual $Actual.SelectedBackends -Expected ([string[]]$Preflight.Manifest.backends)
-    Assert-Build07ExactSet -Actual $Actual.SelectedCommands -Expected ([string[]]$Preflight.Manifest.commands)
-    Assert-Build07PlusVector -Normalized $Preflight.Profile -Vector $Actual.ArgVector -ExpectedOutput 'dist/rclone-lite-plus.exe'
-    $patch=$Actual.PatchProof;$expected=$Preflight.PatchPlan
-    Assert-Patch11ReceiptFields -Record $patch -Required @('Mode','ManifestSHA256','DiffSHA256','ChangedPaths','WorkContentHash','WorkMetadataHash','OriginalUnchanged','OnlyRegistryChanges','FreshFormatterCount')
-    Assert-Patch10True -Record $patch -Names @('OriginalUnchanged','OnlyRegistryChanges')
-    if (-not (Test-Patch11ExactString -Actual $patch.Mode -Expected 'FreshPlusIndependentSignedScope') -or
-        -not (Test-Patch11ExactString -Actual $patch.ManifestSHA256 -Expected $Preflight.ManifestSha256) -or
-        -not (Test-Patch11ExactString -Actual $patch.DiffSHA256 -Expected $expected.DiffSHA256) -or
-        $patch.FreshFormatterCount -ne 2 -or $patch.ChangedPaths -isnot [array] -or $patch.ChangedPaths.Count -ne 2 -or
-        $patch.WorkContentHash -isnot [string] -or $patch.WorkContentHash -cnotmatch '\A[0-9a-f]{64}\z' -or
-        $patch.WorkMetadataHash -isnot [string] -or $patch.WorkMetadataHash -cnotmatch '\A[0-9a-f]{64}\z' -or
-        $Actual.RegistryChecks -isnot [array] -or $Actual.RegistryChecks.Count -ne 2 -or $null -eq $Actual.PriorRepeatability) { throw 'Fresh independent Plus signed patch/formatter/scope and prior repeatability gate required.' }
-    # Historical repeatability acceptance is the Core artifact gate (#80),
-    # not Plus patch evidence. Require its explicit profile and actual path/
-    # immutable identity, then independently validate the Plus checks below.
-    $prior=$Actual.PriorRepeatability
-    Assert-Patch11ReceiptFields -Record $prior -Required @('TestedHead','RunUrl','ArtifactRelativePath','ArtifactSHA256','ArtifactBytes','ArtifactGitBlob','HistoricalProfile')
-    if ($prior.TestedHead -isnot [string] -or $prior.TestedHead -cnotmatch '\A[0-9a-f]{40}\z' -or
-        $prior.RunUrl -isnot [string] -or $prior.RunUrl -cnotmatch '\Ahttps://github\.com/hvduong2k5/GGDrivePartition/actions/runs/[1-9][0-9]*\z' -or
-        -not (Test-Patch11ExactString -Actual $prior.ArtifactRelativePath -Expected 'patches/v1.76.1-core.patch') -or
-        -not (Test-Patch11ExactString -Actual $prior.ArtifactSHA256 -Expected '97e1d36b71503e9de604d072ef73c6cb27ff9cb3b93c83b218180e747cca01aa') -or
-        $prior.ArtifactBytes -ne 7066 -or $prior.ArtifactGitBlob -isnot [string] -or $prior.ArtifactGitBlob -cnotmatch '\A[0-9a-f]{40}\z' -or
-        -not (Test-Patch11ExactString -Actual $prior.HistoricalProfile -Expected 'core')) { throw 'Prior accepted Core repeatability gate provenance differs.' }
-    for ($i=0;$i -lt 2;$i++) {
-        $entry=$expected.RegistryChecks[$i];$verified=$Actual.RegistryChecks[$i]
-        Assert-Patch11ReceiptFields -Record $verified -Required @('RelativePath','BeforeSHA256','AfterSHA256','ImportCount','SelectedCount','ByteIdentical','AstUnchanged')
-        Assert-Patch10True -Record $verified -Names @('ByteIdentical','AstUnchanged')
-        if (-not (Test-Patch11ExactString -Actual $patch.ChangedPaths[$i] -Expected $entry.RelativePath) -or
-            -not (Test-Patch11ExactString -Actual $verified.RelativePath -Expected $entry.RelativePath) -or
-            -not (Test-Patch11ExactString -Actual $verified.BeforeSHA256 -Expected $entry.BeforeSHA256) -or
-            -not (Test-Patch11ExactString -Actual $verified.AfterSHA256 -Expected $entry.AfterSHA256) -or
-            $verified.ImportCount -ne $entry.ImportCount -or $verified.SelectedCount -ne $entry.SelectedCount) { throw 'Actual registry import/formatter byte pins do not match independent Plus plan.' }
+    Assert-Build07PlusReceiptMetadata -Actual $Actual -Preflight $Preflight
+    try {
+        $workspace=Resolve-Build04Workspace -Root $WorkspaceRoot
+        $expectedArtifact=[IO.Path]::Combine($workspace,'dist','rclone-lite-plus.exe')
+        Assert-Build07Proof -Passed ((Test-Patch11ExactString -Actual $Actual.Artifact -Expected $expectedArtifact) -and
+            (Test-PathWithinWorkspace -Path $expectedArtifact -WorkspaceRoot $workspace)) -Stage 'artifact-path' -Field 'Artifact'
+    } catch {throw 'BUILD07_RECEIPT:artifact-path:Artifact'}
+    try { $pe=Get-Build05PeIdentity -Path $expectedArtifact }
+    catch { throw 'BUILD07_RECEIPT:artifact-pe:ReadIdentity' }
+    foreach ($fieldName in @('Format','Machine')) {
+        Assert-Build07Proof -Passed (Test-Patch11ExactString -Actual $pe.$fieldName -Expected $Actual.$fieldName) -Stage 'artifact-pe' -Field $fieldName
     }
-    $settings=$Actual.ChildSettings
-    Assert-Patch11ReceiptFields -Record $settings -Required @('GOOS','GOARCH','CGO_ENABLED','GOTOOLCHAIN','GOPROXY','GOSUMDB','GOVCS')
-    $wantedEnv=[ordered]@{GOOS='windows';GOARCH='amd64';CGO_ENABLED='0';GOTOOLCHAIN='local';GOPROXY='off';GOSUMDB='off';GOVCS='*:off'}
-    foreach ($keyName in $wantedEnv.Keys) {
-        if (-not (Test-Patch11ExactString -Actual $settings.$keyName -Expected $wantedEnv[$keyName])) { throw 'Actual Plus build child environment differs.' }
-    }
-    foreach ($tree in @($Actual.SourceTreeBefore,$Actual.SourceTreeAfter)) {
-        Assert-Patch11ReceiptFields -Record $tree -Required @('Sha256','Files','Directories','Bytes')
-        if ($tree.Sha256 -isnot [string] -or $tree.Sha256 -cnotmatch '\A[0-9a-f]{64}\z' -or
-            $tree.Files -lt 1 -or $tree.Directories -lt 1 -or $tree.Bytes -lt 1) { throw 'Actual Plus source/vendor tree digest missing.' }
-    }
-    if (-not (Test-Patch11ExactString -Actual $Actual.SourceTreeBefore.Sha256 -Expected $Actual.SourceTreeAfter.Sha256) -or
-        $Actual.SourceTreeBefore.Files -ne $Actual.SourceTreeAfter.Files -or
-        $Actual.SourceTreeBefore.Directories -ne $Actual.SourceTreeAfter.Directories -or
-        $Actual.SourceTreeBefore.Bytes -ne $Actual.SourceTreeAfter.Bytes) { throw 'Shared Plus source/vendor changed during build.' }
-    # Confirm the produced artifact through the reviewed local workspace guard;
-    # no executing a second version probe or any other executable here.
-    $workspace=Resolve-Build04Workspace -Root $WorkspaceRoot
-    $expectedArtifact=[IO.Path]::Combine($workspace,'dist','rclone-lite-plus.exe')
-    if (-not (Test-Patch11ExactString -Actual $Actual.Artifact -Expected $expectedArtifact) -or
-        -not (Test-PathWithinWorkspace -Path $expectedArtifact -WorkspaceRoot $workspace)) { throw 'Actual Plus artifact path is not exact reviewed output.' }
-    $pe=Get-Build05PeIdentity -Path $expectedArtifact
-    if (-not (Test-Patch11ExactString -Actual $pe.Format -Expected 'PE32+') -or
-        -not (Test-Patch11ExactString -Actual $pe.Machine -Expected 'amd64') -or
-        -not (Test-Patch11ExactString -Actual $pe.Sha256 -Expected $Actual.ArtifactSha256) -or $pe.Bytes -ne $Actual.ArtifactBytes) { throw 'Actual Plus output PE/hash/size does not match shared verified receipt.' }
+    Assert-Build07Proof -Passed (Test-Patch11ExactString -Actual $pe.Sha256 -Expected $Actual.ArtifactSha256) -Stage 'artifact-pe' -Field 'ArtifactSha256'
+    Assert-Build07Proof -Passed ($pe.Bytes -eq $Actual.ArtifactBytes) -Stage 'artifact-pe' -Field 'ArtifactBytes'
 }
 function Build-LitePlus {
     <#
@@ -228,6 +282,19 @@ function Build-LitePlus {
         $actual | Add-Member -NotePropertyName PlusWrapperValidated -NotePropertyValue $true -Force
         return $actual
     } catch {
-        return New-Build07Blocked -Stage 'plus-receipt' -Reason 'Shared Plus compile or exact final proof failed; no successful build claimed.' -Actual $actual
+        $failureStage='shared-invoke-or-receipt';$failureField='unknown'
+        $diagnostic=$_.Exception.Message
+        $stages=@('receipt-shape','build-identity','signed-vendor','plus-selection','typed-vector','plus-patch','historical-core-gate','registry-backend','registry-command','child-environment','source-tree','artifact-path','artifact-pe')
+        $fields=@('Receipt','BuildAttempted','BuildExecuted','ProfileSourceScopeVerified','OriginalUnchanged','ArchivesUnchanged','NoUserConfig','ModuleDownloadDisabled','Id','Profile','Status','Stage','Version','Target',
+            'SourceSha256','VendorSha256','GoVersion','GoExeSha256','GoZipSha256','Format','Machine','Reason','BuildExitCode','VersionExitCode','ArtifactSha256','ArtifactBytes','RuntimeVerified',
+            'ProtectedCount','RequiredModules','VendorModules','VendorPackages','VendorExtraction','Files','Directories','Bytes','SelectedBackends','SelectedCommands','ArgVector','PatchProof','OnlyRegistryChanges',
+            'Mode','ManifestSHA256','DiffSHA256','FreshFormatterCount','ChangedPaths','WorkContentHash','WorkMetadataHash','RegistryChecks','PriorRepeatability','TestedHead','RunUrl','ArtifactRelativePath',
+            'ArtifactSHA256','ArtifactGitBlob','HistoricalProfile','ByteIdentical','AstUnchanged','RelativePath','BeforeSHA256','AfterSHA256','ImportCount','SelectedCount','ChildSettings','KeyCount',
+            'GOOS','GOARCH','CGO_ENABLED','GOTOOLCHAIN','GOPROXY','GOSUMDB','GOVCS','SourceTreeBefore','SourceTreeAfter','TreeIdentity','Sha256','Artifact','ReadIdentity')
+        if ($diagnostic -cmatch '\ABUILD07_RECEIPT:([a-z-]+):([A-Za-z0-9_]+)\z') {
+            $candidateStage=$Matches[1];$candidateField=$Matches[2]
+            if ($stages -ccontains $candidateStage -and $fields -ccontains $candidateField) {$failureStage=$candidateStage;$failureField=$candidateField}
+        }
+        return New-Build07Blocked -Stage 'plus-receipt' -Reason 'Shared Plus compile or exact final proof failed; no successful build claimed.' -Actual $actual -FailureStage $failureStage -FailureField $failureField
     }
 }

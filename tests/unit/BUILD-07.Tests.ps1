@@ -106,6 +106,51 @@ try {
         ArchivesUnchanged=$true;NoUserConfig=$true;ModuleDownloadDisabled=$true;RuntimeVerified=$false;RequiredModules=270;VendorModules=270;VendorPackages=1187
         VendorExtraction=[pscustomobject]@{Files=8611;Directories=1633;Bytes=85824103};PriorRepeatability=[pscustomobject]@{TestedHead=('a'*40);RunUrl='https://github.com/hvduong2k5/GGDrivePartition/actions/runs/1';ArtifactRelativePath='patches/v1.76.1-core.patch'
             ArtifactSHA256='97e1d36b71503e9de604d072ef73c6cb27ff9cb3b93c83b218180e747cca01aa';ArtifactBytes=7066;ArtifactGitBlob=('b'*40);HistoricalProfile='core'}}
+    # Deterministic regression: faithfully include the successful shared
+    # Lite metadata shape, including additive fields and its ordered
+    # seven-entry child environment map. The metadata-only helper must pass;
+    # the full artifact validator must still fail because no EXE exists.
+    $synthetic | Add-Member -NotePropertyName Tag -NotePropertyValue 'v1.76.1'
+    $synthetic | Add-Member -NotePropertyName Commit -NotePropertyValue '90b51bb9bccc1df9ab0edb9524b30345315ab00b'
+    $synthetic | Add-Member -NotePropertyName SourceSigner -NotePropertyValue 'FBF737ECE9F8AB18604BD2AC93935E02FF3B54FA'
+    $synthetic | Add-Member -NotePropertyName VendorSigner -NotePropertyValue 'FBF737ECE9F8AB18604BD2AC93935E02FF3B54FA'
+    $synthetic | Add-Member -NotePropertyName GoModSha256 -NotePropertyValue ('a'*64)
+    $synthetic | Add-Member -NotePropertyName PriorStock -NotePropertyValue ([pscustomobject]@{ArtifactBytes=84347392})
+    $protectedFixture=@(foreach ($pin in @(Get-Patch12ProtectedPins)) {[pscustomobject]@{RelativePath=$pin.RelativePath;OfficialGitBlobSHA1=$pin.GitBlobSHA1;OriginalSHA256=('a'*64);WorkSHA256=('a'*64);Bytes=1;Unchanged=$true}})
+    $synthetic | Add-Member -NotePropertyName ProtectedChecks -NotePropertyValue $protectedFixture
+    foreach ($fieldName in @('ArgVectorChecked','ArgVectorExecuted','ChildSettingsObserved','PrivateRegistryPatchOnly')) {
+        $synthetic | Add-Member -NotePropertyName $fieldName -NotePropertyValue $true
+    }
+    $synthetic | Add-Member -NotePropertyName SizeDeltaVsStockBytes -NotePropertyValue 84345344
+    $synthetic | Add-Member -NotePropertyName OriginalBefore -NotePropertyValue $tree
+    $synthetic | Add-Member -NotePropertyName OriginalAfter -NotePropertyValue $tree
+    $synthetic | Add-Member -NotePropertyName StdoutBytes -NotePropertyValue 0
+    $synthetic | Add-Member -NotePropertyName StderrBytes -NotePropertyValue 0
+    $synthetic | Add-Member -NotePropertyName BuildElapsedMilliseconds -NotePropertyValue 1
+    $synthetic | Add-Member -NotePropertyName LogPath -NotePropertyValue ([IO.Path]::Combine($workspace,'reports','build','BUILD-07.native.json'))
+    $null=Assert-Build07PlusReceiptMetadata -Actual $synthetic -Preflight $preflight
+    Assert-Build07Case (-not [IO.File]::Exists($preflight.ExpectedOutput)) 'complete shared metadata fixture is not actual compile or artifact proof'
+    Expect-Build07Refusal {Assert-Build07PlusReceipt -Actual $synthetic -Preflight $preflight -WorkspaceRoot $workspace} 'positive metadata alone cannot prove artifact'
+    Write-Output 'BUILD-07 SHARED RECEIPT METADATA FIXTURE PASS: exact seven child keys including CGO_ENABLED; no executable present, no actual build proof.'
+    # Exact child-key set (including underscore), and type/value validation.
+    $null=Assert-Build07ExactChildSettings -Settings $synthetic.ChildSettings
+    foreach ($variant in @('extra','missing','alias','duplicate alias','NUL alias','numeric conversion','wrong value')) {
+        $environment=[Collections.Generic.Dictionary[string,object]]::new([StringComparer]::Ordinal)
+        foreach ($fieldName in $synthetic.ChildSettings.Keys) {$environment.Add($fieldName,$synthetic.ChildSettings[$fieldName])}
+        switch ($variant) {
+            'extra' {$environment.Add('UNREVIEWED_KEY','off')}
+            'missing' {$null=$environment.Remove('CGO_ENABLED')}
+            'alias' {$null=$environment.Remove('CGO_ENABLED');$environment.Add('cgo_enabled','0')}
+            'duplicate alias' {$environment.Add('cgo_enabled','0')}
+            'NUL alias' {$null=$environment.Remove('CGO_ENABLED');$environment.Add([string]::Concat('CGO_ENABLED',[string][char]0),'0')}
+            'numeric conversion' {$environment['CGO_ENABLED']=0}
+            'wrong value' {$environment['CGO_ENABLED']='1'}
+        }
+        $denial=$null
+        try {$null=Assert-Build07ExactChildSettings -Settings $environment} catch {$denial=$_.Exception.Message}
+        Assert-Build07Case ($denial -cmatch '\ABUILD07_RECEIPT:child-environment:(?:KeyCount|CGO_ENABLED)\z') "exact environment $variant refused with safe field diagnostic"
+    }
+    Write-Output 'BUILD-07 CHILD ENVIRONMENT FIXTURES PASS: exact legitimate CGO_ENABLED accepted; malformed extra/missing/case/duplicate/NUL/conversion/value refused.'
     foreach ($variant in @('Core receipt','Core patch','missing Plus backend','Core registry count','wrong patch digest','missing formatter','unverified scope','wrong vendor','wrong Go','wrong Go ZIP','wrong repeatability','module fetch','wrong artifact','build fail','version fail','runtime false claim','no artifact')) {
         $bad=Copy-FixtureObject -Object $synthetic
         # JSON clones arrays into object[]; explicitly restore reviewed

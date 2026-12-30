@@ -1,0 +1,33 @@
+{
+  "id": "BUILD-01",
+  "issue": 81,
+  "pull_request": 317,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/BUILD-01.Tests.ps1",
+  "expected": "Read actual reviewed config/build.json and sibling exact SRC11 lock, normalized allowed profile/target/output/tag, static cmount source evidence tied pin; reject missing/invalid/aliased/path/reparse/unknown flags. No actual build.",
+  "actual": "2026-12-30T14:12:40.5404710Z BUILD-01 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "tested_head": "feb94a475c6a7eac26aa8dcb70059f58bad8b65d",
+  "task_commits": [
+    "feb94a475c6a7eac26aa8dcb70059f58bad8b65d"
+  ],
+  "tested_blob_shas": {
+    "scripts/components/build/BUILD-01.ps1": "81ba17124aaa9d336d817356ca94f2fe8b48995a",
+    "tests/unit/BUILD-01.Tests.ps1": "42ac37e0dbd87dbb91de197432c1270a51c2e4ec",
+    "config/build.json": "0163bd015cc0fcde24f7d8f78fb976f974b858b2"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52767286089",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52767286089/job/163322789618",
+  "artifact": {
+    "id": 18248715537,
+    "digest": "sha256:da0b6db5004cd71cbcfababaf3302910336ab609ca20de2c3eebf7122fa2d7e0"
+  },
+  "observed": [
+    "2026-12-30T14:12:40.4269447Z BUILD-01 FIXTURES PASS: schema, exact profiles, pinned lock equality, forbidden flags/targets/output and path guard; no build.",
+    "2026-12-30T14:12:40.4936610Z ACTUAL BUILD-01 PASS: profile=plus; tag=v1.76.1; target=windows/amd64; output=dist/rclone-lite-plus.exe; sourceCommit=90b51bb9bccc1df9ab0edb9524b30345315ab00b; sourceSHA256=94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2; pinnedGo=1.27.5; cmount=static-only; no build or runtime",
+    "2026-12-30T14:12:40.4937524Z PASS BUILD-01: normalized metadata and reviewed source pin only.",
+    "2026-12-30T14:12:40.5404710Z BUILD-01 : PASS : Exit code 0"
+  ],
+  "actualVerifiedMetadata": "ACTUAL BUILD-01 PASS: profile=plus; tag=v1.76.1; target=windows/amd64; output=dist/rclone-lite-plus.exe; sourceCommit=90b51bb9bccc1df9ab0edb9524b30345315ab00b; sourceSHA256=94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2; pinnedGo=1.27.5; cmount=static-only; no build or runtime",
+  "scope": "Actual trusted Plus profile, Windows amd64, exact dist/rclone-lite-plus.exe output, source commit/digest and Go pin; static cmount intent only. No subprocess build/install/module fetch/output write/environment mutation."
+}

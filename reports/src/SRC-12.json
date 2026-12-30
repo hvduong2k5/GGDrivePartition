@@ -1,0 +1,55 @@
+{
+  "id": "SRC-12",
+  "issue": 56,
+  "pull_request": 317,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/SRC-12.Tests.ps1",
+  "expected": "Actual fresh signed locked archive + independent reference extraction, compare exact source paths, file count, bytes and SHA manifest before/after and independently copied work tree. Preserve required metadata, reject hardlinks/reparse/unsafe/tampered/nonempty targets.",
+  "actual": "2026-12-30T14:14:11.2308617Z SRC-12 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "tested_head": "feb94a475c6a7eac26aa8dcb70059f58bad8b65d",
+  "task_commits": [
+    "543d5f5c60baa218c9bb6d877f8a0a8aa66b66ba"
+  ],
+  "tested_blob_shas": {
+    "scripts/components/src/SRC-12.go": "c8a928587ac0b93e59190045acb422fe41e36c37",
+    "scripts/components/src/SRC-12.ps1": "c83b12bf78e3cb4f2e3d4f9e6bac4187142126be",
+    "tests/unit/SRC-12.Tests.ps1": "ee05ab1278fb95066ccf59b226f801c82957d845"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52767286089",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52767286089/job/163322789618",
+  "artifact": {
+    "id": 18248715537,
+    "digest": "sha256:da0b6db5004cd71cbcfababaf3302910336ab609ca20de2c3eebf7122fa2d7e0"
+  },
+  "observed": [
+    "2026-12-30T14:13:53.1293642Z FIXTURE SRC-12 PASS: structure/Unicode/mtime/same content hashes, tamper/missing/extra/case/nonempty/hardlink/junction/lock controls.",
+    "2026-12-30T14:14:09.8629061Z ACTUAL SRC-12 CHECKS: status=PASS; stage=complete; files=2850; dirs=562; bytes=41878722",
+    "2026-12-30T14:14:09.8734893Z ACTUAL SRC-12 PASS: {\"Id\":\"SRC-12\",\"Status\":\"PASS\",\"Stage\":\"complete\",\"Profile\":\"core\",\"Version\":\"v1.76.1\",\"Archive\":\"rclone-v1.76.1.tar.gz\",\"Commit\":\"90b51bb9bccc1df9ab0edb9524b30345315ab00b\",\"AuthenticatedDigest\":\"94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2\",\"Files\":2850,\"Directories\":562,\"Bytes\":41878722,\"ReferenceContentHash\":\"4c2a9d9707691d6466e056f580c24e5eb200105c3e568743ff20973ebffd713f\",\"SourceBeforeContentHash\":\"4c2a9d9707691d6466e056f580c24e5eb200105c3e568743ff20973ebffd713f\",\"SourceAfterContentHash\":\"4c2a9d9707691d6466e056f580c24e5eb200105c3e568743ff20973ebffd713f\",\"DestinationContentHash\":\"4c2a9d9707691d6466e056f580c24e5eb200105c3e568743ff20973ebffd713f\",\"SourceBeforeMetadataHash\":\"a7cb61c5aad0deea6f506a6a5e8c5af3dccc08ebfe943b213d13ddb654589f0a\",\"SourceAfterMetadataHash\":\"a7cb61c5aad0deea6f506a6a5e8c5af3dccc08ebfe943b213d13ddb654589f0a\",\"DestinationMetadataHash\":\"a7cb61c5aad0deea6f506a6a5e8c5af3dccc08ebfe943b213d13ddb654589f0a\",\"IndependentWork\":true,\"NoBuild\":true}",
+    "2026-12-30T14:14:11.2015590Z PASS SRC-12: bounded guarded source copy and before/after manifest comparison",
+    "2026-12-30T14:14:11.2308617Z SRC-12 : PASS : Exit code 0"
+  ],
+  "actualVerifiedMetadata": {
+    "Id": "SRC-12",
+    "Status": "PASS",
+    "Stage": "complete",
+    "Profile": "core",
+    "Version": "v1.76.1",
+    "Archive": "rclone-v1.76.1.tar.gz",
+    "Commit": "90b51bb9bccc1df9ab0edb9524b30345315ab00b",
+    "AuthenticatedDigest": "94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2",
+    "Files": 2850,
+    "Directories": 562,
+    "Bytes": 41878722,
+    "ReferenceContentHash": "4c2a9d9707691d6466e056f580c24e5eb200105c3e568743ff20973ebffd713f",
+    "SourceBeforeContentHash": "4c2a9d9707691d6466e056f580c24e5eb200105c3e568743ff20973ebffd713f",
+    "SourceAfterContentHash": "4c2a9d9707691d6466e056f580c24e5eb200105c3e568743ff20973ebffd713f",
+    "DestinationContentHash": "4c2a9d9707691d6466e056f580c24e5eb200105c3e568743ff20973ebffd713f",
+    "SourceBeforeMetadataHash": "a7cb61c5aad0deea6f506a6a5e8c5af3dccc08ebfe943b213d13ddb654589f0a",
+    "SourceAfterMetadataHash": "a7cb61c5aad0deea6f506a6a5e8c5af3dccc08ebfe943b213d13ddb654589f0a",
+    "DestinationMetadataHash": "a7cb61c5aad0deea6f506a6a5e8c5af3dccc08ebfe943b213d13ddb654589f0a",
+    "IndependentWork": true,
+    "NoBuild": true
+  },
+  "scope": "Actual private Windows core work copy with 2850 files,562 directories,41878722 bytes; reference/source-before/source-after/destination content hashes equal, per-run source-before/source-after/destination metadata hashes equal; root protected sentinel, independent work and no build. No upstream source mutation or user data."
+}

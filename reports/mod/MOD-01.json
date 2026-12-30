@@ -1,0 +1,19 @@
+{
+  "issue": "MOD-01",
+  "validation": {
+    "status": "PASS",
+    "environment": "Read-only, platform-independent JSON verification",
+    "command": "Parse config/modules-core.json as JSON; compare requested unique backends and commands to blank import paths in rclone v1.76.1 registries; reject missing mount or added sync fixtures.",
+    "expected": "2 required backends and 27 management/mount command modules registered; no server or sync command; negative controls rejected.",
+    "actual": "drive/local and all 27 selected commands were present, with no duplicates. Both mutated fixtures were rejected.",
+    "upstream": {
+      "backend/all/all.go": "825f3b3eca09237677e3f4996470b223bf56e0db",
+      "cmd/all/all.go": "d17601dfe153bf2a91ee97d2960f701d748e651a"
+    },
+    "evidence": [
+      "config/modules-core.json",
+      "tests/unit/MOD-01.Tests.ps1"
+    ]
+  },
+  "remaining": "PowerShell test script was not executed on the initial Linux inspection host; CI must run it separately. Build and Windows runtime verification belong to later issues."
+}

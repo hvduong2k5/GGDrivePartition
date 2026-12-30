@@ -1,4 +1,5 @@
 #requires -Version 7.2
+[CmdletBinding()] param([switch]$Live)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version 3.0
 $root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
@@ -10,6 +11,18 @@ function Assert-Throws([scriptblock]$Action) {
 }
 function Get-FixtureRelease {
     [pscustomobject]@{ tag_name='v1.99.2'; html_url='https://github.com/rclone/rclone/releases/tag/v1.99.2'; draft=$false; prerelease=$false; published_at='2026-01-01T00:00:00Z'; body='not copied' }
+}
+# Exercise the real read only on this issue's PR or an explicit local -Live.
+# Downstream CI runs only deterministic fixtures; no API request is repeated.
+if ($Live -or $env:GITHUB_HEAD_REF -ceq 'feat/issue-212-upd-02') {
+    $liveFixture = [IO.Directory]::CreateDirectory((Join-Path ([IO.Path]::GetTempPath()) ('ggdp-UPD-02-live-' + [Guid]::NewGuid().ToString('N')))).FullName
+    try {
+        $liveReport = Join-Path $liveFixture 'latest-stable.json'
+        $real = Get-LatestStableRelease -ReportPath $liveReport -TimeoutSec 15
+        $savedReal = ConvertFrom-Json -InputObject ([IO.File]::ReadAllText($liveReport))
+        Assert ($real.tag_name -ceq $savedReal.tag_name -and $real.html_url -ceq $savedReal.html_url -and -not $real.draft -and -not $real.prerelease -and $real.published_at -and $real.checked_at)
+        Write-Output ("UPD-02 LIVE PASS: tag={0}; url={1}; published={2}; checked={3}" -f $real.tag_name,$real.html_url,$real.published_at,$real.checked_at)
+    } finally { [IO.Directory]::Delete($liveFixture,$true) }
 }
 $script:reply = Get-FixtureRelease
 $script:failure = $null

@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "profile": "plus",
+  "tag": "v1.76.1",
+  "target": "windows/amd64",
+  "output": "dist/rclone-lite-plus.exe"
+}

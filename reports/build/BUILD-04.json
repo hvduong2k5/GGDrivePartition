@@ -1,0 +1,111 @@
+{
+  "id": "BUILD-04",
+  "issue": 84,
+  "pull_request": 320,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/BUILD-04.Tests.ps1",
+  "expected": "Exact typed 11-token stock/core/plus argument arrays, output guarded absolute and only profile version/output differs; verified prior source/vendor/pinned Go/architecture receipts, fail closed altered values/unsafe/existing output; no actual Go/build.",
+  "actual": "2026-12-30T14:47:45.8023578Z BUILD-04 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "tested_head": "8b7330a69f1f75319995f50bd0e1cc130cdbc4ff",
+  "task_commits": [
+    "8b7330a69f1f75319995f50bd0e1cc130cdbc4ff"
+  ],
+  "tested_blob_shas": {
+    "scripts/components/build/BUILD-04.ps1": "546e67d94583a703ab585b8e3b5d9aaaae1786e4",
+    "tests/unit/BUILD-04.Tests.ps1": "10b22c9a3400df1fd001491d355dff657934b7b7"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52773483939",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52773483939/job/163343941874",
+  "artifact": {
+    "id": 18250742390,
+    "digest": "sha256:f25c4028f322e8dd671ff040fc2be62d84e86f9e74fe20705897ce534830ee5a"
+  },
+  "observed": [
+    "2026-12-30T14:47:41.3053035Z FIXTURE BUILD-04 PASS: rejects altered output, linker/version, tags, online modules, architecture, source lock, untrusted/missing vendor proof and mismatched toolchain.",
+    "2026-12-30T14:47:45.7533709Z {\"Id\":\"BUILD-04\",\"Status\":\"PASS\",\"Tag\":\"v1.76.1\",\"Target\":\"windows/amd64\",\"SourceArchiveSha256\":\"94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2\",\"VendorSha256\":\"ced1d4ebbdd66e402fb1fa14c1b7f27f04b0c24d0dcdc494fb64812c8274fe9e\",\"AuthenticatedGoModSha256\":\"524c87dc5a14e9933c48e2aeac64397e15fd2023ef315a19e26190928fbc3e64\",\"PinnedGo\":\"1.27.5\",\"VendorPackages\":1187,\"ArchitectureActualProof\":{\"Id\":\"BUILD-02\",\"Status\":\"PASS\",\"Tag\":\"v1.76.1\",\"Target\":\"windows/amd64\",\"GOOS\":\"windows\",\"GOARCH\":\"amd64\",\"CGO_ENABLED\":\"0\",\"ChildExitCode\":0,\"FailureChildExitCode\":19,\"ParentEnvironmentUnchanged\":true,\"ChildScopeOnly\":true,\"UpstreamWorkflowSha256\":\"f81ce76968b87b77277bcde1fafa4e42689e1516fb8e41ef5aa8c9abb3eeba51\",\"SourceArchiveSha256\":\"94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2\",\"BuildExecuted\":false,\"GoExecuted\":false,\"RuntimeMountVerified\":false},\"ArgVectorsRelativeOutputForEvidence\":{\"stock\":[\"build\",\"-trimpath\",\"-mod=vendor\",\"-buildmode=exe\",\"-tags\",\"cmount\",\"-ldflags\",\"-s -X github.com/rclone/rclone/fs.Version=v1.76.1\",\"-o\",\"dist/rclone-stock.exe\",\".\"],\"core\":[\"build\",\"-trimpath\",\"-mod=vendor\",\"-buildmode=exe\",\"-tags\",\"cmount\",\"-ldflags\",\"-s -X github.com/rclone/rclone/fs.Version=v1.76.1-lite-core\",\"-o\",\"dist/rclone-lite-core.exe\",\".\"],\"plus\":[\"build\",\"-trimpath\",\"-mod=vendor\",\"-buildmode=exe\",\"-tags\",\"cmount\",\"-ldflags\",\"-s -X github.com/rclone/rclone/fs.Version=v1.76.1-lite-plus\",\"-o\",\"dist/rclone-lite-plus.exe\",\".\"]},\"TypedArgumentList\":true,\"OutputAbsoluteGuardedInActualVector\":true,\"SameFlagsExceptVersionAndOutput\":true,\"Deterministic\":true,\"ExistingOutputPreserved\":true,\"ParentEnvironmentUnchanged\":true,\"SourceAndConfigUntouched\":true,\"GoExecuted\":false,\"BuildExecuted\":false,\"RuntimeMountVerified\":false}",
+    "2026-12-30T14:47:45.7539467Z ACTUAL BUILD-04 PASS: exact typed stock/core/plus flags, prior signed source/vendor and Go proof, guarded absolute output, no build/Go/network or global environment mutation.",
+    "2026-12-30T14:47:45.8023578Z BUILD-04 : PASS : Exit code 0"
+  ],
+  "actualVerifiedMetadata": {
+    "Id": "BUILD-04",
+    "Status": "PASS",
+    "Tag": "v1.76.1",
+    "Target": "windows/amd64",
+    "SourceArchiveSha256": "94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2",
+    "VendorSha256": "ced1d4ebbdd66e402fb1fa14c1b7f27f04b0c24d0dcdc494fb64812c8274fe9e",
+    "AuthenticatedGoModSha256": "524c87dc5a14e9933c48e2aeac64397e15fd2023ef315a19e26190928fbc3e64",
+    "PinnedGo": "1.27.5",
+    "VendorPackages": 1187,
+    "ArchitectureActualProof": {
+      "Id": "BUILD-02",
+      "Status": "PASS",
+      "Tag": "v1.76.1",
+      "Target": "windows/amd64",
+      "GOOS": "windows",
+      "GOARCH": "amd64",
+      "CGO_ENABLED": "0",
+      "ChildExitCode": 0,
+      "FailureChildExitCode": 19,
+      "ParentEnvironmentUnchanged": true,
+      "ChildScopeOnly": true,
+      "UpstreamWorkflowSha256": "f81ce76968b87b77277bcde1fafa4e42689e1516fb8e41ef5aa8c9abb3eeba51",
+      "SourceArchiveSha256": "94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2",
+      "BuildExecuted": false,
+      "GoExecuted": false,
+      "RuntimeMountVerified": false
+    },
+    "ArgVectorsRelativeOutputForEvidence": {
+      "stock": [
+        "build",
+        "-trimpath",
+        "-mod=vendor",
+        "-buildmode=exe",
+        "-tags",
+        "cmount",
+        "-ldflags",
+        "-s -X github.com/rclone/rclone/fs.Version=v1.76.1",
+        "-o",
+        "dist/rclone-stock.exe",
+        "."
+      ],
+      "core": [
+        "build",
+        "-trimpath",
+        "-mod=vendor",
+        "-buildmode=exe",
+        "-tags",
+        "cmount",
+        "-ldflags",
+        "-s -X github.com/rclone/rclone/fs.Version=v1.76.1-lite-core",
+        "-o",
+        "dist/rclone-lite-core.exe",
+        "."
+      ],
+      "plus": [
+        "build",
+        "-trimpath",
+        "-mod=vendor",
+        "-buildmode=exe",
+        "-tags",
+        "cmount",
+        "-ldflags",
+        "-s -X github.com/rclone/rclone/fs.Version=v1.76.1-lite-plus",
+        "-o",
+        "dist/rclone-lite-plus.exe",
+        "."
+      ]
+    },
+    "TypedArgumentList": true,
+    "OutputAbsoluteGuardedInActualVector": true,
+    "SameFlagsExceptVersionAndOutput": true,
+    "Deterministic": true,
+    "ExistingOutputPreserved": true,
+    "ParentEnvironmentUnchanged": true,
+    "SourceAndConfigUntouched": true,
+    "GoExecuted": false,
+    "BuildExecuted": false,
+    "RuntimeMountVerified": false
+  },
+  "scope": "Actual local Windows fixture prepared typed argument lists, path with spaces verified as single token; relative path only in evidence, actual vector absolute; parent/trusted config unchanged. No Go or build/network/runtime, no user data."
+}

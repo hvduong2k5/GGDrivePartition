@@ -1,0 +1,106 @@
+name: BUILD-06/07 approved disposable Lite compile
+on:
+  workflow_dispatch:
+    inputs:
+      approve_disposable_lite:
+        description: 'Explicitly approve portable Go1.27.5 and one selected Lite compile on hosted Windows VM only'
+        required: true
+        type: boolean
+        default: false
+      profile:
+        description: 'Select the exact matching Core or Plus task'
+        required: true
+        type: choice
+        options:
+          - core
+          - plus
+      batch_branch:
+        description: 'Reviewed batch/YYYYMMDD-...-086 Core or -087 Plus task branch (no user data)'
+        required: true
+        type: string
+      reviewed_sha:
+        description: 'Exact reviewed 40-character task branch HEAD'
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: build06-approved-disposable-lite-${{ inputs.profile }}
+  cancel-in-progress: false
+jobs:
+  exact-lite-compile:
+    if: github.repository == 'hvduong2k5/GGDrivePartition' && github.ref == 'refs/heads/main' && inputs.approve_disposable_lite
+    runs-on: windows-2025
+    timeout-minutes: 50
+    env:
+      GGDP_LITE_LAB_APPROVED: 'true'
+      GGDP_LITE_LAB_PROFILE: ${{ inputs.profile }}
+      GGDP_LITE_LAB_BRANCH: ${{ inputs.batch_branch }}
+      GGDP_LITE_LAB_SHA: ${{ inputs.reviewed_sha }}
+    steps:
+      - name: Validate explicit task target
+        shell: pwsh
+        env:
+          GGDP_RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: |
+          $ErrorActionPreference='Stop'
+          if ($env:GITHUB_EVENT_NAME -cne 'workflow_dispatch' -or $env:GITHUB_REPOSITORY -cne 'hvduong2k5/GGDrivePartition' -or
+              $env:GITHUB_REF -cne 'refs/heads/main' -or $env:GGDP_RUNNER_ENVIRONMENT -cne 'github-hosted' -or
+              $env:GGDP_LITE_LAB_BRANCH -cnotmatch '\Abatch/[0-9]{8}(?:-[0-9]{3})+\z' -or
+              $env:GGDP_LITE_LAB_SHA -cnotmatch '\A[0-9a-f]{40}\z') {
+            throw 'Reject unapproved or malformed Lite task target.'
+          }
+          if ($env:GGDP_LITE_LAB_PROFILE -ceq 'core') { $token='086' } elseif ($env:GGDP_LITE_LAB_PROFILE -ceq 'plus') { $token='087' } else { throw 'Reject incorrect Lite profile.' }
+          if ($env:GGDP_LITE_LAB_BRANCH -cnotmatch ('-'+$token+'(?:-|\z)')) { throw 'Reviewed branch does not own selected Lite issue.' }
+      - name: Check out reviewed batch branch only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: refs/heads/${{ inputs.batch_branch }}
+          persist-credentials: false
+          fetch-depth: 1
+          submodules: false
+          lfs: false
+      - name: Verify checkout exact reviewed SHA
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $actual=& git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or ([string]$actual).Trim() -cne $env:GGDP_LITE_LAB_SHA) {
+            throw 'Reviewed task branch HEAD changed; no task script executed.'
+          }
+          $actualBranch=& git symbolic-ref --short HEAD
+          if ($LASTEXITCODE -ne 0 -or ([string]$actualBranch).Trim() -cne $env:GGDP_LITE_LAB_BRANCH) {
+            throw 'Reviewed checkout branch changed; no task script executed.'
+          }
+      - name: Verify portable Go, signed private profile and compile selected Lite
+        id: go_lab
+        shell: pwsh
+        env:
+          GGDP_RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: |
+          $ErrorActionPreference='Stop'
+          & ./tests/runtime/BUILD-06.LiteLab.ps1
+      - name: Retain only the bounded actual lab receipt
+        if: always() && steps.go_lab.outputs.evidence_path != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: lite-receipt-${{ inputs.profile }}-${{ inputs.reviewed_sha }}
+          path: ${{ steps.go_lab.outputs.evidence_path }}
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain bounded native compiler diagnostics
+        if: always() && steps.go_lab.outputs.native_log_path != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: lite-native-log-${{ inputs.profile }}-${{ inputs.reviewed_sha }}
+          path: ${{ steps.go_lab.outputs.native_log_path }}
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain only exact successful selected Lite executable (not release)
+        if: success() && steps.go_lab.outputs.artifact_path != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: lite-rclone-${{ inputs.profile }}-${{ inputs.reviewed_sha }}
+          path: ${{ steps.go_lab.outputs.artifact_path }}
+          if-no-files-found: error
+          retention-days: 7

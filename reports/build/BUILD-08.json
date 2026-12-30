@@ -1,0 +1,181 @@
+{
+  "id": "BUILD-08",
+  "issue": 88,
+  "pull_request": 335,
+  "status": "PASS",
+  "tested_head": "fb620f6ee5d52675efe94f07b12a894979463def",
+  "tested_blob_shas": {
+    "scripts/components/build/BUILD-08.ps1": "35ff88db8ce206e3f49e6b71f6445fe1ee76bbef",
+    "tests/unit/BUILD-08.Tests.ps1": "5d8a12eafb09bafbc68d1f58300e3cb37546836f",
+    "docs/BUILD-08-real-artifacts.md": "45a9fa5f2280ad14a47d7ad2cba6749edd3874c4",
+    "tests/runtime/BUILD-08.ArtifactLab.ps1": "da41465ce4551b84ae71a7df2b735346da2443d5",
+    "scripts/components/build/BUILD-11.ps1": "96837addc14781d6474db377363f15a5cf581c11",
+    "tests/unit/BUILD-11.Tests.ps1": "d7affe1f6b92c9d3cc6f9a92640bbc85e24286d6"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52808373302",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52808373302/job/163463455222",
+  "artifact": {
+    "id": 18265370941,
+    "digest": "sha256:ddf352a7e0d20650258f1d782761f51ed98c3b8fa777fbf4e42a8d3daf5991c7",
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52808373302/artifacts/18265370941"
+  },
+  "artifact_id": 18265370941,
+  "artifact_digest": "sha256:ddf352a7e0d20650258f1d782761f51ed98c3b8fa777fbf4e42a8d3daf5991c7",
+  "artifact_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52808373302/artifacts/18265370941",
+  "command": "Explicit approved hosted Windows manual retained artifact test, exact reviewed branch/SHA, same owned repo source run artifact IDs, metadata and bounded ZIP SHA256/size and single ordinary member extraction. Test-ExecutableExists and group check all three, actual postcheck; ordinary exact Windows fixtures passed.",
+  "expected": "Verify three exact retained source artifacts (Stock/Core/Plus) exist, are nonempty and exact actual build EXE SHA256/size. Same repo official API, allowlisted CDN with no token forwarding, no token retention/logging, exact archive bytes and SHA, no executable execution, preserve synthetic protected sentinel and all inputs after actual checks.",
+  "actual": "Actual three approved retained ZIPs retrieved with exact metadata/expiry/ID and bounded archive digest and size; each exactly one safe member, actual EXE bytes and SHA256 equal accepted actual built Stock/Core/Plus. Stock 84347392 bytes, Core 26610688, Plus 26883584. Actual unchanged full binary hashes and synthetic protected sentinel postcheck, no execution/build/install. Ordinary actual Windows fixture rejects synthetic mismatch, unsafe path, hardlinks and malformed ZIP, exact async FileStream receipt. No production release/data/runtime.",
+  "runner": "GitHub-hosted Windows 2025 manual read-only artifact lab; ordinary exact Windows unit CI",
+  "task_commits": [
+    "9f1588928049de8b9574f3056d77032038ab90c8",
+    "fb620f6ee5d52675efe94f07b12a894979463def"
+  ],
+  "manualLab": {
+    "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52808477082",
+    "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52808477082/job/163463805605",
+    "dispatchMain": "d522f0f2488e91043ad972c1de8eb5b59bd38315",
+    "workflowPath": ".github/workflows/build08-artifact-lab.yml",
+    "workflowBlob": "b77cb44dccc89d23a53cee1023dbf68d954b76cc",
+    "artifact": {
+      "id": 18265220633,
+      "name": "artifact-check-088-fb620f6ee5d52675efe94f07b12a894979463def",
+      "digest": "sha256:1309ec1a05757d93078fabbeef4aeb3c451f1dcf866d1891bb63f46ac856f56e",
+      "size": 1159,
+      "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52808477082/artifacts/18265220633"
+    }
+  },
+  "actualVerifiedMetadata": {
+    "Id": "BUILD-08",
+    "Status": "PASS",
+    "Task": "088",
+    "Head": "fb620f6ee5d52675efe94f07b12a894979463def",
+    "RunId": "52808477082",
+    "Artifacts": [
+      {
+        "Id": "BUILD-08",
+        "Status": "PASS",
+        "Profile": "stock",
+        "Artifact": "dist/rclone-stock.exe",
+        "Bytes": 84347392,
+        "Sha256": "b7d140f0e31bbf5d26dcbbfaac2bca2157dbf51bc5767f3cfb4f47441b91504d",
+        "RunId": "52778544880",
+        "TestedHead": "591e9ce813e05ed80330687c553b60e7aa5a9c0d",
+        "DispatchHead": "89aa3973927aa62a926b1d526a4528891b62510e",
+        "ArtifactId": "18251199063",
+        "ArchiveBytes": 29662912,
+        "ArchiveSha256": "5048cb0df26d0f3523b2ff56c92b9c7ddcba3dd4a37ea9c6d87b90bf4d5b29dd",
+        "NoExecution": true
+      },
+      {
+        "Id": "BUILD-08",
+        "Status": "PASS",
+        "Profile": "core",
+        "Artifact": "dist/rclone-lite-core.exe",
+        "Bytes": 26610688,
+        "Sha256": "a76f24c8a8e344fca8a3bb16469c2aa579fbebf9b9cea4245e5616f7a5689a06",
+        "RunId": "52804085882",
+        "TestedHead": "c58eeef2b98804b0442b3e30571bfe1fe8023265",
+        "DispatchHead": "081c7029b5f154ecce3cd9ecfae5f5458f6b75fe",
+        "ArtifactId": "18263312802",
+        "ArchiveBytes": 10118831,
+        "ArchiveSha256": "ee5b6a79fd4eed4463567dc0a7306e1f1a9ef1f61962936e9cc8f67a4581ddb1",
+        "NoExecution": true
+      },
+      {
+        "Id": "BUILD-08",
+        "Status": "PASS",
+        "Profile": "plus",
+        "Artifact": "dist/rclone-lite-plus.exe",
+        "Bytes": 26883584,
+        "Sha256": "f101f2fcd69dcde2c5dd06cb425f04ee6d3bfdbfb15cc743c4457eff7cd6952c",
+        "RunId": "52804144988",
+        "TestedHead": "c58eeef2b98804b0442b3e30571bfe1fe8023265",
+        "DispatchHead": "081c7029b5f154ecce3cd9ecfae5f5458f6b75fe",
+        "ArtifactId": "18261389592",
+        "ArchiveBytes": 10212146,
+        "ArchiveSha256": "0de2b15c3a7a31a6c42b8a2bba61dd7552fa93624f4a25841c74557c5e266f98",
+        "NoExecution": true
+      }
+    ],
+    "Transfers": [
+      {
+        "Download": {
+          "Profile": "stock",
+          "ArtifactId": "18251199063",
+          "RunId": "52778544880",
+          "DispatchHead": "89aa3973927aa62a926b1d526a4528891b62510e",
+          "TestedHead": "591e9ce813e05ed80330687c553b60e7aa5a9c0d",
+          "ExpiresAtUtc": "2027-01-06T15:17:37.0000000Z",
+          "ArchiveBytes": 29662912,
+          "ArchiveSha256": "5048cb0df26d0f3523b2ff56c92b9c7ddcba3dd4a37ea9c6d87b90bf4d5b29dd"
+        },
+        "Materialized": {
+          "Profile": "stock",
+          "Artifact": "dist/rclone-stock.exe",
+          "ArchiveId": "18251199063",
+          "ArchiveBytes": 29662912,
+          "ArchiveSha256": "5048cb0df26d0f3523b2ff56c92b9c7ddcba3dd4a37ea9c6d87b90bf4d5b29dd",
+          "Member": "rclone-stock.exe",
+          "Bytes": 84347392,
+          "Sha256": "b7d140f0e31bbf5d26dcbbfaac2bca2157dbf51bc5767f3cfb4f47441b91504d",
+          "NoExecution": true
+        }
+      },
+      {
+        "Download": {
+          "Profile": "core",
+          "ArtifactId": "18263312802",
+          "RunId": "52804085882",
+          "DispatchHead": "081c7029b5f154ecce3cd9ecfae5f5458f6b75fe",
+          "TestedHead": "c58eeef2b98804b0442b3e30571bfe1fe8023265",
+          "ExpiresAtUtc": "2027-01-06T17:39:41.0000000Z",
+          "ArchiveBytes": 10118831,
+          "ArchiveSha256": "ee5b6a79fd4eed4463567dc0a7306e1f1a9ef1f61962936e9cc8f67a4581ddb1"
+        },
+        "Materialized": {
+          "Profile": "core",
+          "Artifact": "dist/rclone-lite-core.exe",
+          "ArchiveId": "18263312802",
+          "ArchiveBytes": 10118831,
+          "ArchiveSha256": "ee5b6a79fd4eed4463567dc0a7306e1f1a9ef1f61962936e9cc8f67a4581ddb1",
+          "Member": "rclone-lite-core.exe",
+          "Bytes": 26610688,
+          "Sha256": "a76f24c8a8e344fca8a3bb16469c2aa579fbebf9b9cea4245e5616f7a5689a06",
+          "NoExecution": true
+        }
+      },
+      {
+        "Download": {
+          "Profile": "plus",
+          "ArtifactId": "18261389592",
+          "RunId": "52804144988",
+          "DispatchHead": "081c7029b5f154ecce3cd9ecfae5f5458f6b75fe",
+          "TestedHead": "c58eeef2b98804b0442b3e30571bfe1fe8023265",
+          "ExpiresAtUtc": "2027-01-06T17:39:59.0000000Z",
+          "ArchiveBytes": 10212146,
+          "ArchiveSha256": "0de2b15c3a7a31a6c42b8a2bba61dd7552fa93624f4a25841c74557c5e266f98"
+        },
+        "Materialized": {
+          "Profile": "plus",
+          "Artifact": "dist/rclone-lite-plus.exe",
+          "ArchiveId": "18261389592",
+          "ArchiveBytes": 10212146,
+          "ArchiveSha256": "0de2b15c3a7a31a6c42b8a2bba61dd7552fa93624f4a25841c74557c5e266f98",
+          "Member": "rclone-lite-plus.exe",
+          "Bytes": 26883584,
+          "Sha256": "f101f2fcd69dcde2c5dd06cb425f04ee6d3bfdbfb15cc743c4457eff7cd6952c",
+          "NoExecution": true
+        }
+      }
+    ],
+    "ProtectedSentinelUnchanged": true,
+    "NoExecution": true,
+    "NoBuild": true,
+    "NoInstall": true
+  },
+  "observed": [
+    "2026-12-30T18:02:09.5024264Z BUILD-08 : PASS : Exit code 0",
+    "2026-12-30T18:02:02.0629000Z ACTUAL ARTIFACT LAB COMPLETE: three retained input hashes unchanged; no EXE execution/build/install."
+  ],
+  "scope": "Actual read-only retrieval and materialization of three owned same-repo retained build artifacts in disposable hosted VM only; no EXE execution, installation, log secrets, source rebuild, module resolver, actual Drive, user files or production release."
+}

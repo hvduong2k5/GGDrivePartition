@@ -1,0 +1,26 @@
+{
+  "id": "MOD-02",
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/MOD-02.Tests.ps1",
+  "expected": "Exact Core+ crypt/union and cryptcheck/dedupe, no other modules or prohibited commands; reject six negative variants",
+  "actual": "PASS MOD-02: Plus extends exact Core and rejects six invalid variants; Windows job exit code 0",
+  "environment": "GitHub Actions windows-latest, PowerShell 7",
+  "tested_head": "93ce948f051e3ee2dbce9708b1be59e867280bf2",
+  "source_blob": {
+    "path": "config/modules-plus.json",
+    "sha": "8d06eeb306c46629ec318e9dc9b3748a7f64adcc"
+  },
+  "test_blob": {
+    "path": "tests/unit/MOD-02.Tests.ps1",
+    "sha": "5b97c330a358ab26341f3aab8a3c5caa37c420cb"
+  },
+  "core_manifest_blob": "497ebb4abf2bd4bdd34de6eed0bb6908394794f2",
+  "upstream_registries": {
+    "backend": "825f3b3eca09237677e3f4996470b223bf56e0db",
+    "command": "d17601dfe153bf2a91ee97d2960f701d748e651a"
+  },
+  "workflow_run": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52719545711",
+  "job": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52719545711/job/163161565437",
+  "artifact": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52719545711/artifacts/18226563970",
+  "scope": "Manifest only; no upstream file modification, auth, mount or cache operations. Build and Windows mount are later tasks."
+}

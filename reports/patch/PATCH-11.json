@@ -1,0 +1,88 @@
+{
+  "id": "PATCH-11",
+  "issue": 76,
+  "pull_request": 326,
+  "status": "PASS",
+  "command": "pwsh -NoLogo -NoProfile -NonInteractive -File tests/unit/PATCH-11.Tests.ps1 (owning actual batch -076; fresh signed private Core work patch/diff setup, then independent pure allowed-path validator)",
+  "expected": "Permit only exact reviewed full two-section pruning diff for backend/all/all.go and cmd/all/all.go, reconstruct exact old/new byte pins and positive deleted-import count; reject any unsafe/malformed path, receipt, hash, control alias, extra file or malicious rehashed payload. No file apply/build or new tree proof by pure validator.",
+  "actual": "Actual fresh signed Core work patch/diff validated byte-for-byte against exact permitted two registry files, 118 import removals, zero additions, per-file roundtrip hashes and full combined diff SHA matched accepted #75. Actual rehashed malicious OAuth injection refused in memory. Core/Plus fixtures cover extra/unsafe path, truncation, alias, rename/mode/binary, metadata, modified content/hash/count, NUL/ordinal receipt and manifest attacks. Fresh signed scope was checked by Get-SourceDiff; this validator checks receipt and independently reconstructs both exact registry texts, not a new whole-tree scan. No formatter rerun, patch application, build, user data or runtime.",
+  "runner": "GitHub-hosted Windows CI",
+  "tested_head": "6759c3e280707c8186916193e37378d644d153b2",
+  "task_commits": [
+    "76b7dfcc186c34a6f587894cfc1e1f3ee13a7074",
+    "6759c3e280707c8186916193e37378d644d153b2"
+  ],
+  "tested_blob_shas": {
+    "scripts/components/patch/PATCH-11.ps1": "3c467dcb3c85e54f8aec8951f64fe16278d674f8",
+    "tests/unit/PATCH-11.Tests.ps1": "e1d0027aa90434ca5c162d3fef1cc57eb2c4dfbf"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52786230716",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52786230716/job/163387574008",
+  "artifact": {
+    "id": 18254563677,
+    "digest": "sha256:5dba697da953e8bd8b493a8c0538f6d38b2e0e0921a87350c8f303a478cc3228",
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52786230716/artifacts/18254563677"
+  },
+  "observed": [
+    "2026-12-30T16:00:19.7057929Z PATCH-11 FIXTURES PASS: exact Core/Plus pair and complete round-trip; reject extra/alias/traversal/metadata/rename/mode/binary paths, malformed/duplicate/truncated/reordered hunks, non-import and injected content, altered hashes/counts/scope/profile and NUL receipt/manifest identities.",
+    "2026-12-30T16:01:18.4427527Z PASS PATCH-11: exact allowed path and byte-roundtrip diff validation; actual proof separate as required.",
+    "2026-12-30T16:01:18.5061173Z PATCH-11 : PASS : Exit code 0"
+  ],
+  "actualVerifiedMetadata": {
+    "Id": "PATCH-11",
+    "Status": "PASS",
+    "Valid": true,
+    "Stage": "complete",
+    "Profile": "core",
+    "Version": "v1.76.1",
+    "SourceCommit": "90b51bb9bccc1df9ab0edb9524b30345315ab00b",
+    "AuthenticatedDigest": "94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2",
+    "ChangedPaths": [
+      "backend/all/all.go",
+      "cmd/all/all.go"
+    ],
+    "ChangedCount": 2,
+    "RemovedLines": 118,
+    "AddedLines": 0,
+    "DiffSHA256": "97e1d36b71503e9de604d072ef73c6cb27ff9cb3b93c83b218180e747cca01aa",
+    "Files": [
+      {
+        "RelativePath": "backend/all/all.go",
+        "BeforeSHA256": "e059ee8a99fb77e9a7f8dfbe48a3baf8e2f183c7c81df53877179193a93dfd35",
+        "AfterSHA256": "598ceafe63ce2797260e1eed118f65c2dc5887e6619af366d4c06fe0650bf688",
+        "DiffSHA256": "9c7c7c92820915f27b0f5a08f97f1cea3a01abab145b55ca1a881bc808a5b69c",
+        "RemovedLines": 68,
+        "AddedLines": 0,
+        "RoundTripVerified": true
+      },
+      {
+        "RelativePath": "cmd/all/all.go",
+        "BeforeSHA256": "11e0282f2441fd9cde5dcc2944436a36ef23eee6ff1ea65deda4673f4652ebe5",
+        "AfterSHA256": "67e780312220a838fe3d787823a4750ec7d9ed02be792415f6ad75d2b149a2a1",
+        "DiffSHA256": "73b32a2bddf74bdd31f1eb1c571a3df7401df16e01678ee905cfae83b527d5f3",
+        "RemovedLines": 50,
+        "AddedLines": 0,
+        "RoundTripVerified": true
+      }
+    ],
+    "MetadataOnlyPaths": [
+      "backend/all",
+      "cmd/all"
+    ],
+    "WorkContentHash": "8cdca827cffa9b78438722336418d3f7faf4b558ff0441218988cf350ef3a587",
+    "WorkMetadataHash": "217d9619f00ee40afe06a220c4bc7317d244aac8318598e58caa5bbe2ebe9fce",
+    "OriginalUnchanged": true,
+    "OnlyImportBlocksChanged": true,
+    "SourceScopeReceiptValidated": true,
+    "ActualTreeRechecked": false,
+    "FormatterRerun": false,
+    "NoPatch": true,
+    "NoBuild": true,
+    "RuntimeVerified": false,
+    "FormatEvidenceRun": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52779417694",
+    "FormatEvidenceJob": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52779417694/job/163364207532",
+    "UnauthorizedRehashedOAuthRefused": true,
+    "ElapsedMs": 56138
+  },
+  "scope": "Pure exact relative allowed-path and byte-level hunk validation. Real Core fresh signed diff setup uses previously accepted byte-identical #74 gofmt; no fresh formatter execution. Actual authorized registry content only, no non-registry diff permitted, no tree rescan by validator. Work time metadata hash is specific to each fresh lab. No actual build, Google Drive, user data or release."
+}

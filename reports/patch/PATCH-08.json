@@ -1,0 +1,103 @@
+{
+  "id": "PATCH-08",
+  "issue": 73,
+  "pull_request": 321,
+  "status": "PASS",
+  "command": "pwsh -NoLogo -NoProfile -NonInteractive -File tests/unit/PATCH-08.Tests.ps1 (exact owning batch -073; real Windows signed private work copy)",
+  "expected": "Atomically replace only the exact two registry import declaration byte ranges within the freshly authenticated isolated work tree, with original source and protected fixture intact, and refuse any invalid scope, changed source or repeated replacement.",
+  "actual": "Actual Core: both precise same-directory per-file atomic replacements succeeded; exact resulting SHA256/byte counts and ASTs verified; source unchanged after independent fresh authenticated reference comparison; only two work file content changes and their immediate parent metadata. Core/Plus fixture exact layouts and malicious path/block/link refusals passed. No original/source edits, no build, no runtime or multi-file transaction claimed.",
+  "runner": "GitHub Actions hosted Windows",
+  "tested_head": "efee979910431da986ababa7278de45f04946f37",
+  "task_commits": [
+    "efee979910431da986ababa7278de45f04946f37"
+  ],
+  "tested_blob_shas": {
+    "scripts/components/patch/PATCH-08.ps1": "f78aae53058ae2c37d4ed9138c749e937d43018c",
+    "tests/unit/PATCH-08.Tests.ps1": "2a18149ec2047322648c4f51dd64d86566ec890c"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52775222288",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52775222288/job/163349919751",
+  "artifact": {
+    "id": 18251945273,
+    "digest": "sha256:b421925c6536323ee9f72b7e523e1433d8aa7d0e450e656947b6f7ef1a40af75",
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52775222288/artifacts/18251945273"
+  },
+  "observed": [
+    "2026-12-30T14:58:57.7300107Z FIXTURE PATCH-08 PASS: Core/Plus exact replacement range/envelope, invalid shape/range/CRLF/buildtag/package, wrong block/profile, actual Windows atomic primitive, hardlink/junction/alternate entry and diff scope refusal; not signed source proof.",
+    "2026-12-30T14:59:19.1791249Z ACTUAL PATCH-08 COPY CHECKS: stage=complete; status=PASS; elapsedMs=21446",
+    "2026-12-30T14:59:36.8657849Z ACTUAL PATCH-08 OPERATION CHECKS: {\"Status\":\"PASS\",\"Stage\":\"complete\",\"RequestedCount\":2,\"PublishedCount\":2,\"CommitAttempts\":2,\"PartialOrUnknown\":false,\"ElapsedMs\":39132}",
+    "2026-12-30T14:59:38.9690411Z PASS PATCH-08: thin atomic work registry replacement; actual proof separate as required.",
+    "2026-12-30T14:59:39.0127270Z PATCH-08 : PASS : Exit code 0"
+  ],
+  "actualVerifiedMetadata": {
+    "Id": "PATCH-08",
+    "Status": "PASS",
+    "Stage": "complete",
+    "Profile": "core",
+    "Version": "v1.76.1",
+    "SourceCommit": "90b51bb9bccc1df9ab0edb9524b30345315ab00b",
+    "AuthenticatedDigest": "94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2",
+    "Files": [
+      {
+        "RelativePath": "backend/all/all.go",
+        "BeforeSHA256": "e059ee8a99fb77e9a7f8dfbe48a3baf8e2f183c7c81df53877179193a93dfd35",
+        "AfterSHA256": "598ceafe63ce2797260e1eed118f65c2dc5887e6619af366d4c06fe0650bf688",
+        "EnvelopeSHA256": "ab732ec49506b3d9b7bbbd604edbfb645df9e077b6891cdd46db738b51dd402c",
+        "BlockSHA256": "52191d749ca0e8820fa6a7f9ad694df19fcb07bada8b5ade4964b2146eb499df",
+        "ImportListSHA256": "a93dc3eb17dfadecb9209046f67db3b4b4e98e0741f312f29d4ca72df5e1f68a",
+        "ImportCount": 2,
+        "SelectedCount": 2,
+        "Bytes": 176,
+        "Published": true,
+        "Verified": true
+      },
+      {
+        "RelativePath": "cmd/all/all.go",
+        "BeforeSHA256": "11e0282f2441fd9cde5dcc2944436a36ef23eee6ff1ea65deda4673f4652ebe5",
+        "AfterSHA256": "67e780312220a838fe3d787823a4750ec7d9ed02be792415f6ad75d2b149a2a1",
+        "EnvelopeSHA256": "b8cfb749922039398f8a2976ab68de78340611e253476170d201e46f4c6fb7a8",
+        "BlockSHA256": "59fd79ac6d6ad6c869b8d35da2f1ab9b35be82361e19187d13910dbb69d43f6e",
+        "ImportListSHA256": "d722edc3c9eb1f95ee13998c34009413ff36b95c4e17b780487109e8ef4e196f",
+        "ImportCount": 28,
+        "SelectedCount": 27,
+        "Bytes": 1214,
+        "Published": true,
+        "Verified": true
+      }
+    ],
+    "WorkDiff": {
+      "ContentChanged": 2,
+      "MetadataOnly": 2,
+      "Added": 0,
+      "Removed": 0,
+      "TypeChanged": 0,
+      "RelativeChanges": [
+        {
+          "Path": "backend/all",
+          "Kind": "metadata"
+        },
+        {
+          "Path": "backend/all/all.go",
+          "Kind": "content"
+        },
+        {
+          "Path": "cmd/all",
+          "Kind": "metadata"
+        },
+        {
+          "Path": "cmd/all/all.go",
+          "Kind": "content"
+        }
+      ],
+      "OriginalContentHash": "4c2a9d9707691d6466e056f580c24e5eb200105c3e568743ff20973ebffd713f",
+      "OriginalMetadataHash": "f84817ddb61606f49177f49b00ef267969c5d545ef4a4dc4f82ebd830accca2e"
+    },
+    "OnlyImportBlocksChanged": true,
+    "OriginalUnchanged": true,
+    "AtomicPerFile": true,
+    "MultiFileTransaction": false,
+    "NoBuild": true,
+    "RuntimeVerified": false
+  },
+  "scope": "Real Core signed work tree patch; Plus deterministic layout/AST fixture only. Per-file atomic replace, not a multi-file transaction. Partial/unknown attempt blocks candidate reuse; no original source edit, no other registry/core/VFS/Drive/cache/OAuth code or user data. No actual Rclone binary or mount; later formatting/diff/build gates separate."
+}

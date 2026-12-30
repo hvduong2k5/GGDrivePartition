@@ -57,7 +57,7 @@ function Read-Build17ReviewText {
     param([string]$RelativePath,[object]$Pin)
     if ($RelativePath -cnotin @('scripts/components/build/BUILD-05.ps1','scripts/components/build/BUILD-06.ps1','scripts/components/build/BUILD-07.ps1',
         'tests/runtime/BUILD-05.StockLab.ps1','tests/runtime/BUILD-06.LiteLab.ps1','scripts/components/build/BUILD-17.StockEngine.ps1',
-        'scripts/components/build/BUILD-17.LiteEngine.ps1','tests/runtime/BUILD-17.StockLab.ps1','tests/runtime/BUILD-17.LiteLab.ps1')) {throw 'BUILD-17 unexpected review file.'}
+        'scripts/components/build/BUILD-17.LiteEngine.ps1','tests/runtime/BUILD-17.StockLab.ps1','tests/runtime/BUILD-17.LiteLab.ps1','scripts/components/build/BUILD-17.ps1','tests/runtime/BUILD-17.RebuildLab.ps1')) {throw 'BUILD-17 unexpected review file.'}
     $parent=Resolve-Build01Root -Root $repo;$segments=$RelativePath.Split('/')
     for ($i=0;$i -lt $segments.Count;$i++) {$parent=Resolve-Patch02ExactChild -Parent $parent -Name $segments[$i] -Directory ($i -lt $segments.Count-1)}
     $raw=Get-Build13LockedBytes -Path $parent -Cap 65536
@@ -116,6 +116,8 @@ Assert-Build17Case ((Get-Build17FunctionExtent -Ast $liteEngine -Name 'Invoke-Bu
 $copyStock=Read-Build17ReviewText -RelativePath 'tests/runtime/BUILD-17.StockLab.ps1' -Pin $null
 $copyLite=Read-Build17ReviewText -RelativePath 'tests/runtime/BUILD-17.LiteLab.ps1' -Pin $null
 $null=Get-Build17ReviewAst -Text $copyStock;$null=Get-Build17ReviewAst -Text $copyLite
+$null=Get-Build17ReviewAst -Text (Read-Build17ReviewText -RelativePath 'scripts/components/build/BUILD-17.ps1' -Pin $null)
+$null=Get-Build17ReviewAst -Text (Read-Build17ReviewText -RelativePath 'tests/runtime/BUILD-17.RebuildLab.ps1' -Pin $null)
 $stockMarker='$proof.Stage='+[char]39+'stock-build'+[char]39
 $liteMarker='$proof.Stage='+[char]39+'lite-build'+[char]39
 Assert-Build17Case ((Get-Build17ProvisioningExtent -Text $copyStock -EndMarker $stockMarker) -ceq (Get-Build17ProvisioningExtent -Text $historical['tests/runtime/BUILD-05.StockLab.ps1'] -EndMarker $stockMarker)) 'stock exact reviewed fresh provisioning/source/config section unchanged'
@@ -126,9 +128,7 @@ $actualBaseline=Read-Build17Baseline
 Assert-Build17Case ($actualBaseline.Pins.RawClosedCompleted -and $actualBaseline.Pins.FinalTrackedReplayVerified -and $actualBaseline.Pins.ManifestGitBlob -ceq 'f882e121b24aac55d383a33e5586a6ad63389316') 'exact actual accepted BUILD-13 baseline and final replay'
 foreach ($name in @('stock','core','plus')) {
     $prior=Get-Build17ExpectedRecord -Baseline $actualBaseline -ProfileName $name
-    Assert-Build17Case ($prior.Profile -ceq $name -and $prior.Tag -ceq 'v1.76.1' -and $prior.GoVersion -ceq '1.27.5' -and $prior.ArtifactSha256 -match '^[0-9a-f]{64} exact/mismatch comparison, source/flag/toolchain/tree, malformed/hash/path/environment guards and wrong-profile refusal; no actual compiler or reproducibility claim.'
-'LIVE SKIP BUILD-17: independent actual Windows compile only on explicit reviewed manual workflow; fixtures are not acceptance.'
-) 'actual prior build metadata read without fresh compile'
+    Assert-Build17Case ($prior.Profile -ceq $name -and $prior.Tag -ceq 'v1.76.1' -and $prior.GoVersion -ceq '1.27.5' -and $prior.ArtifactSha256 -cmatch '\A[0-9a-f]{64}\z') 'actual prior build metadata read without fresh compile'
 }
 'FIXTURE BUILD-17 PASS: exact/mismatch comparison, source/flag/toolchain/tree, malformed/hash/path/environment guards and wrong-profile refusal; no actual compiler or reproducibility claim.'
 'LIVE SKIP BUILD-17: independent actual Windows compile only on explicit reviewed manual workflow; fixtures are not acceptance.'

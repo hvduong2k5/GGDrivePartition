@@ -44,12 +44,12 @@ function Assert-Src06SingleClearSigned {
         [regex]::Matches($Text,'-----END PGP SIGNATURE-----').Count -ne 1) { throw 'Expected one complete clear-signed message and no unsigned surrounding data.' }
 }
 function Invoke-Src06Gpg {
-    param([string]$Executable,[string]$Home,[string[]]$Arguments,[int]$TimeoutSeconds)
+    param([string]$Executable,[string]$GpgHome,[string[]]$Arguments,[int]$TimeoutSeconds)
     $p=[Diagnostics.Process]::new()
     try {
         $psi=$p.StartInfo; $psi.FileName=$Executable; $psi.UseShellExecute=$false
         $psi.CreateNoWindow=$true; $psi.RedirectStandardOutput=$true; $psi.RedirectStandardError=$true
-        foreach ($opt in (@('--no-options','--homedir',$Home,'--batch','--no-tty','--no-autostart','--no-auto-key-retrieve','--no-auto-key-import','--status-fd','2')+$Arguments)) { $psi.ArgumentList.Add($opt) }
+        foreach ($opt in (@('--no-options','--homedir',$GpgHome,'--batch','--no-tty','--no-autostart','--no-auto-key-retrieve','--no-auto-key-import','--status-fd','2')+$Arguments)) { $psi.ArgumentList.Add($opt) }
         if (!$p.Start()) { throw 'gpg failed to start.' }
         $stdout=$p.StandardOutput.ReadToEndAsync(); $stderr=$p.StandardError.ReadToEndAsync()
         if (!$p.WaitForExit(1000*$TimeoutSeconds)) { throw 'gpg timed out.' }
@@ -99,12 +99,12 @@ function Get-ReleaseChecksums {
         $sums=Get-Src06OfficialBytes -Uri ([uri]$url) -TimeoutSeconds $TimeoutSeconds
         Assert-Src06SingleClearSigned -Text ([Text.UTF8Encoding]::new($false,$true).GetString($sums))
         $dir=[IO.Directory]::CreateDirectory([IO.Path]::Combine([IO.Path]::GetTempPath(),('ggdrive-gpg-'+[guid]::NewGuid().ToString('N'))))
-        $home=[IO.Directory]::CreateDirectory([IO.Path]::Combine($dir.FullName,'home')).FullName
+        $gpgHome=[IO.Directory]::CreateDirectory([IO.Path]::Combine($dir.FullName,'home')).FullName
         $keyPath=[IO.Path]::Combine($dir.FullName,'KEYS'); $sumPath=[IO.Path]::Combine($dir.FullName,'SHA256SUMS')
         [IO.File]::WriteAllBytes($keyPath,$keys); [IO.File]::WriteAllBytes($sumPath,$sums)
-        $import=Invoke-Src06Gpg -Executable $gpg.Source -Home $home -Arguments @('--import',$keyPath) -TimeoutSeconds $TimeoutSeconds
+        $import=Invoke-Src06Gpg -Executable $gpg.Source -GpgHome $gpgHome -Arguments @('--import',$keyPath) -TimeoutSeconds $TimeoutSeconds
         if ($import.ExitCode -ne 0) { throw 'GPG key import failed.' }
-        $verify=Invoke-Src06Gpg -Executable $gpg.Source -Home $home -Arguments @('--decrypt',$sumPath) -TimeoutSeconds $TimeoutSeconds
+        $verify=Invoke-Src06Gpg -Executable $gpg.Source -GpgHome $gpgHome -Arguments @('--decrypt',$sumPath) -TimeoutSeconds $TimeoutSeconds
         $sig=Read-Src06SignatureStatus -ExitCode $verify.ExitCode -Status $verify.Status
         # Only the authenticated plaintext returned by GPG is parsed, not raw network bytes.
         $r.Checksums=Convert-Src06SignedChecksums -VerifiedPlaintext $verify.Plaintext -Tag $tag

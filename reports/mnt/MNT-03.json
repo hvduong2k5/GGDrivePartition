@@ -1,0 +1,28 @@
+{
+  "id": "MNT-03",
+  "issue": 109,
+  "pull_request": 282,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/MNT-03.Tests.ps1",
+  "expected": "Occupied system drive rejected; valid free fixture accepted; invalid inputs / partial inventory failure rejected; mapping fixtures parsed.",
+  "actual": "MNT-03 : PASS : Exit code 0",
+  "runner": "Windows GitHub-hosted windows-latest",
+  "tested_head": "90a7db5be861d3a15e58d04aa4db00b11e3a3339",
+  "tested_blob_shas": {
+    "scripts/components/mnt/MNT-03.ps1": "5b075aaaa520621eaa1480d5ead1d66e97a32b60",
+    "tests/unit/MNT-03.Tests.ps1": "657381130bbc894108fa95b634326b642472bb05"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52719375939",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52719375939/job/163160987975",
+  "artifact": {
+    "id": 18227159852,
+    "name": "windows-unit-evidence-52719375939-1",
+    "expired": false,
+    "digest": "sha256:6a35cbf20687b3dfb53463d46d08ba00ecf86cefc96e03f8e396747577b601d6"
+  },
+  "observed": [
+    "2026-12-30T09:16:31.7304641Z MNT-03 PASS: actual occupied Windows drive, in-memory mappings, and fail-closed inventory.",
+    "2026-12-30T09:16:31.7761240Z MNT-03 : PASS : Exit code 0"
+  ],
+  "scope": "Actual Windows read-only occupied system drive and in-memory free/occupied/failure fixtures. No drive mapping was changed or mounted. This is preflight, not an atomic reservation. Actual mounting and live Google Drive are separate issues."
+}

@@ -1,0 +1,28 @@
+{
+  "id": "COM-08",
+  "issue": 38,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/COM-08.Tests.ps1",
+  "expected": "All assertions pass; process exits 0.",
+  "actual": "GitHub Actions Windows unit job: COM-08 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "pull_request": 267,
+  "source_head": "d80a67c0ad6b2034a45553b26b53aee3bc523b9c",
+  "tested_blob_shas": {
+    "scripts/components/com/COM-08.ps1": "40725d73ec35774ed4207ff7d73cb91b46a4c731",
+    "tests/unit/COM-08.Tests.ps1": "4d7050eb6ffb89f2457d902159f9a05273509f92"
+  },
+  "job": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52718666941/job/163158623296",
+  "artifact": {
+    "id": 18226643088,
+    "name": "windows-unit-evidence-52718666941-1",
+    "digest": "sha256:9f1263f4a20cf8f1fc2e370774077ba5547d9c6427a94cd24231fa34b456b7cf"
+  },
+  "timestamp_utc": "2026-12-30T09:12:08.8744797Z",
+  "cases": [
+    "creates and overwrites UTF-8, preserving nested data",
+    "serialization failure preserves old bytes and removes owned temp",
+    "missing parent fails without creating directories"
+  ],
+  "scope": "UTF-8 file round-trip and atomic replace examined on the hosted Windows filesystem; not a test of Google Drive or a mounted volume."
+}

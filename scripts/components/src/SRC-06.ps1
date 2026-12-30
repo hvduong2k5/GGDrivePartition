@@ -100,10 +100,16 @@ function Get-ReleaseChecksums {
         Assert-Src06SingleClearSigned -Text ([Text.UTF8Encoding]::new($false,$true).GetString($sums))
         $dir=[IO.Directory]::CreateDirectory([IO.Path]::Combine([IO.Path]::GetTempPath(),('ggdrive-gpg-'+[guid]::NewGuid().ToString('N'))))
         $gpgHome=[IO.Directory]::CreateDirectory([IO.Path]::Combine($dir.FullName,'home')).FullName
+        # Precreate an isolated common.conf without use-keyboxd; GnuPG 2.4+ otherwise
+        # may require a daemon on fresh homes, conflicting with --no-autostart.
+        [IO.File]::WriteAllText([IO.Path]::Combine($gpgHome,'common.conf'), '# isolated public-key-only home')
         $keyPath=[IO.Path]::Combine($dir.FullName,'KEYS'); $sumPath=[IO.Path]::Combine($dir.FullName,'SHA256SUMS')
         [IO.File]::WriteAllBytes($keyPath,$keys); [IO.File]::WriteAllBytes($sumPath,$sums)
         $import=Invoke-Src06Gpg -Executable $gpg.Source -GpgHome $gpgHome -Arguments @('--import',$keyPath) -TimeoutSeconds $TimeoutSeconds
-        if ($import.ExitCode -ne 0) { throw 'GPG key import failed.' }
+        if ($import.ExitCode -ne 0) {
+            $classification = if ($import.Status -match '(?i)keyboxd|keybox daemon') {'keybox'} elseif ($import.Status -match '(?i)agent') {'agent'} elseif ($import.Status -match '(?i)invalid option|unknown option') {'unsupported option'} else {'unclassified'}
+            throw ('GPG key import failed ('+$classification+', exit '+$import.ExitCode+').')
+        }
         $verify=Invoke-Src06Gpg -Executable $gpg.Source -GpgHome $gpgHome -Arguments @('--decrypt',$sumPath) -TimeoutSeconds $TimeoutSeconds
         $sig=Read-Src06SignatureStatus -ExitCode $verify.ExitCode -Status $verify.Status
         # Only the authenticated plaintext returned by GPG is parsed, not raw network bytes.

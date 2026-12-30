@@ -44,6 +44,17 @@ try {
     Assert-Throws { New-Workspace 'relative-name' } 'relative root'
     Assert-Throws { New-Workspace ([IO.Path]::GetPathRoot($fixture)) } 'volume root'
     Assert-Throws { New-Workspace (Join-Path $fixture 'missing-parent/lab') } 'missing parent'
+    # Synthetic network/subst/unknown-partition fixture; no real mappings.
+    if (Test-GgdpWorkspaceVolumeMetadata -Letter 'Z:' -DriveType 4 -ProviderName '\\server\share' -PartitionCount 0 -SubstOutput '' -NetOutput 'OK Z: \\server\share') { throw 'Network volume accepted.' }
+    if (Test-GgdpWorkspaceVolumeMetadata -Letter 'Z:' -DriveType 3 -ProviderName '' -PartitionCount 1 -SubstOutput 'Z:\: => C:\fixture' -NetOutput '') { throw 'Subst mapping accepted.' }
+    if (Test-GgdpWorkspaceVolumeMetadata -Letter 'Z:' -DriveType 3 -ProviderName '' -PartitionCount 1 -SubstOutput '' -NetOutput 'OK Z: \\server\share') { throw 'Mapped letter accepted.' }
+    if (Test-GgdpWorkspaceVolumeMetadata -Letter 'Z:' -DriveType 3 -ProviderName '' -PartitionCount 0 -SubstOutput '' -NetOutput '') { throw 'Unknown fixed volume accepted.' }
+    if (-not (Test-GgdpWorkspaceVolumeMetadata -Letter 'C:' -DriveType 3 -ProviderName '' -PartitionCount 1 -SubstOutput 'Z:\: => C:\fixture' -NetOutput 'OK Y: \\server\share')) { throw 'Local-volume fixture failed.' }
+    # The actual creation entry point must reject preflight failures before I/O.
+    function Test-GgdpWorkspaceLocalVolume { param([string]$Letter,[int]$TimeoutSeconds) return $false }
+    $mappedTarget = Join-Path $fixture 'rejected-volume'
+    Assert-Throws { New-Workspace $mappedTarget } 'unverified/mapped volume'
+    if ([IO.Directory]::Exists($mappedTarget)) { throw 'Rejected volume received a workspace directory.' }
     # Component discovery sorts exact names; fixture source is never executed.
     $discovery = [IO.Directory]::CreateDirectory((Join-Path $fixture 'components')).FullName
     foreach ($name in @('ENV-09.ps1','ENV-01.ps1','COM-02.ps1','misc.ps1','ENV-02.txt')) {

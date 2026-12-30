@@ -1,0 +1,32 @@
+{
+  "id": "AUTO-01",
+  "issue": 246,
+  "pull_request": 306,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/AUTO-01.Tests.ps1",
+  "expected": "Strict YAML 1.2 JSON subset and read-only workflow policy, Windows runner/timeout, workflow_dispatch only, no schedule/push/release; exact fail-closed placeholder throws; unsafe/malformed fixture rejection and accepted update facade no side effects.",
+  "actual": "2026-12-30T10:46:51.5270406Z AUTO-01 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "tested_head": "3dd9f7584f7521cc4d5a2c3fae59b50563bfb358",
+  "task_commits": [
+    "3dd9f7584f7521cc4d5a2c3fae59b50563bfb358"
+  ],
+  "tested_blob_shas": {
+    ".github/workflows/upstream.yml": "420e7a4f6749a6c732bf9820e60649da68035a72",
+    "tests/unit/AUTO-01.Tests.ps1": "38b99ce2384c7843b6f4c6678d716008635868da"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52733847326",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52733847326/job/163209838175",
+  "artifact": {
+    "id": 18234640311,
+    "digest": "sha256:e557ff9f195338745982fd4bac1e3a0c601f76b0ae81ac29df4bb5793298b6ed"
+  },
+  "observed": [
+    "2026-12-30T10:46:51.2315981Z PASS: YAML 1.2 JSON subset parsed and workflow safety settings verified",
+    "2026-12-30T10:46:51.2654860Z PASS: manual-only skeleton with one throwing PowerShell placeholder, no mutation or dispatch",
+    "2026-12-30T10:46:51.2839360Z PASS: malformed syntax, writable defaults, push events and cancel-in-progress rejected",
+    "2026-12-30T10:46:51.4483101Z PASS: accepted update facade loads without network and records fixture BLOCKED verdict",
+    "2026-12-30T10:46:51.5270406Z AUTO-01 : PASS : Exit code 0"
+  ],
+  "scope": "Actual Windows CI validates strict syntax and safety semantics, and executes only known throwing literal in test. The upstream workflow itself was not dispatched, scheduled, granted push permissions, or used to publish release. GitHub recognition checked after merge before issue closure."
+}

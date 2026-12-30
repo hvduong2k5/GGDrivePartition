@@ -1,10 +1,25 @@
 {
   "id": "SRC-04",
-  "status": "BLOCKED",
+  "status": "PASS",
   "command": "pwsh -NoProfile -NonInteractive -File tests/unit/SRC-04.Tests.ps1",
-  "expected": "Exact stable source/vendor URLs, reject unsafe or missing assets without download.",
-  "actual": "Official asset names and sizes verified from upstream listings. Test runner not yet executed.",
-  "official": "https://github.com/rclone/rclone/releases/expanded_assets/v1.76.1",
-  "official_sizes": "https://downloads.rclone.org/v1.76.1/",
-  "scope": "Pure selection from SRC-02; no HTTP request, redirect handling or actual download; no assumed digest."
+  "expected": "Pinned source/vendor URL from accepted SRC-02 stable release metadata; reject missing, duplicate, unsafe, mismatched assets.",
+  "actual": "PASS SRC-04: exact official source/vendor asset URLs via SRC-02, unsafe/missing/duplicate asset controls; exit code 0",
+  "environment": "GitHub Actions windows-latest, fixture selection only",
+  "tested_head": "77a181f39b483d41aefa86f28a7a4bd0ea47281b",
+  "source_blob": {
+    "path": "scripts/components/src/SRC-04.ps1",
+    "sha": "1f3e4a9e4bf6e8f4e0f774b48987343924756ad8"
+  },
+  "test_blob": {
+    "path": "tests/unit/SRC-04.Tests.ps1",
+    "sha": "de5e23a58484171027bd2369eeda0fd370579d81"
+  },
+  "official_release_listing": "https://github.com/rclone/rclone/releases/expanded_assets/v1.76.1",
+  "official_download_listing": "https://downloads.rclone.org/v1.76.1/",
+  "official_source_url": "https://github.com/rclone/rclone/releases/download/v1.76.1/rclone-v1.76.1.tar.gz",
+  "official_vendor_url": "https://github.com/rclone/rclone/releases/download/v1.76.1/rclone-v1.76.1-vendor.tar.gz",
+  "workflow_run": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52722395347",
+  "job": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52722395347/job/163171157642",
+  "artifact": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52722395347/artifacts/18229171130",
+  "scope": "Pure URL selection, no download, redirect followed, archive verification, or digest assertion. Metadata names and size observations from public official listings. Download/verification belong to SRC-05 onward."
 }

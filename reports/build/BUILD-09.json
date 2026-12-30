@@ -1,0 +1,188 @@
+{
+  "id": "BUILD-09",
+  "issue": 89,
+  "pull_request": 336,
+  "status": "PASS",
+  "command": "Explicit same-repo hosted Windows read-only artifact lab task089-090-092 exact reviewed SHA, fresh verified archive/EXE materialization, BUILD-09 actual test; ordinary exact Windows fixtures passed.",
+  "expected": "Actual exact integer EXE bytes and precise decimal MiB for all three accepted retained executable files; comparable same flags except profile suffix/output; actual fresh native hash and lengths, no predictions or execution.",
+  "actual": "Actual Stock 84347392B =80.43994140625 MiB, Core 26610688B =25.3779296875 MiB (-68.45% displayed), Plus 26883584B =25.63818359375 MiB (-68.13% displayed). Native exact size/hash reads of all real retained artifacts and same verified typed flags; initial and post check identical; no executable run.",
+  "runner": "GitHub-hosted Windows 2025 manual read-only artifact validation; ordinary exact Windows unit CI",
+  "tested_head": "f25f3a5582e33acfcb264e007eee717a31c80347",
+  "task_commits": [
+    "d1a9aefc7122cb99121a6548ffb6fce903ed21d4"
+  ],
+  "tested_blob_shas": {
+    "scripts/components/build/BUILD-09.ps1": "886b084537c79b2a8a4856c186b8190734431860",
+    "tests/unit/BUILD-09.Tests.ps1": "4155aa4cca58e9db477a9f7a472c0edab24f6911",
+    "scripts/components/build/BUILD-10.ps1": "9aa636986c243900ba845499b2a8a275551d5a20",
+    "tests/unit/BUILD-10.Tests.ps1": "710a12871cb983e1e6f3e1b9bb9c30d8ac05568b",
+    "scripts/components/build/BUILD-12.ps1": "672104cb612c51fd5d5a650bf3743fd7e9e9cee2",
+    "tests/unit/BUILD-12.Tests.ps1": "375d14551667934f7ad8ddc438f8bc605ac89169"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52810347818",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52810347818/job/163470198005",
+  "artifact": {
+    "id": 18266455413,
+    "digest": "sha256:312a7e8cbb180b98c83bb90568a38e0f9925b58c9da7f7a5f990a3a5eb7669c3",
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52810347818/artifacts/18266455413"
+  },
+  "artifact_id": 18266455413,
+  "artifact_digest": "sha256:312a7e8cbb180b98c83bb90568a38e0f9925b58c9da7f7a5f990a3a5eb7669c3",
+  "artifact_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52810347818/artifacts/18266455413",
+  "manualLab": {
+    "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52810461199",
+    "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52810461199/job/163470596662",
+    "dispatchMain": "3166c66918a2752d2df948cbcf3bfbe1cf451ae4",
+    "workflowPath": ".github/workflows/build08-artifact-lab.yml",
+    "workflowBlob": "b77cb44dccc89d23a53cee1023dbf68d954b76cc",
+    "artifact": {
+      "id": 18265386799,
+      "name": "artifact-check-089-090-092-f25f3a5582e33acfcb264e007eee717a31c80347",
+      "digest": "sha256:12ba8958bb974161b4d1817531deed731b5c5621f17dba9a17c68e0a02e2cdb2",
+      "size": 1163,
+      "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52810461199/artifacts/18265386799"
+    }
+  },
+  "acceptedArtifactGate": {
+    "reportBlob": "c25cccb49fa0c0a8bfacab911a6742e1ec4e5416",
+    "merge": "3166c66918a2752d2df948cbcf3bfbe1cf451ae4",
+    "finalManualRun": "52809286774",
+    "finalManualJob": "163466563636",
+    "finalManualArtifact": 18265066539
+  },
+  "actualVerifiedMetadata": {
+    "Id": "BUILD-09",
+    "Status": "PASS",
+    "Comparable": true,
+    "StockBytes": 84347392,
+    "Rows": [
+      {
+        "Profile": "stock",
+        "RelativePath": "dist/rclone-stock.exe",
+        "Version": "rclone v1.76.1",
+        "Sha256": "b7d140f0e31bbf5d26dcbbfaac2bca2157dbf51bc5767f3cfb4f47441b91504d",
+        "Bytes": 84347392,
+        "MiB": 80.43994140625,
+        "MiBDisplay": 80.44,
+        "DifferenceFromStockBytes": 0,
+        "SizeReductionPercentDisplay": 0
+      },
+      {
+        "Profile": "core",
+        "RelativePath": "dist/rclone-lite-core.exe",
+        "Version": "rclone v1.76.1-lite-core",
+        "Sha256": "a76f24c8a8e344fca8a3bb16469c2aa579fbebf9b9cea4245e5616f7a5689a06",
+        "Bytes": 26610688,
+        "MiB": 25.3779296875,
+        "MiBDisplay": 25.38,
+        "DifferenceFromStockBytes": 57736704,
+        "SizeReductionPercentDisplay": 68.45
+      },
+      {
+        "Profile": "plus",
+        "RelativePath": "dist/rclone-lite-plus.exe",
+        "Version": "rclone v1.76.1-lite-plus",
+        "Sha256": "f101f2fcd69dcde2c5dd06cb425f04ee6d3bfdbfb15cc743c4457eff7cd6952c",
+        "Bytes": 26883584,
+        "MiB": 25.63818359375,
+        "MiBDisplay": 25.64,
+        "DifferenceFromStockBytes": 57463808,
+        "SizeReductionPercentDisplay": 68.13
+      }
+    ],
+    "CommonBuildFlagsVerified": true,
+    "SourceTag": "v1.76.1",
+    "Target": "windows/amd64",
+    "MeasuredArtifactsVerified": true,
+    "NoExecutableRun": true,
+    "RuntimeVerified": false,
+    "ActualReceipts": [
+      {
+        "Profile": "stock",
+        "RelativePath": "dist/rclone-stock.exe",
+        "Bytes": 84347392,
+        "MiB": 80.43994140625,
+        "Sha256": "b7d140f0e31bbf5d26dcbbfaac2bca2157dbf51bc5767f3cfb4f47441b91504d",
+        "BuildRunId": "52778544880",
+        "ArtifactId": "18251199063",
+        "BuildTestedHead": "591e9ce813e05ed80330687c553b60e7aa5a9c0d",
+        "BuildDispatchHead": "89aa3973927aa62a926b1d526a4528891b62510e",
+        "ArchiveSha256": "5048cb0df26d0f3523b2ff56c92b9c7ddcba3dd4a37ea9c6d87b90bf4d5b29dd",
+        "BuildReportGitBlob": "fa3a1e2052e30dda528aea53f901c6a042017f5e",
+        "ArgVector": [
+          "build",
+          "-trimpath",
+          "-mod=vendor",
+          "-buildmode=exe",
+          "-tags",
+          "cmount",
+          "-ldflags",
+          "-s -X github.com/rclone/rclone/fs.Version=v1.76.1",
+          "-o",
+          "dist/rclone-stock.exe",
+          "."
+        ]
+      },
+      {
+        "Profile": "core",
+        "RelativePath": "dist/rclone-lite-core.exe",
+        "Bytes": 26610688,
+        "MiB": 25.3779296875,
+        "Sha256": "a76f24c8a8e344fca8a3bb16469c2aa579fbebf9b9cea4245e5616f7a5689a06",
+        "BuildRunId": "52804085882",
+        "ArtifactId": "18263312802",
+        "BuildTestedHead": "c58eeef2b98804b0442b3e30571bfe1fe8023265",
+        "BuildDispatchHead": "081c7029b5f154ecce3cd9ecfae5f5458f6b75fe",
+        "ArchiveSha256": "ee5b6a79fd4eed4463567dc0a7306e1f1a9ef1f61962936e9cc8f67a4581ddb1",
+        "BuildReportGitBlob": "0712b63d90535c9c1d44f13e78708134ba1b77cc",
+        "ArgVector": [
+          "build",
+          "-trimpath",
+          "-mod=vendor",
+          "-buildmode=exe",
+          "-tags",
+          "cmount",
+          "-ldflags",
+          "-s -X github.com/rclone/rclone/fs.Version=v1.76.1-lite-core",
+          "-o",
+          "dist/rclone-lite-core.exe",
+          "."
+        ]
+      },
+      {
+        "Profile": "plus",
+        "RelativePath": "dist/rclone-lite-plus.exe",
+        "Bytes": 26883584,
+        "MiB": 25.63818359375,
+        "Sha256": "f101f2fcd69dcde2c5dd06cb425f04ee6d3bfdbfb15cc743c4457eff7cd6952c",
+        "BuildRunId": "52804144988",
+        "ArtifactId": "18261389592",
+        "BuildTestedHead": "c58eeef2b98804b0442b3e30571bfe1fe8023265",
+        "BuildDispatchHead": "081c7029b5f154ecce3cd9ecfae5f5458f6b75fe",
+        "ArchiveSha256": "0de2b15c3a7a31a6c42b8a2bba61dd7552fa93624f4a25841c74557c5e266f98",
+        "BuildReportGitBlob": "c5d6c4592db82f12e80604e7d7a95d10b8c0ebde",
+        "ArgVector": [
+          "build",
+          "-trimpath",
+          "-mod=vendor",
+          "-buildmode=exe",
+          "-tags",
+          "cmount",
+          "-ldflags",
+          "-s -X github.com/rclone/rclone/fs.Version=v1.76.1-lite-plus",
+          "-o",
+          "dist/rclone-lite-plus.exe",
+          "."
+        ]
+      }
+    ]
+  },
+  "observed": [
+    "2026-12-30T18:13:23.7586504Z FIXTURE BUILD-09 PASS: exact decimal MiB and signed-profile comparison math; reject missing/empty/wrong/unsafe/link artifact and incompatible flags/source/vendor/toolchain/identity/size; no actual artifact measurement claim.",
+    "2026-12-30T18:13:23.7694229Z LIVE SKIP BUILD-09: actual size comparison requires complete approved BUILD-08 materialized artifacts; ordinary fixture PASS is not actual size proof.",
+    "2026-12-30T18:13:23.7696502Z PASS BUILD-09: read-only exact size calculation and comparison; actual measurement separate.",
+    "2026-12-30T18:13:23.8779914Z BUILD-09 : PASS : Exit code 0",
+    "2026-12-30T18:13:51.7419497Z ACTUAL ARTIFACT LAB COMPLETE: three retained input hashes unchanged; no EXE execution/build/install."
+  ],
+  "scope": "Only actual accepted retained build artifacts in disposable hosted Windows VM. No EXE execution, Go build, install, module retrieval, account/Drive, user data or production release. Binary/runtime functionality and performance separate."
+}

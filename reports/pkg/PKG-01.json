@@ -1,0 +1,82 @@
+{
+  "id": "PKG-01",
+  "issue": 192,
+  "pull_request": 343,
+  "status": "PASS",
+  "tested_head": "58ac8913d35b11650fc74b8c61733c5cd0bac606",
+  "tested_blob_shas": {
+    "scripts/components/pkg/PKG-01.ps1": "edf3683e68ef0f9ae83797246b440849880e52d5",
+    "tests/unit/PKG-01.Tests.ps1": "c2425ca179557d894c47492fd336fee9e33e41f7",
+    "docs/PKG-01-staging.md": "7c732ea86787c557dd82af48868668ac5415e5e3"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52823010282",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52823010282/job/163513259281",
+  "artifact": {
+    "id": 18271720731,
+    "digest": "sha256:38e23464c065a7f13fa3f29429d3eb1e9e342f8527d97001fe1e76517f260322",
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52823010282/artifacts/18271720731"
+  },
+  "artifact_id": 18271720731,
+  "artifact_digest": "sha256:38e23464c065a7f13fa3f29429d3eb1e9e342f8527d97001fe1e76517f260322",
+  "artifact_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52823010282/artifacts/18271720731",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/PKG-01.Tests.ps1 (actual Windows isolated disposable marked lab, exact accepted BUILD13 manifest and fixed local scope).",
+  "expected": "Create only exclusive fresh UUID staging dir for exact pinned Lite profile/tag. Two independent Plus dirs same tag and one Core distinct, each newly empty, previous fixture hash and protected sentinel unchanged. Native existing UUID/case alias/junction/wrong kind/path/malformed guards refuse. No copy EXE, execution, package release, install or data deletion.",
+  "actual": "Actual Windows test physically created three fresh unique private staging directories with two Plus and one Core, all empty at creation, exact accepted manifest hash, prior-stage test bytes preserved and protected synthetic sentinel unchanged. Existing UUID, case-alias directory, actual junction and wrong-type denied. No package/EXE copy/execution/release/install. Private lab fixture cleanup only.",
+  "runner": "GitHub-hosted Windows ordinary unit",
+  "task_commits": [
+    "58ac8913d35b11650fc74b8c61733c5cd0bac606"
+  ],
+  "actualVerifiedMetadata": {
+    "Id": "PKG-01",
+    "Status": "PASS",
+    "ActualStageCreationVerified": true,
+    "DistinctFreshUUIDs": 3,
+    "ActualFirstPlus": {
+      "Id": "PKG-01",
+      "status": "PASS",
+      "tag": "v1.76.1",
+      "profile": "plus",
+      "relativePath": "dist/staging/v1.76.1/plus/4084478e14d84615a84dfc29d19f5abd",
+      "uuid": "4084478e14d84615a84dfc29d19f5abd",
+      "manifestSha256": "327b40c7587b5171aad8994b7c8014f5533f6eda4f82ac78607ad0173781d123",
+      "artifact": "dist/rclone-lite-plus.exe",
+      "emptyAtCreation": true
+    },
+    "ActualSecondPlus": {
+      "Id": "PKG-01",
+      "status": "PASS",
+      "tag": "v1.76.1",
+      "profile": "plus",
+      "relativePath": "dist/staging/v1.76.1/plus/9d16442c99fc49e5a6a8053be2e7d5ec",
+      "uuid": "9d16442c99fc49e5a6a8053be2e7d5ec",
+      "empty": true,
+      "priorBytesPreserved": true
+    },
+    "ActualCore": {
+      "Id": "PKG-01",
+      "status": "PASS",
+      "tag": "v1.76.1",
+      "profile": "core",
+      "relativePath": "dist/staging/v1.76.1/core/1c9afea1b47a4bf6a327df415a85610d",
+      "uuid": "1c9afea1b47a4bf6a327df415a85610d",
+      "empty": true,
+      "protectedSentinelUnchanged": true,
+      "noPackagePublished": true,
+      "noExecutableRun": true
+    },
+    "PreviousFixturePreserved": true,
+    "ProtectedSentinelUnchanged": true,
+    "NoPackagePublished": true,
+    "NoExecutableRun": true,
+    "NoExecutableCopy": true,
+    "NoInstall": true
+  },
+  "observed": [
+    "2026-12-30T19:27:54.3113732Z ACTUAL PKG-01 FIRST: {\"Id\":\"PKG-01\",\"status\":\"PASS\",\"tag\":\"v1.76.1\",\"profile\":\"plus\",\"relativePath\":\"dist/staging/v1.76.1/plus/4084478e14d84615a84dfc29d19f5abd\",\"uuid\":\"4084478e14d84615a84dfc29d19f5abd\",\"manifestSha256\":\"327b40c7587b5171aad8994b7c8014f5533f6eda4f82ac78607ad0173781d123\",\"artifact\":\"dist/rclone-lite-plus.exe\",\"emptyAtCreation\":true}",
+    "2026-12-30T19:27:54.3116067Z ACTUAL PKG-01 SECOND: {\"Id\":\"PKG-01\",\"status\":\"PASS\",\"tag\":\"v1.76.1\",\"profile\":\"plus\",\"relativePath\":\"dist/staging/v1.76.1/plus/9d16442c99fc49e5a6a8053be2e7d5ec\",\"uuid\":\"9d16442c99fc49e5a6a8053be2e7d5ec\",\"empty\":true,\"priorBytesPreserved\":true}",
+    "2026-12-30T19:27:54.6567668Z ACTUAL PKG-01 CORE: {\"Id\":\"PKG-01\",\"status\":\"PASS\",\"tag\":\"v1.76.1\",\"profile\":\"core\",\"relativePath\":\"dist/staging/v1.76.1/core/1c9afea1b47a4bf6a327df415a85610d\",\"uuid\":\"1c9afea1b47a4bf6a327df415a85610d\",\"empty\":true,\"protectedSentinelUnchanged\":true,\"noPackagePublished\":true,\"noExecutableRun\":true}",
+    "2026-12-30T19:27:54.6569708Z ACTUAL PKG-01 PASS: isolated Core/Plus UUID staging directories physically created and empty; prior staging hash and protected sentinel unchanged; no package/EXE copy/release/install.",
+    "2026-12-30T19:27:54.7507753Z PKG-01 : PASS : Exit code 0"
+  ],
+  "scope": "Disposable local staging directory creation only. Not package artifact, release, installation or binary copy. Synthetic fixture cleanup limited to owned test lab."
+}

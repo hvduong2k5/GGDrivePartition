@@ -1,0 +1,30 @@
+{
+  "id": "COM-10",
+  "issue": 40,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/COM-10.Tests.ps1",
+  "expected": "All assertions pass; process exits 0.",
+  "actual": "GitHub Actions Windows unit job: COM-10 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "pull_request": 285,
+  "source_head": "1a2d58273beca1a8d33894e4349f9102e1ab0c3c",
+  "tested_blob_shas": {
+    "scripts/components/com/COM-10.ps1": "e42794bc7f06d90c650acba5fcb5c6b834f3b912",
+    "tests/unit/COM-10.Tests.ps1": "6e8da7b92672a3ce810d44bae6a069a367510c60",
+    "scripts/components/com/COM-09.ps1": "325165a0fcfd280736dbc297957cd8c353bb6f5d"
+  },
+  "job": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52719926735/job/163162863937",
+  "artifact": {
+    "id": 18227279823,
+    "name": "windows-unit-evidence-52719926735-1",
+    "digest": "sha256:0eaeee2854db1991fd407e5c4044f06ce79e0c2d7202491378d765898269e0d6"
+  },
+  "timestamp_utc": "2026-12-30T09:20:08.1509371Z",
+  "cases": [
+    "known fixture and trimmed uppercase digest",
+    "changed bytes rejected",
+    "malformed hashes rejected",
+    "missing file preserves clear hash failure"
+  ],
+  "scope": "Fixture-only SHA-256 integrity; no claim of source authenticity or cloud-storage runtime."
+}

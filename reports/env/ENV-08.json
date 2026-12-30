@@ -1,0 +1,57 @@
+{
+  "id": "ENV-08",
+  "issue": 28,
+  "status": "PASS",
+  "tested_head": "bc1080cc7f738d56d0452ee78b26247a89e38484",
+  "command": "Manual approved ephemeral hosted Windows x64 WinFsp lab: official signed MSI Core+Developer, isolated MEMFS write/read/hash and unmount",
+  "expected": "Exact package SHA and valid publisher, installed sample matches signed admin image, driver detected, owned mount visible, fresh RAM fixture write/read identical SHA, owned unmount verified",
+  "actual": "Verified official WinFsp 2.2.26323 and actual isolated 74-byte MEMFS round-trip, exact SHA match and unmount. No user data or account.",
+  "tested_blob_shas": {
+    "docs/ENV-08-disposable-lab.md": "3ce4cbd8ec804e32d7d668d62c915170185a8751",
+    "scripts/components/env/ENV-08.ps1": "349eb0b79fa16f2e15abd268d8f9a38b4d851d8b",
+    "tests/runtime/ENV-08.Lab.ps1": "808aca0538f1190cbf1fb3576c5a622c67994639",
+    "tests/unit/ENV-08.Tests.ps1": "1d5ea53b7301c59aa7617c234cee70c29dbe6c9f"
+  },
+  "ordinary_fixture_run": 52754212539,
+  "manual_workflow_commit": "6d2edf2f61e4c2c554d5b49f5049bb59ade66a3b",
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52763869585",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52763869585/job/163311207482",
+  "artifact": {
+    "id": 18246356478,
+    "digest": "sha256:3c268aab9ebe8561fcd531c37e9ad91760cae5efb290b40e9fda79c368682342"
+  },
+  "actualWinFspLab": {
+    "Id": "ENV-08",
+    "Status": "PASS",
+    "Stage": "completed",
+    "LabOnly": true,
+    "Runner": "Windows",
+    "Architecture": "X64",
+    "DispatcherRef": "refs/heads/main",
+    "WorkflowCommit": "6d2edf2f61e4c2c554d5b49f5049bb59ade66a3b",
+    "CheckoutBranch": "issue-28-env-08",
+    "ReviewedSHA": "bc1080cc7f738d56d0452ee78b26247a89e38484",
+    "TestedHead": "bc1080cc7f738d56d0452ee78b26247a89e38484",
+    "InstallerVersion": "2.2.26323",
+    "InstallerSHA256": "36CE01F9EEDBBE6842B7FB4BEDC79D7D4F71983E8ACEB6877B46A07B331C7E19",
+    "Publisher": "CN=NAVIMATICS LLC, O=NAVIMATICS LLC, L=KIRKLAND, S=Washington, C=US, SERIALNUMBER=604 419 559, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.2=Washington, OID.1.3.6.1.4.1.311.60.2.1.3=US",
+    "Features": [
+      "F.Main",
+      "F.User",
+      "F.Developer"
+    ],
+    "AdminImageSampleSHA256": "FC6674C1F6FD66185B177017E79446303E939BA934B52B35B657FB3DE5D5A60D",
+    "InstalledSampleSHA256": "FC6674C1F6FD66185B177017E79446303E939BA934B52B35B657FB3DE5D5A60D",
+    "SamplePublisher": "CN=NAVIMATICS LLC, O=NAVIMATICS LLC, L=KIRKLAND, S=Washington, C=US, SERIALNUMBER=604 419 559, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.2=Washington, OID.1.3.6.1.4.1.311.60.2.1.3=US",
+    "DriverDetected": true,
+    "MountVisible": true,
+    "FileSystem": "GGDPE35A2F0B",
+    "ExpectedSHA256": "32F51A3B8DBC72CE1010638B45EA970E8A0F29FEBF251645837898BA3F343493",
+    "ReadSHA256": "32F51A3B8DBC72CE1010638B45EA970E8A0F29FEBF251645837898BA3F343493",
+    "Bytes": 74,
+    "WriteReadVerified": true,
+    "UnmountVerified": true,
+    "Reason": null
+  },
+  "scope": "Ephemeral GitHub-hosted Windows VM only. No personal PC or real Drive data, no privilege tricks. Actual source proof verified before normal disjoint-base reconcile and report-only change; final exact-head manual and ordinary fixture retest mandatory."
+}

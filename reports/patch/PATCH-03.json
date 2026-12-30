@@ -1,0 +1,17 @@
+{
+  "issue": "PATCH-03",
+  "status": "BLOCKED",
+  "environment": "Linux staging host without PowerShell",
+  "command": "pwsh -NoProfile -File tests/unit/PATCH-03.Tests.ps1",
+  "expected": "Pass all valid package clauses (ordinary, comments, BOM, Unicode, inline semicolon), reject missing or invalid tokens and malformed UTF-8.",
+  "actual": "No PowerShell runtime available in staging; runtime checks are not claimed. The fixture runner is provided for PowerShell CI.",
+  "upstream": {
+    "registry": "https://github.com/rclone/rclone/blob/v1.76.1/cmd/all/all.go",
+    "blob": "d17601dfe153bf2a91ee97d2960f701d748e651a",
+    "package": "all"
+  },
+  "evidence": [
+    "scripts/components/patch/PATCH-03.ps1",
+    "tests/unit/PATCH-03.Tests.ps1"
+  ]
+}

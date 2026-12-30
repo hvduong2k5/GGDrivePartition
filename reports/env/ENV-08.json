@@ -1,0 +1,28 @@
+{
+  "id": "ENV-08",
+  "issue": 28,
+  "status": "BLOCKED",
+  "fixture_and_inventory_test_status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/ENV-08.Tests.ps1",
+  "expected": "Actual installed WinFsp sample mount/unmount in authorized disposable lab",
+  "actual": {
+    "Architecture": "X64",
+    "Driver": [],
+    "Launcher": [],
+    "MemfsPresent": false,
+    "CandidateDrive": "Y:",
+    "RuntimeMountTested": false
+  },
+  "reason": "WinFsp driver not detected. Runtime script has not been executed; needs owner-approved prepared disposable Windows runner. Unit PASS only proves inventory and fixtures, including syntax parse of disabled runtime script; not an accepted mount.",
+  "tested_pr_head": "6e1c1dc45af3810606830812eb95d6689283e9bc",
+  "tested_blob_shas": {
+    "scripts/components/env/ENV-08.ps1": "349eb0b79fa16f2e15abd268d8f9a38b4d851d8b",
+    "tests/unit/ENV-08.Tests.ps1": "1d5ea53b7301c59aa7617c234cee70c29dbe6c9f",
+    "tests/runtime/ENV-08.Lab.ps1": "713050db60362a0ce9e48c33c3c63c397f1a8300",
+    "docs/ENV-08-disposable-lab.md": "824a5b3dff78ab66e732042fa83433e6034db379"
+  },
+  "runner": "GitHub Actions windows-latest",
+  "job": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52722040420/job/163169961460",
+  "artifact": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52722040420/artifacts/18228782788",
+  "artifact_name": "windows-unit-evidence-52722040420-1"
+}

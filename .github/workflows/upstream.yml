@@ -1,0 +1,26 @@
+{
+  "name": "Rclone upstream candidate check (not activated)",
+  "on": {
+    "workflow_dispatch": {}
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "concurrency": {
+    "group": "rclone-upstream-evaluation",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "poll": {
+      "runs-on": "windows-latest",
+      "timeout-minutes": 5,
+      "steps": [
+        {
+          "name": "Fail closed until evaluation pipeline is ready",
+          "shell": "pwsh",
+          "run": "throw 'BLOCKED: upstream evaluation and durable state are not enabled.'"
+        }
+      ]
+    }
+  }
+}

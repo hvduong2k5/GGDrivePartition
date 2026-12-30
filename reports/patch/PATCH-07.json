@@ -1,0 +1,54 @@
+{
+  "id": "PATCH-07",
+  "issue": 72,
+  "pull_request": 320,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/PATCH-07.Tests.ps1",
+  "expected": "Pure deterministic command declaration including root cmd, selected approved mount/cmount/config, exact Core27 + root and Plus29 + root; canonical formatting, no forbidden commands, actual signed registry/MOD08/PATCH05 proof and independent AST.",
+  "actual": "2026-12-30T14:49:41.3456593Z PATCH-07 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "tested_head": "8b7330a69f1f75319995f50bd0e1cc130cdbc4ff",
+  "task_commits": [
+    "571666b6dde88939b3fb886e21d32e76bd397e56"
+  ],
+  "tested_blob_shas": {
+    "scripts/components/patch/PATCH-07.ps1": "3d1ff9faf0951404502db73b31135971f6fe57ba",
+    "tests/unit/PATCH-07.Tests.ps1": "8e6a53297eb1c3ca0919b6bc1acd1a2f383f047e"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52773483939",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52773483939/job/163343941874",
+  "artifact": {
+    "id": 18250742390,
+    "digest": "sha256:f25c4028f322e8dd671ff040fc2be62d84e86f9e74fe20705897ce534830ee5a"
+  },
+  "observed": [
+    "2026-12-30T14:49:18.3073592Z PATCH-07 FIXTURES PASS: pure deterministic Core/Plus blank imports with root/mount/cmount/config, Go AST; forbidden/duplicate/alias/missing refusals; optional-selection semantics.",
+    "2026-12-30T14:49:40.0462899Z ACTUAL PATCH-07 PASS: {\"Id\":\"PATCH-07\",\"Status\":\"PASS\",\"Version\":\"v1.76.1\",\"Commit\":\"90b51bb9bccc1df9ab0edb9524b30345315ab00b\",\"AuthenticatedDigest\":\"94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2\",\"RegistrySha256\":\"11e0282f2441fd9cde5dcc2944436a36ef23eee6ff1ea65deda4673f4652ebe5\",\"CoreSelected\":27,\"CoreImports\":28,\"CoreBlockSHA256\":\"59fd79ac6d6ad6c869b8d35da2f1ab9b35be82361e19187d13910dbb69d43f6e\",\"PlusSelected\":29,\"PlusImports\":30,\"PlusBlockSHA256\":\"fddb2b13e0b1876433e463a11fafb0b6db227ed3dc8b68f2232463ee480d0b54\",\"RootImport\":true,\"MountCmountConfig\":true,\"ForbiddenAbsent\":true,\"Mod08Matches\":62,\"Patch05BothReviewed\":true,\"OriginalAndWorkUnchanged\":true,\"NoPatch\":true,\"NoBuild\":true,\"RuntimeVerified\":false}",
+    "2026-12-30T14:49:41.2992192Z PASS PATCH-07: deterministic Go import text only; actual proof separate as required.",
+    "2026-12-30T14:49:41.3456593Z PATCH-07 : PASS : Exit code 0"
+  ],
+  "actualVerifiedMetadata": {
+    "Id": "PATCH-07",
+    "Status": "PASS",
+    "Version": "v1.76.1",
+    "Commit": "90b51bb9bccc1df9ab0edb9524b30345315ab00b",
+    "AuthenticatedDigest": "94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2",
+    "RegistrySha256": "11e0282f2441fd9cde5dcc2944436a36ef23eee6ff1ea65deda4673f4652ebe5",
+    "CoreSelected": 27,
+    "CoreImports": 28,
+    "CoreBlockSHA256": "59fd79ac6d6ad6c869b8d35da2f1ab9b35be82361e19187d13910dbb69d43f6e",
+    "PlusSelected": 29,
+    "PlusImports": 30,
+    "PlusBlockSHA256": "fddb2b13e0b1876433e463a11fafb0b6db227ed3dc8b68f2232463ee480d0b54",
+    "RootImport": true,
+    "MountCmountConfig": true,
+    "ForbiddenAbsent": true,
+    "Mod08Matches": 62,
+    "Patch05BothReviewed": true,
+    "OriginalAndWorkUnchanged": true,
+    "NoPatch": true,
+    "NoBuild": true,
+    "RuntimeVerified": false
+  },
+  "scope": "Actual selected core28 incl root / plus30 incl root imports, obligatory root/mount/cmount/config preserved; exact hashes independently recomputed from accepted manifests, original/work unchanged. No patch/build/runtime."
+}

@@ -1,0 +1,55 @@
+{
+  "id": "PATCH-06",
+  "issue": 71,
+  "pull_request": 320,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/PATCH-06.Tests.ps1",
+  "expected": "Pure deterministic canonical backend declaration, exact selected allowed Core2/Plus4 imports, preserved upstream group comment, LF/tab no trailing LF, no injection/duplicate/unknown. Actual fresh MOD08/PATCH05 signed source proof and independent AST verify both.",
+  "actual": "2026-12-30T14:49:16.4934688Z PATCH-06 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "tested_head": "8b7330a69f1f75319995f50bd0e1cc130cdbc4ff",
+  "task_commits": [
+    "b84e1d89f2ddfc3053f149da6f3de07373928836"
+  ],
+  "tested_blob_shas": {
+    "scripts/components/patch/PATCH-06.ps1": "7db7e4f2130d49b1391c40c76027edc2454efb2d",
+    "tests/unit/PATCH-06.Tests.ps1": "2f0e5501089ecf74edbc0d696f2a759ee22a2c37"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52773483939",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52773483939/job/163343941874",
+  "artifact": {
+    "id": 18250742390,
+    "digest": "sha256:f25c4028f322e8dd671ff040fc2be62d84e86f9e74fe20705897ce534830ee5a"
+  },
+  "observed": [
+    "2026-12-30T14:48:49.1482217Z FIXTURE PATCH-06 PASS: exact Core/Plus Go declaration, sorted blank imports, comments/format, optional policy, stock distinct, invalid/missing/duplicates/aliases/server/path/injection rejection, independent Go AST. No source proof from fixtures.",
+    "2026-12-30T14:49:15.1660144Z ACTUAL PATCH-06 PASS: {\"Version\":\"v1.76.1\",\"SourceCommit\":\"90b51bb9bccc1df9ab0edb9524b30345315ab00b\",\"AuthenticatedDigest\":\"94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2\",\"StockRegistrySHA256\":\"e059ee8a99fb77e9a7f8dfbe48a3baf8e2f183c7c81df53877179193a93dfd35\",\"StockImportCount\":70,\"CoreImports\":[\"github.com/rclone/rclone/backend/drive\",\"github.com/rclone/rclone/backend/local\"],\"CoreBlockSHA256\":\"52191d749ca0e8820fa6a7f9ad694df19fcb07bada8b5ade4964b2146eb499df\",\"PlusImports\":[\"github.com/rclone/rclone/backend/crypt\",\"github.com/rclone/rclone/backend/drive\",\"github.com/rclone/rclone/backend/local\",\"github.com/rclone/rclone/backend/union\"],\"PlusBlockSHA256\":\"05b085921e1b8eeda93931dbc2610795969d57d148c180022ba4173fb658c41c\",\"ModulePathChecks\":62,\"BothRegistriesReviewed\":true,\"SourceAndWorkUnchanged\":true,\"NoPatch\":true,\"NoBuild\":true}",
+    "2026-12-30T14:49:16.4400731Z PASS PATCH-06: deterministic backend import renderer; actual proof separate as required.",
+    "2026-12-30T14:49:16.4934688Z PATCH-06 : PASS : Exit code 0"
+  ],
+  "actualVerifiedMetadata": {
+    "Version": "v1.76.1",
+    "SourceCommit": "90b51bb9bccc1df9ab0edb9524b30345315ab00b",
+    "AuthenticatedDigest": "94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2",
+    "StockRegistrySHA256": "e059ee8a99fb77e9a7f8dfbe48a3baf8e2f183c7c81df53877179193a93dfd35",
+    "StockImportCount": 70,
+    "CoreImports": [
+      "github.com/rclone/rclone/backend/drive",
+      "github.com/rclone/rclone/backend/local"
+    ],
+    "CoreBlockSHA256": "52191d749ca0e8820fa6a7f9ad694df19fcb07bada8b5ade4964b2146eb499df",
+    "PlusImports": [
+      "github.com/rclone/rclone/backend/crypt",
+      "github.com/rclone/rclone/backend/drive",
+      "github.com/rclone/rclone/backend/local",
+      "github.com/rclone/rclone/backend/union"
+    ],
+    "PlusBlockSHA256": "05b085921e1b8eeda93931dbc2610795969d57d148c180022ba4173fb658c41c",
+    "ModulePathChecks": 62,
+    "BothRegistriesReviewed": true,
+    "SourceAndWorkUnchanged": true,
+    "NoPatch": true,
+    "NoBuild": true
+  },
+  "scope": "Actual signed registry and actual selected module paths62, pure deterministic backend groups, independent AST and original/work unchanged. No patch/build."
+}

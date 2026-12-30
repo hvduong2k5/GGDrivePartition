@@ -1,0 +1,27 @@
+{
+  "id": "SRC-03",
+  "issue": 47,
+  "pull_request": 297,
+  "status": "PASS",
+  "scope": "Windows CI official read-only GitHub Git object API exact release tag resolution and deterministic fixtures; no clone or upstream write",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/SRC-03.Tests.ps1",
+  "expected": "Exit code 0; real official v1.76.1 tag resolves to verified existing commit and immutable report; fixture lightweight/annotated/error cases preserve evidence",
+  "actual": "Exit code 0",
+  "tested_head": "7e7cf2ac401feaf0644e981dd0ac82890c737153",
+  "source_blob_sha": "0de76e9ed5c2056e9f24a37ff499d6fe729db0e0",
+  "test_blob_sha": "ba855bc28abca539e96b4dbc0b909f020072af7d",
+  "dependency_blob_shas": {
+    "SRC-01": "ca7ea9819b8667fec904b3ecc3cb6622d7a1f858",
+    "SRC-02": "f21ac751ef1d0c9d40f3a5c6e44c4a99fdf9d87a"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52722326642",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52722326642/job/163170928575",
+  "artifact_name": "windows-unit-evidence-52722326642-1",
+  "artifact_id": 18227914124,
+  "artifact_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52722326642/artifacts/18227914124",
+  "artifact_status_at_check": "available",
+  "observed": [
+    "2026-12-30T09:35:37.8525567Z SRC-03 LIVE PASS: tag=v1.76.1; commit=90b51bb9bccc1df9ab0edb9524b30345315ab00b; refObject=3f37f040b8c8eb13ec633489cf3a44ab60dca308; annotatedDepth=1; officialRef=https://api.github.com/repos/rclone/rclone/git/ref/tags/v1.76.1",
+    "2026-12-30T09:35:37.9812115Z SRC-03 : PASS : Exit code 0"
+  ]
+}

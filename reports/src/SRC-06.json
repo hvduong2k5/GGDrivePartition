@@ -1,0 +1,41 @@
+{
+  "id": "SRC-06",
+  "issue": 50,
+  "pull_request": 301,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/SRC-06.Tests.ps1",
+  "expected": "Actual Windows trusted GPG path/owned temp fixtures; official clear-signed publisher digest, only one valid signature with pinned full fingerprint and SHA-2; exact source archive checksum parsed from authenticated plaintext.",
+  "actual": "2026-12-30T10:42:22.4357489Z SRC-06 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "tested_head": "0636adc9a1770795702119ebb41acb2a44b080ab",
+  "tested_blob_shas": {
+    "scripts/components/src/SRC-06.ps1": "b6fe41e1d5d3db2c9deb3714a40a7d4cefe68a5e",
+    "tests/unit/SRC-06.Tests.ps1": "b601954cd4c18719e57fc8eba9e371c28157aa01"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52732986360",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52732986360/job/163206942698",
+  "artifact": {
+    "id": 18233670877,
+    "digest": "sha256:759db894658ed74f3680065fdedf21ac30363d98e7475b75c036ffa137133ce3"
+  },
+  "observed": [
+    "2026-12-30T10:42:19.6290820Z SRC-06 GPG path and ownership fixtures PASS; distribution=MSYS",
+    "2026-12-30T10:42:22.3563639Z {\"Id\":\"SRC-06\",\"Status\":\"PASS\",\"GpgPathMode\":\"MSYS\",\"Source\":\"https://downloads.rclone.org/v1.76.1/SHA256SUMS\",\"KeySource\":\"https://rclone.org/KEYS\",\"SignatureHashAlgorithm\":\"8\",\"PrimaryFingerprint\":\"FBF737ECE9F8AB18604BD2AC93935E02FF3B54FA\",\"SignerFingerprint\":\"FBF737ECE9F8AB18604BD2AC93935E02FF3B54FA\",\"ExpectedArtifact\":\"rclone-v1.76.1.tar.gz\",\"SHA256\":\"94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2\",\"ChecksumCount\":47,\"Reason\":null}",
+    "2026-12-30T10:42:22.4357489Z SRC-06 : PASS : Exit code 0"
+  ],
+  "signatureAndExpectedChecksum": {
+    "Id": "SRC-06",
+    "Status": "PASS",
+    "GpgPathMode": "MSYS",
+    "Source": "https://downloads.rclone.org/v1.76.1/SHA256SUMS",
+    "KeySource": "https://rclone.org/KEYS",
+    "SignatureHashAlgorithm": "8",
+    "PrimaryFingerprint": "FBF737ECE9F8AB18604BD2AC93935E02FF3B54FA",
+    "SignerFingerprint": "FBF737ECE9F8AB18604BD2AC93935E02FF3B54FA",
+    "ExpectedArtifact": "rclone-v1.76.1.tar.gz",
+    "SHA256": "94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2",
+    "ChecksumCount": 47,
+    "Reason": null
+  },
+  "scope": "Actual official publisher checksum signature verified with accepted full fingerprint in isolated GPG home, exact expected source archive digest obtained from authenticated plaintext. Does not compare archive file contents (SRC-07); no source extraction/execution, no real user data."
+}

@@ -256,9 +256,55 @@ try {
     $buildParams=@{Source=$ordinaryDownload.Path;WorkspaceRoot=$workspace;LabRoot=$labRoot;ProtectedRoots=@($protectedRoot);GoArchivePath=$archivePath;GoRoot=(Join-Path $targetRoot 'go');VerifiedExtraction=$expanded}
     if ($identity.Profile -ceq 'core') { $actual=Build-LiteCore @buildParams }
     else { $actual=Build-LitePlus @buildParams }
-    # Preserve the actual wrapper proof, but not private runner paths. Only
-    # validated step outputs carry the temporary artifact and log paths.
+    # A denied wrapper can return a compact receipt by design. Validate
+    # its base fields before any property access; never infer success or
+    # expose runner paths for a compact refusal.
+    $baseFields=@('Id','Profile','Status','Stage','Reason','BuildAttempted','BuildExecuted','RuntimeVerified')
+    $successFields=@('Artifact','LogPath','BuildExitCode','VersionExitCode','OriginalUnchanged','ArchivesUnchanged','ProfileSourceScopeVerified','ProtectedCount')
+    if ($identity.Profile -ceq 'plus') { $successFields+=@('PlusWrapperValidated') }
+    if ($null -eq $actual -or $actual -is [array]) {
+        $proof.BuildAttempted=$null;$proof.BuildExecuted=$null;$proof.Stage='lite-receipt-invalid'
+        throw 'Missing or ambiguous Lite receipt.'
+    }
+    $actualFields=@($actual.PSObject.Properties.Name)
+    $missingBase=@($baseFields | Where-Object {$actualFields -cnotcontains $_})
+    if ($missingBase.Count -ne 0) {
+        $proof.BuildAttempted=$null;$proof.BuildExecuted=$null;$proof.Stage='lite-receipt-invalid'
+        $proof.LiteBuild=[ordered]@{Id=$identity.Id;Profile=$identity.Profile;Status='BLOCKED';Stage='receipt-shape';MissingRequiredFields=$missingBase;ArtifactPathValidated=$false;LogPathValidated=$false}
+        throw 'Incomplete Lite receipt base fields.'
+    }
+    if (![string]::Equals([string]$actual.Id,$identity.Id,[StringComparison]::Ordinal) -or
+        ![string]::Equals([string]$actual.Profile,$identity.Profile,[StringComparison]::Ordinal) -or
+        $actual.Status -cnotin @('PASS','BLOCKED') -or $actual.BuildAttempted -isnot [bool] -or $actual.BuildExecuted -isnot [bool] -or
+        ($actual.BuildExecuted -and !$actual.BuildAttempted) -or $actual.RuntimeVerified -isnot [bool] -or $actual.RuntimeVerified) {
+        $proof.BuildAttempted=$null;$proof.BuildExecuted=$null;$proof.Stage='lite-receipt-invalid'
+        throw 'Malformed or mismatched Lite receipt.'
+    }
+    $missingSuccess=@($successFields | Where-Object {$actualFields -cnotcontains $_})
     $redacted=[ordered]@{}
+    if ($missingSuccess.Count -ne 0) {
+        # Compact denied wrapper receipt: copy only defined safe scalar
+        # fields; intentionally omit Artifact and LogPath even if supplied.
+        # Diagnostic values are wrapper-controlled labels, bounded and
+        # stripped of control characters or absolute paths.
+        $safeFields=@('Id','Profile','Status','Stage','Reason','BuildAttempted','BuildExecuted','PlusWrapperValidated','RuntimeVerified',
+            'WrapperFailureStage','WrapperFailureField','WrapperFailureCode','FailureStage','FailureField','FailureCode','FailureKind')
+        foreach ($name in $safeFields) {
+            if ($actualFields -cnotcontains $name) { continue }
+            $value=$actual.PSObject.Properties[$name].Value
+            if ($null -eq $value -or $value -is [bool]) { $redacted[$name]=$value }
+            elseif ($value -is [string] -and $value.Length -le 256 -and $value -notmatch '[\p{Cc}]|[A-Za-z]:[\\/]|\\\\') { $redacted[$name]=$value }
+            else { $redacted[$name]='withheld-invalid-diagnostic' }
+        }
+        $redacted['ReceiptShape']='compact-or-incomplete';$redacted['MissingSuccessFields']=$missingSuccess
+        $redacted['ArtifactPathValidated']=$false;$redacted['LogPathValidated']=$false
+        $proof.LiteBuild=$redacted;$proof.BuildAttempted=$actual.BuildAttempted;$proof.BuildExecuted=$actual.BuildExecuted
+        $proof.ProtectedSentinelUnchanged=([IO.File]::ReadAllText((Join-Path $protectedRoot 'sentinel.txt')) -ceq 'unchanged')
+        $proof.Stage='lite-receipt-refused'
+        throw 'Selected Lite wrapper returned a compact or incomplete receipt; no artifact or log advertised.'
+    }
+    # Preserve the complete actual receipt proof but not private runner
+    # paths. Validated step outputs alone carry the temporary paths.
     foreach ($property in $actual.PSObject.Properties) {
         if ($property.Name -cin @('Artifact','LogPath')) { $redacted[$property.Name]=$null }
         else {$redacted[$property.Name]=$property.Value}

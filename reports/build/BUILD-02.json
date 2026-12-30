@@ -1,0 +1,49 @@
+{
+  "id": "BUILD-02",
+  "issue": 82,
+  "pull_request": 319,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/BUILD-02.Tests.ps1",
+  "expected": "Exact windows/amd64 map GOOS=windows, GOARCH=amd64, CGO_ENABLED=0 isolated child ProcessStartInfo; actual fixed pwsh child observes exact values normal and controlled fail; parent environment untouched; source workflow provenance matches pin.",
+  "actual": "2026-12-30T14:29:28.1618299Z BUILD-02 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "tested_head": "330869677a15ccff379b63eca2ef53af509f335d",
+  "task_commits": [
+    "330869677a15ccff379b63eca2ef53af509f335d"
+  ],
+  "tested_blob_shas": {
+    "scripts/components/build/BUILD-02.ps1": "4ccedb9479dee40986682f3d41e295b9aeb64f56",
+    "tests/unit/BUILD-02.Tests.ps1": "f21fb647ae4f6b3d79e40a3f3682ab6f62f32b1a"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52770177499",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52770177499/job/163332669340",
+  "artifact": {
+    "id": 18248697563,
+    "digest": "sha256:f033e643ab50420bbc81096718cb37413045911dc79695ee0e212b184cff34b9"
+  },
+  "observed": [
+    "2026-12-30T14:29:27.1634292Z FIXTURE BUILD-02 PASS: exact map, isolated child settings, no global environment writes, malformed target and shell rejection.",
+    "2026-12-30T14:29:28.1064181Z {\"Id\":\"BUILD-02\",\"Status\":\"PASS\",\"Tag\":\"v1.76.1\",\"Target\":\"windows/amd64\",\"GOOS\":\"windows\",\"GOARCH\":\"amd64\",\"CGO_ENABLED\":\"0\",\"ChildExitCode\":0,\"FailureChildExitCode\":19,\"ParentEnvironmentUnchanged\":true,\"ChildScopeOnly\":true,\"UpstreamWorkflowSha256\":\"f81ce76968b87b77277bcde1fafa4e42689e1516fb8e41ef5aa8c9abb3eeba51\",\"SourceArchiveSha256\":\"94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2\",\"BuildExecuted\":false,\"GoExecuted\":false,\"RuntimeMountVerified\":false}",
+    "2026-12-30T14:29:28.1065861Z ACTUAL BUILD-02 PASS: Windows child environment inherits exact pinned architecture isolation; no Go execution, build, download or permanent environment changes.",
+    "2026-12-30T14:29:28.1618299Z BUILD-02 : PASS : Exit code 0"
+  ],
+  "actualVerifiedMetadata": {
+    "Id": "BUILD-02",
+    "Status": "PASS",
+    "Tag": "v1.76.1",
+    "Target": "windows/amd64",
+    "GOOS": "windows",
+    "GOARCH": "amd64",
+    "CGO_ENABLED": "0",
+    "ChildExitCode": 0,
+    "FailureChildExitCode": 19,
+    "ParentEnvironmentUnchanged": true,
+    "ChildScopeOnly": true,
+    "UpstreamWorkflowSha256": "f81ce76968b87b77277bcde1fafa4e42689e1516fb8e41ef5aa8c9abb3eeba51",
+    "SourceArchiveSha256": "94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2",
+    "BuildExecuted": false,
+    "GoExecuted": false,
+    "RuntimeMountVerified": false
+  },
+  "scope": "Actual Windows child test exit0 and controlled exit19; parent env unchanged. Exact official reviewed upstream workflow sha matches accepted SRC09 source evidence; no Go execution/build/network/install/machine environment change/runtime mount."
+}

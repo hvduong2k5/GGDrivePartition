@@ -1,0 +1,75 @@
+{
+  "id": "PATCH-05",
+  "issue": 70,
+  "pull_request": 319,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/PATCH-05.Tests.ps1",
+  "expected": "Actual pristine signed-source backend and command registry AST exact package all, single grouped blank imports, exact 70/78 ordered known paths, comments and byte offsets/envelope; rejects malformed changed directive alias/group/extra/hardlink. Both work and original unchanged.",
+  "actual": "2026-12-30T14:31:01.5879874Z PATCH-05 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "tested_head": "330869677a15ccff379b63eca2ef53af509f335d",
+  "task_commits": [
+    "33b72b3072da1b241b6d66e16a8c437ba80ebe2a"
+  ],
+  "tested_blob_shas": {
+    "scripts/components/patch/PATCH-05.ps1": "1bd6c07f48c222fff0c84fa56084c34f31b44e97",
+    "tests/unit/PATCH-05.Tests.ps1": "72a51aadd9ff6dde443787aef544f134bec62102"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52770177499",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52770177499/job/163332669340",
+  "artifact": {
+    "id": 18248697563,
+    "digest": "sha256:f033e643ab50420bbc81096718cb37413045911dc79695ee0e212b184cff34b9"
+  },
+  "observed": [
+    "2026-12-30T14:30:35.3058564Z FIXTURE PATCH-05 PASS: exact pinned layout reconstruction, missing/duplicate/extra/aliases, build tags, package/other declaration, envelope/literal/order/parser and hardlink/copy receipt controls.",
+    "2026-12-30T14:30:59.9096010Z ACTUAL PATCH-05 PASS: {\"Id\":\"PATCH-05\",\"Status\":\"PASS\",\"Stage\":\"complete\",\"Version\":\"v1.76.1\",\"SourceCommit\":\"90b51bb9bccc1df9ab0edb9524b30345315ab00b\",\"AuthenticatedDigest\":\"94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2\",\"Backend\":{\"Package\":\"all\",\"ImportCount\":70,\"ImportDeclCount\":1,\"OtherDeclCount\":0,\"CommentCount\":2,\"BlankImportsOnly\":true,\"BuildConstraints\":false,\"ExactReviewedLayout\":true,\"RegistrySha256\":\"e059ee8a99fb77e9a7f8dfbe48a3baf8e2f183c7c81df53877179193a93dfd35\",\"Bytes\":3309,\"ImportListSha256\":\"ff9d47c325c3ee152d5697a038f04fbb8d3e30ed47fbd477afa5b829d7a1abdf\",\"EnvelopeSha256\":\"ab732ec49506b3d9b7bbbd604edbfb645df9e077b6891cdd46db738b51dd402c\",\"DeclStartOffset\":53,\"DeclEndOffset\":3308},\"Command\":{\"Package\":\"all\",\"ImportCount\":78,\"ImportDeclCount\":1,\"OtherDeclCount\":0,\"CommentCount\":2,\"BlankImportsOnly\":true,\"BuildConstraints\":false,\"ExactReviewedLayout\":true,\"RegistrySha256\":\"11e0282f2441fd9cde5dcc2944436a36ef23eee6ff1ea65deda4673f4652ebe5\",\"Bytes\":3372,\"ImportListSha256\":\"03e2033b9dc36a60792ae08a3a4d2def7f00a72801ae4c0e2a90b3ff548c6fb1\",\"EnvelopeSha256\":\"b8cfb749922039398f8a2976ab68de78340611e253476170d201e46f4c6fb7a8\",\"DeclStartOffset\":53,\"DeclEndOffset\":3371},\"BothReviewed\":true,\"OriginalAndWorkUnchanged\":true,\"NoPatch\":true,\"NoBuild\":true}",
+    "2026-12-30T14:31:01.5387666Z PASS PATCH-05: exact reviewed registry structure and safe refusal before patch",
+    "2026-12-30T14:31:01.5879874Z PATCH-05 : PASS : Exit code 0"
+  ],
+  "actualVerifiedMetadata": {
+    "Id": "PATCH-05",
+    "Status": "PASS",
+    "Stage": "complete",
+    "Version": "v1.76.1",
+    "SourceCommit": "90b51bb9bccc1df9ab0edb9524b30345315ab00b",
+    "AuthenticatedDigest": "94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2",
+    "Backend": {
+      "Package": "all",
+      "ImportCount": 70,
+      "ImportDeclCount": 1,
+      "OtherDeclCount": 0,
+      "CommentCount": 2,
+      "BlankImportsOnly": true,
+      "BuildConstraints": false,
+      "ExactReviewedLayout": true,
+      "RegistrySha256": "e059ee8a99fb77e9a7f8dfbe48a3baf8e2f183c7c81df53877179193a93dfd35",
+      "Bytes": 3309,
+      "ImportListSha256": "ff9d47c325c3ee152d5697a038f04fbb8d3e30ed47fbd477afa5b829d7a1abdf",
+      "EnvelopeSha256": "ab732ec49506b3d9b7bbbd604edbfb645df9e077b6891cdd46db738b51dd402c",
+      "DeclStartOffset": 53,
+      "DeclEndOffset": 3308
+    },
+    "Command": {
+      "Package": "all",
+      "ImportCount": 78,
+      "ImportDeclCount": 1,
+      "OtherDeclCount": 0,
+      "CommentCount": 2,
+      "BlankImportsOnly": true,
+      "BuildConstraints": false,
+      "ExactReviewedLayout": true,
+      "RegistrySha256": "11e0282f2441fd9cde5dcc2944436a36ef23eee6ff1ea65deda4673f4652ebe5",
+      "Bytes": 3372,
+      "ImportListSha256": "03e2033b9dc36a60792ae08a3a4d2def7f00a72801ae4c0e2a90b3ff548c6fb1",
+      "EnvelopeSha256": "b8cfb749922039398f8a2976ab68de78340611e253476170d201e46f4c6fb7a8",
+      "DeclStartOffset": 53,
+      "DeclEndOffset": 3371
+    },
+    "BothReviewed": true,
+    "OriginalAndWorkUnchanged": true,
+    "NoPatch": true,
+    "NoBuild": true
+  },
+  "scope": "Both exact reviewed registry structures from fresh signed archive and actual private copy before any patch. Backend 70 imports 3309 bytes; command78 3372 bytes. No source edit/build/runtime."
+}

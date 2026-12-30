@@ -56,6 +56,12 @@ foreach ($fixture in @([pscustomobject]@{Receipt=$coreReceipt;Manifest=$coreMani
         @($accepted.Files | Where-Object {-not $_.RoundTripVerified}).Count -eq 0) 'complete exact pair pure fixture round-trip'
 }
 Assert-Blocked -Receipt $coreReceipt -Manifest $plusManifest -Label 'wrong selected profile'
+$badManifest=Copy-FixtureObject -Object $coreManifest
+$badManifest.profile=[string]::Concat($badManifest.profile,[string][char]0)
+Assert-Blocked -Receipt $coreReceipt -Manifest $badManifest -Label 'NUL-camouflaged profile rejected'
+$badManifest=Copy-FixtureObject -Object $coreManifest
+$badManifest.commands[0]=[string]::Concat($badManifest.commands[0],[string][char]0)
+Assert-Blocked -Receipt $coreReceipt -Manifest $badManifest -Label 'NUL-camouflaged command rejected'
 Assert-Blocked -Receipt $coreReceipt.UnifiedDiff -Manifest $coreManifest -Label 'unbound raw text is not authenticated receipt'
 Assert-Blocked -Receipt $null -Manifest $coreManifest -Label 'no receipt'
 $plan=@(New-Patch10Plan -Manifest $coreManifest)
@@ -89,17 +95,20 @@ $malformed=@(
     @{Label='truncated';Text=$text.Substring(0,$text.Length-4)},
     @{Label='extra blank';Text=($text+$lf)},
     @{Label='CRLF';Text=$text.Replace($lf,([string][char]13+$lf))},
-    @{Label='NUL';Text=($text+[char]0)},
+    @{Label='NUL';Text=[string]::Concat($text,[string][char]0)},
     @{Label='size bound';Text=('x'*131073)}
 )
 foreach ($variant in $malformed) {
-    Assert-Case ($variant.Text -cne $text) ('nontrivial malformed test '+$variant.Label)
+    Assert-Case (-not [string]::Equals([string]$variant.Text,$text,[StringComparison]::Ordinal)) ('nontrivial malformed test '+$variant.Label)
+    if ($variant.Label -ceq 'NUL') {
+        Assert-Case ($variant.Text.Length -eq ($text.Length+1) -and $variant.Text[$variant.Text.Length-1] -eq [char]0) 'NUL fixture explicitly contains final zero character'
+    }
     Assert-Rejected { Read-Patch11UnifiedDiff -Text $variant.Text -Plan $plan } ('independent strict parser rejects '+$variant.Label)
     $bad=Copy-FixtureObject -Object $coreReceipt
     $bad.UnifiedDiff=$variant.Text;$bad.DiffSha256=Get-Patch10Hash -Text $variant.Text
     Assert-Blocked -Receipt $bad -Manifest $coreManifest -Label ('rehashed malformed diff rejected '+$variant.Label)
 }
-foreach ($variant in @('combined hash','file hash','file content','file counts','top count','top path','duplicate path','metadata path','metadata alias','metadata duplicate','scope','format','work hash','partial')) {
+foreach ($variant in @('combined hash','file hash','file content','file counts','top count','top path','duplicate path','metadata path','metadata alias','metadata duplicate','scope','format','work hash','partial','NUL top path','NUL metadata','NUL file path','NUL file text','NUL file hash','NUL format mode','NUL identity','NUL field name')) {
     $bad=Copy-FixtureObject -Object $coreReceipt
     switch ($variant) {
         'combined hash' {$bad.DiffSha256='f'*64}
@@ -116,10 +125,26 @@ foreach ($variant in @('combined hash','file hash','file content','file counts',
         'format' {$bad.FormatterRerun=$true}
         'work hash' {$bad.WorkContentHash='not-a-hash'}
         'partial' {$bad.Status='BLOCKED'}
+        'NUL top path' {$bad.ChangedPaths[0]=[string]::Concat($bad.ChangedPaths[0],[string][char]0)}
+        'NUL metadata' {$bad.MetadataOnlyPaths[0]=[string]::Concat($bad.MetadataOnlyPaths[0],[string][char]0)}
+        'NUL file path' {$bad.Files[0].RelativePath=[string]::Concat($bad.Files[0].RelativePath,[string][char]0)}
+        'NUL file text' {$bad.Files[0].UnifiedDiff=[string]::Concat($bad.Files[0].UnifiedDiff,[string][char]0)}
+        'NUL file hash' {$bad.Files[0].BeforeSHA256=[string]::Concat($bad.Files[0].BeforeSHA256,[string][char]0)}
+        'NUL format mode' {$bad.FormatEvidenceMode=[string]::Concat($bad.FormatEvidenceMode,[string][char]0)}
+        'NUL identity' {$bad.Profile=[string]::Concat($bad.Profile,[string][char]0)}
+        'NUL field name' {
+            # Use an ordinal dictionary to ensure the malformed name really
+            # exists even when PS member-name comparison is culture-based.
+            $names=[Collections.Generic.Dictionary[string,object]]::new([StringComparer]::Ordinal)
+            foreach ($property in $bad.PSObject.Properties) {$names.Add($property.Name,$property.Value)}
+            $savedValue=$names['ChangedPaths'];$null=$names.Remove('ChangedPaths')
+            $names.Add([string]::Concat('ChangedPaths',[string][char]0),$savedValue)
+            $bad=$names
+        }
     }
     Assert-Blocked -Receipt $bad -Manifest $coreManifest -Label ('receipt digest/scope binding rejects '+$variant)
 }
-Write-Output 'PATCH-11 FIXTURES PASS: exact Core/Plus pair and complete round-trip; reject extra/alias/traversal/metadata/rename/mode/binary paths, malformed/duplicate/truncated/reordered hunks, non-import and injected content, altered hashes/counts/scope/profile.'
+Write-Output 'PATCH-11 FIXTURES PASS: exact Core/Plus pair and complete round-trip; reject extra/alias/traversal/metadata/rename/mode/binary paths, malformed/duplicate/truncated/reordered hunks, non-import and injected content, altered hashes/counts/scope/profile and NUL receipt/manifest identities.'
 
 $branch=$env:GITHUB_HEAD_REF
 $batchLive=$branch -cmatch '\Abatch/[0-9]{8}(?:-[0-9]{3})+\z' -and $branch -cmatch '-076(?:-|\z)'

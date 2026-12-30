@@ -1,22 +1,15 @@
-# ENV-08 isolated runtime acceptance (not enabled by this PR)
+# ENV-08 disposable WinFsp runtime acceptance
 
-**Current status: BLOCKED for runtime.** Normal PR CI runs fixture/read-only inventory assertions only. The unit runner's exit zero is not a successful mount.
+Manual workflow only. Do not run on a personal PC or self-hosted runner, and do not enable it in ordinary PR CI. Actual user-approved scope is a fresh isolated, GitHub-hosted x64 Windows VM, official WinFsp 2.2.26323, required Core and optional Developer files only. No Kernel Developer/Cygwin feature, no account credentials, no elevation tricks, reboot, or driver policy modifications. A preexisting WinFsp install is rejected.
 
-Before activating a separate manual GitHub Actions job, obtain the repository owner's explicit approval for an ephemeral Windows VM and the precise WinFsp package. Never run this on a developer/user's existing machine, and never add this runtime step to ordinary pull request checks. Do not use a self-hosted runner. Use only checkout of reviewed code, no project secrets, minimum `contents: read`, and job timeout <= 5 minutes. Have the approved disposable lab prepared with the verified **Developer** WinFsp installation (ENV-07); this PR does not install, start or modify a driver. Recheck the installed sample Authenticode and independently reviewed SHA-256; do not take a hash from an untrusted executable or bypass a failed identity check.
+Sources:
+- https://winfsp.dev/rel/ (official Developer/MEMFS Quick Start).
+- https://github.com/winfsp/winfsp/blob/v2.2/build/VStudio/installer/Product.wxs (verified Feature IDs F.Main/F.User/F.Developer; F.KernelDeveloper/F.Cygfuse not selected).
+- https://github.com/winfsp/winfsp/blob/v2.2/tst/memfs/memfs-main.c (direct MEMFS -F filesystem identity, -m mount letter).
+- https://github.com/winfsp/winfsp/releases/tag/v2.2 and accepted ENV-07 evidence (pinned official package SHA-256 and NAVIMATICS LLC Authenticode).
 
-After approval and preparation, this is the proposed **manual-only** step (not a workflow, not executed):
+Dispatch workflow from main only. Confirmation string: ENV-08-WINFSP-2.2.26323-CORE-DEVELOPER. Supply reviewed_sha equal to the independently reviewed 40-character commit at the fixed issue-28-env-08 branch head. The workflow and runtime each verify checkout branch and exact commit before package or driver actions; evidence records dispatcher main commit separately from the tested branch/head. If the branch advances after review, the job fails closed. Script verifies pinned MSI and exact accepted signer before every MSI invocation. Reads signed MSI Feature table. The administrative image operation /a extracts the official package in private runner temp only; sample hash is derived from this separately extracted, validly signed WinFsp sample. Installer /i /qn /norestart ADDLOCAL=F.Main,F.User,F.Developer must complete with exit 0. Reboot requested, missing privilege, driver/sample/signature/digest ambiguity or any timeout blocks the test. No bypass, no upgrade.
 
-~~~yaml
-- name: Approved disposable MEMFS acceptance
-  shell: pwsh
-  timeout-minutes: 2
-  env:
-    GGDP_APPROVED_WINFSP_LAB: ENV-08
-  run: |
-    # Replace only after independent package/sample verification.
-    pwsh -NoProfile -NonInteractive -File tests/runtime/ENV-08.Lab.ps1 -ApprovedDisposableLab -ExpectedSampleSha256 '<reviewed SHA256>'
-~~~
+After install, validate driver/launcher and installed MEMFS signature/publisher and equality to extracted sample SHA-256. Choose unused D:–Y: using full local/subst/net inventory, recheck before launch. Mount unique filesystem name. Only a bounded child whose drive filesystem identity matches the random name can create one fresh RAM-only fixture; read it and compare exact SHA-256. Stop only the owned process and verify mount disappearance. Dispose VM; no modification of user data, no production mount. Evidence consists of actual JSON/test marker and CI run/artifact, no MSI/sample binaries.
 
-The sample must exist and an unused letter must be visible immediately before launch. A bounded read-only mount check must succeed, and the drive must disappear after terminating only the owned process. Always discard the runner afterward; no registry edits, installation, UAC bypass, force-unmount or cleanup of unrelated services. Preserve only actual JSON evidence, job logs, commit/blob IDs, runner platform and approved hash; do not upload MSI or sample binaries. A disabled step, a missing WinFsp sample, a failed signature, timeout, or a green fixture job alone **cannot** close #28.
-
-Sources: [WinFsp Quick Start](https://winfsp.dev/rel/), [official registry settings](https://github.com/winfsp/winfsp/wiki/WinFsp-Registry-Settings), [official repository](https://github.com/winfsp/winfsp).
+**Acceptance:** ENV-08 LIVE PASS requires verified official package + Developer sample provenance, installed driver, actual visible owned mount, successful write/read/hash, and disappearance after stopping the owned process. Normal read-only unit green or unavailable/blocked workflow is not accepted.

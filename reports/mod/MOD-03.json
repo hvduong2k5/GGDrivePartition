@@ -1,0 +1,21 @@
+{
+  "id": "MOD-03",
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/MOD-03.Tests.ps1",
+  "expected": "Read real accepted Core/Plus manifests exactly and preserve typed arrays; reject missing fields, invalid types, malformed JSON and missing path.",
+  "actual": "PASS MOD-03: Core and Plus exact typed lists, malformed/missing-field/type/path controls; exit code 0",
+  "environment": "GitHub Actions windows-latest, PowerShell 7",
+  "tested_head": "0c10747d47c122a4256fc349e744d7a00d2bc2d4",
+  "source_blob": {
+    "path": "scripts/components/mod/MOD-03.ps1",
+    "sha": "fd742056e76fe2537d2ef3db531f8b5b1bad47f1"
+  },
+  "test_blob": {
+    "path": "tests/unit/MOD-03.Tests.ps1",
+    "sha": "c15ff491eb80e2a61c356e1ca5f8e37187712aa2"
+  },
+  "workflow_run": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52721266118",
+  "job": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52721266118/job/163167387390",
+  "artifact": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52721266118/artifacts/18228014413",
+  "scope": "Read-only validation using accepted COM-07. No upstream edits, secrets, cache or mounts. Duplicate and allowlist checks remain MOD-04/05."
+}

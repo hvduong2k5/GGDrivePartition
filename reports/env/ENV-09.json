@@ -1,0 +1,50 @@
+{
+  "id": "ENV-09",
+  "issue": 29,
+  "pull_request": 293,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/ENV-09.Tests.ps1",
+  "expected": "Load all 15 planned facades in trusted package, create dedicated isolated skeleton, preserve existing files on repetition, reject inappropriate roots, stable ordinal group discovery and safe git ignore rules.",
+  "actual": "ENV-09 : PASS : Exit code 0",
+  "tested_head": "008006d36959a6826c270fc46fa31d25f2a31c1e",
+  "tested_blob_shas": {
+    "scripts/component-loader.ps1": "c9aa73c6798cd3c72eaf4eecf4c3c7898690ca4a",
+    "scripts/components/env/ENV-09.ps1": "c4f33dfd0aa12795601feece74b45ff952b672ae",
+    ".gitignore": "9b62d6f75b89089490c7a9622eac0be59e2dc457",
+    "scripts/README.md": "1661c6bf075b91e35d725bdbb6a9149f9645d86a",
+    "scripts/common.ps1": "d146e96b1959a04dee35954fcf19b390ce64cec8",
+    "scripts/env.ps1": "70785cab9ae4763d6fd56de0b926c136e6092a76",
+    "scripts/fetch.ps1": "e2610899b06d5e9a19d3042d30b55e6d5404f3f2",
+    "scripts/prepare.ps1": "304b4d2ccac40905b92147282ecf508aee903cac",
+    "scripts/build.ps1": "5a103a7fda883efd5c3d651937b4492eefe17cc4",
+    "scripts/mount.ps1": "76eacf1ccbdea1c8806390bbc26921b3d53c982a",
+    "scripts/backup-config.ps1": "5f63f3b0f0521594797d68aea92a3a4f0ed5e20c",
+    "scripts/package.ps1": "12128ae8b99e45edc849ff73663103899d78b578",
+    "scripts/update.ps1": "27621adf252968f38cc27c0c700f6f94a5c4f8db",
+    "scripts/install-update.ps1": "1410c8e6702f7bf68578bc30ec3e567e6c057b2c",
+    "tests/fixtures.ps1": "ca846b78c21f554bab039b01a62c99f5f6d9e976",
+    "tests/integration/run.ps1": "dbac76eb5a7bff535be5d890bd39a082dabf5dda",
+    "tests/recovery/run.ps1": "e5a8a405bd06cb6ad3243a790b10c9cfbd41baed",
+    "tests/performance/run.ps1": "6737a8e08008e48db4f1a3fa9e248e1e4c82c1ca",
+    "tests/performance/tune.ps1": "3f502557acbbc6761c95af46284cb83fe5540361",
+    "docs/.gitkeep": "2d6c6bf4fcd46606ed3ab6c8395474ecc5df3010",
+    "upstream/.gitkeep": "2d6c6bf4fcd46606ed3ab6c8395474ecc5df3010",
+    "work/.gitkeep": "2d6c6bf4fcd46606ed3ab6c8395474ecc5df3010",
+    "dist/.gitkeep": "2d6c6bf4fcd46606ed3ab6c8395474ecc5df3010",
+    "tests/unit/ENV-09.Tests.ps1": "b6edda67ad1102a99595566020c29ff2141fb093"
+  },
+  "runner": "Windows GitHub-hosted windows-latest",
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52721354649",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52721354649/job/163167689881",
+  "artifact": {
+    "id": 18228637472,
+    "name": "windows-unit-evidence-52721354649-1",
+    "expired": false,
+    "digest": "sha256:e3a0755b8c87a8d50e4e5a66c17e31b5e91fc49472ee223ed31dcd52733f0132"
+  },
+  "observed": [
+    "2026-12-30T09:29:18.9900111Z ENV-09 PASS: trusted facade loading, isolated idempotent workspace and ignore patterns.",
+    "2026-12-30T09:29:19.0409598Z ENV-09 : PASS : Exit code 0"
+  ],
+  "scope": "Windows temp-directory fixture; no live profile, user file, network, WinFsp install or Rclone mount. Local I/O and facade load checked within CI timeout. The marker and reparse guards are not an atomic security lock against concurrent malicious path changes; only private lab parent supported; actual workspace isolation validated separately."
+}

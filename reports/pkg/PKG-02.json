@@ -1,0 +1,87 @@
+{
+  "id": "PKG-02",
+  "issue": 194,
+  "pull_request": 346,
+  "status": "PASS",
+  "tested_head": "8c858a238b56546458fe743d834bd88662710876",
+  "tested_blob_shas": {
+    "scripts/components/pkg/PKG-02.ps1": "dd4597648d9478d7aab25b6f6836dd809bcedb28",
+    "tests/unit/PKG-02.Tests.ps1": "9beeb1445f0656b18e32085e16b89b416716a0e7",
+    "docs/PKG-02-copy-executable.md": "216486f6c071804b868843fbff47937185b1da2f"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52828978464",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52828978464/job/163533539639",
+  "artifact": {
+    "id": 18274041127,
+    "digest": "sha256:d376c5c7fda8259c8bc10e28bb0a92cb9a927bf1f12771e793041ddcc79fe545",
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52828978464/artifacts/18274041127"
+  },
+  "artifact_id": 18274041127,
+  "artifact_digest": "sha256:d376c5c7fda8259c8bc10e28bb0a92cb9a927bf1f12771e793041ddcc79fe545",
+  "artifact_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52828978464/artifacts/18274041127",
+  "command": "Separate explicit approved existing retained artifact lab task194 exact reviewed branch/SHA, hosted Windows isolated marked workspace. Retrieve exact same-repo retained artifacts under read-only token (removed before task). Source only exact verified Plus EXE, held guarded read-lock, internally fresh PKG01 UUID stage, exclusive CreateNew temp copy, native temp/final/source rehash and no-overwrite atomic move. Ordinary synthetic fixtures separately.",
+  "expected": "Actual exact retained Lite Plus EXE 26,883,584 bytes with accepted SHA256; exclusive private new stage only, identical source/temp/final hash and byte count, source unchanged; no other EXE copy, overwrite, deletion, execution, install, signing claim, package publication or release.",
+  "actual": "Actual verified Plus source 26,883,584 bytes SHA f101f2fcd69dcde2c5dd06cb425f04ee6d3bfdbfb15cc743c4457eff7cd6952c copied into new private staging UUID with exact matching final bytes/hash, independently rehashed temp/final and held source unchanged. Accepted PKG01 source/final report and BUILD12 checksum pins verified. Destination exact relative Plus path, stage contains only selected binary. No overwrite, deletion, executable run, installer, signature or package/release publication; only receipt JSON uploaded.",
+  "runner": "GitHub-hosted Windows 2025 actual private retained-artifact copy only; ordinary synthetic fixture separate",
+  "task_commits": [
+    "8c858a238b56546458fe743d834bd88662710876"
+  ],
+  "manualLab": {
+    "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52829091849",
+    "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52829091849/job/163533945068",
+    "dispatchMain": "1437b78d7fb52b6eb72789581cd4114649933116",
+    "workflowPath": ".github/workflows/build08-artifact-lab.yml",
+    "workflowBlob": "fa58916e7cc5a64d08a2156307a0d18ec1cf879a",
+    "task": "194",
+    "artifact": {
+      "id": 18272842154,
+      "name": "artifact-check-194-8c858a238b56546458fe743d834bd88662710876",
+      "size": 1157,
+      "digest": "sha256:a766b39baf456e7a970991f0ccc9e4813bfdb7578311dbe0360142835a0f45d2",
+      "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52829091849/artifacts/18272842154"
+    }
+  },
+  "actualVerifiedMetadata": {
+    "Id": "PKG-02",
+    "Status": "PASS",
+    "Stage": "complete",
+    "Tag": "v1.76.1",
+    "Profile": "plus",
+    "StagingId": "88882e6fbcbd43ed9431e237e645d255",
+    "RelativePath": "dist/staging/v1.76.1/plus/88882e6fbcbd43ed9431e237e645d255/rclone-lite-plus.exe",
+    "SourceArtifact": "dist/rclone-lite-plus.exe",
+    "SourceRunId": "52804144988",
+    "SourceArtifactId": "18261389592",
+    "SourceBytes": 26883584,
+    "SourceSha256": "f101f2fcd69dcde2c5dd06cb425f04ee6d3bfdbfb15cc743c4457eff7cd6952c",
+    "Bytes": 26883584,
+    "Sha256": "f101f2fcd69dcde2c5dd06cb425f04ee6d3bfdbfb15cc743c4457eff7cd6952c",
+    "SourceUnchanged": true,
+    "ChecksumReportGitBlob": "1c29d823fe9ef09df7027a7be7034c851e6178e7",
+    "ChecksumReportSha256": "d06026caffa9c8663bd3efd424147fc74dbc57fcd3bddba2726eb18929e92666",
+    "ChecksumManifestSha256": "346c0cd0ab653a5169ab930f0e13f8c2958551a85e164824c3b2fbb62ee04aea",
+    "ChecksumFinalRunId": "52811428080",
+    "StagingReportGitBlob": "4e80a83f05ce10780248ac316de3f487ba5c4656",
+    "StagingReportSha256": "406a5600dfdd3ab7cc2e14bc1db7a9aba0f7f4b82b84045ee2a75e2cacdc6c0a",
+    "StagingFinalRunId": "52823716851",
+    "StagingFinalArtifactId": "18272210019",
+    "StagingFinalArtifactDigest": "sha256:27ceb4555f3218a101dab1c39d3895994e5c900a49fa5bda783515dfb908b496",
+    "StagingAcceptedMerge": "da46601ff075f41eff9df6b6d2834c4a9d0c1140",
+    "TempRehashVerified": true,
+    "FinalRehashVerified": true,
+    "NoOverwrite": true,
+    "NoDelete": true,
+    "NoExecutableRun": true,
+    "NoInstall": true,
+    "NoPackagePublished": true,
+    "NoSignatureClaim": true,
+    "Head": "8c858a238b56546458fe743d834bd88662710876",
+    "RunId": "52829091849"
+  },
+  "observed": [
+    "2026-12-30T20:03:08.2963127Z LIVE SKIP PKG-02: actual retained Plus copy requires separately approved task194 hosted artifact lab. Synthetic fixture cannot close issue.",
+    "2026-12-30T20:03:08.3743557Z PKG-02 : PASS : Exit code 0",
+    "2026-12-30T20:01:40.2705644Z ACTUAL ARTIFACT LAB COMPLETE: three retained input hashes unchanged; no EXE execution/build/install."
+  ],
+  "scope": "Private disposable actual Lite Plus binary copy only. No executable upload or release, no installer/actual user machine/files/config/account/Drive, no Authenticode claim."
+}

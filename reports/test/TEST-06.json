@@ -1,0 +1,23 @@
+{
+  "id": "TEST-06",
+  "issue": 131,
+  "pull_request": 286,
+  "status": "PASS",
+  "scope": "Windows CI immutable local lab fixture comparison; not a live Google Drive/WinFsp end-to-end test",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/TEST-06.Tests.ps1",
+  "expected": "Exit code 0 after equal, known SHA256, different content/size, empty and missing file assertions",
+  "actual": "Exit code 0",
+  "tested_head": "9d2a761b16a5eaa26ab0e7adaa6f0f32648546f6",
+  "source_blob_sha": "dc4b9fce4ceaead4ecb7b9e77adab06719363a33",
+  "test_blob_sha": "bcb5466f7917cb71307482238a200d618bf6d54b",
+  "dependency_blob_sha": "325165a0fcfd280736dbc297957cd8c353bb6f5d",
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52719996175",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52719996175/job/163163090751",
+  "artifact_name": "windows-unit-evidence-52719996175-1",
+  "artifact_id": 18228350424,
+  "artifact_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52719996175/artifacts/18228350424",
+  "artifact_status_at_check": "available",
+  "observed": [
+    "2026-12-30T09:20:32.2761265Z TEST-06 : PASS : Exit code 0"
+  ]
+}

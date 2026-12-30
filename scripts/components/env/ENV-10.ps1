@@ -16,12 +16,19 @@ function ConvertTo-GgdpIsolationPath {
 }
 function Test-GgdpIsolationDirectoryChain {
     param([string]$Path)
-    $d=[IO.DirectoryInfo]::new($Path)
-    while ($null -ne $d) {
-        if (-not (Test-GgdpWorkspaceDirectory $d.FullName)) { return $false }
-        $d=$d.Parent
+    try {
+        $d=[IO.DirectoryInfo]::new($Path)
+        while ($null -ne $d) {
+            if (-not (Test-GgdpWorkspaceDirectory $d.FullName)) { return $false }
+            $d=$d.Parent
+        }
+        return $true
+    } catch {
+        # ENV-09 throws for reparse points/files or unavailable metadata.
+        # Translate this directory-chain rejection to false; the caller can
+        # distinguish UnsafePath without weakening its fail-closed decision.
+        return $false
     }
-    return $true
 }
 function Test-GgdpIsolationOverlap {
     param([string]$First,[string]$Second)

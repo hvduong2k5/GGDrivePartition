@@ -1,0 +1,27 @@
+{
+  "id": "UPD-04",
+  "issue": 216,
+  "status": "PASS",
+  "tested_head": "4b6f31ac591702f5056fab9965a6fc0783a1a42a",
+  "runner": "Windows GitHub Actions",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/UPD-04.Tests.ps1",
+  "expected": "Fetch official release notes for actual latest stable release with date, source URL, body hash; missing/malformed body and denial fail closed, bounded fixture checks.",
+  "actual": "Actual official GitHub GET retrieved v1.76.1 release notes; fixture-first malformed/missing and 403/429 no-retry cases passed.",
+  "observed": {
+    "tag": "v1.76.1",
+    "published": "2026-12-09T20:24:19.0000000+00:00",
+    "bodyLength": 151,
+    "sha256": "0c1816871e62fd0471d63f30b9b1ffee1c0c225665df581a0835e6b65dfd739b"
+  },
+  "scope": "Actual public read-only official upstream data and disposable fixtures. No upstream changes, patch application, candidate promotion, release or real userdata; this is not proof that a reported issue affects the local build or actual runtime.",
+  "tested_blob_shas": {
+    "scripts/components/upd/UPD-04.ps1": "f5706117abc58d9831560a1bc7a748a43e4481b0",
+    "tests/unit/UPD-04.Tests.ps1": "bcec33b7a45c8a2cfa6f22002ecec384d893c6f2"
+  },
+  "run_id": 52741206259,
+  "job_id": 163234604016,
+  "artifact_id": 18235963653,
+  "artifact_digest": "sha256:ae40f4e486bd7567775b44a98d547780eba04a95727bcf412f7e5962b7684dc5",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52741206259/job/163234604016",
+  "evidence": "2026-12-30T11:34:30.6912132Z UPD-04 : PASS : Exit code 0"
+}

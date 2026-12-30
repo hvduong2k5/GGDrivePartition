@@ -1,0 +1,17 @@
+{
+  "id": "ENV-02",
+  "status": "PASS",
+  "command": "pwsh -NoLogo -NoProfile -NonInteractive -File tests/unit/ENV-02.Tests.ps1",
+  "expected": "Git version",
+  "actual": "git version 2.56.1.windows.2",
+  "unit_test_result": "Exit code 0; real probe and negative-case assertions passed",
+  "tested_pr_head": "489ff7661db965412f03ccb28ff21f210c34d13d",
+  "source_blob": "e3918d928d81ad9e00cd6a2ce534fb10dc36642b",
+  "test_blob": "99e73dae11efe419c58b2f052677a8b736232523",
+  "runner": "GitHub Actions windows-latest",
+  "workflow_run": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52718711687",
+  "job": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52718711687/job/163158767897",
+  "artifact": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52718711687/artifacts/18226568390",
+  "artifact_name": "windows-unit-evidence-52718711687-1",
+  "scope": "Ephemeral Windows CI runner only; does not describe a user's workstation."
+}

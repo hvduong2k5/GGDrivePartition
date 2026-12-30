@@ -43,11 +43,41 @@ $md=@(
     '  - Synthetic baseline note'
 ) -join [char]10
 $entries=Convert-Upd05Changelog $md $after $before @('drive','vfs')
-Assert-Case ($entries.Count -eq 3) 'exact candidate, security and relevant component entries'
+# Diagnostics identify only synthetic fixture labels and counts; no real source data.
+$fixtureLabels=@($entries | ForEach-Object { "$($_.Section)/$($_.Component):$($_.SecurityExplicit)" })
+Assert-Case ($entries.Count -eq 3) ("exact candidate, security and relevant component entries; observed "+$entries.Count+" ["+($fixtureLabels -join ', ')+"]")
+Assert-Case (($entries.PublishedNote -join '|') -ceq 'Synthetic fix GHSA-2222-3333-4444 CVE-PENDING|Synthetic dependency patch without identifier|Synthetic selected component fix') 'exact synthetic findings retained; headings and baseline excluded'
+Assert-Case (($entries.Component -join '|') -ceq 'config|build|VFS') 'component labels correspond to actual Markdown nesting'
 Assert-Case (@($entries | Where-Object { $_.SecurityExplicit }).Count -eq 2) 'security classification'
 Assert-Case (@($entries | Where-Object { $_.CVE.Count -ne 0 }).Count -eq 0) 'CVE-PENDING remains no CVE'
 Assert-Case (@($entries | Where-Object { $_.Relevance -eq 'SelectedComponent' -and !$_.SecurityExplicit }).Count -eq 1) 'VFS not mislabeled security'
 Assert-Throws { Convert-Upd05Changelog $md ([version]'1.76.2') $before @('drive') }
+
+
+# Regression: direct security bullet, nested heading, direct component prefix,
+# standalone short security note, and selected component's plain/nested bullets.
+$md2=@(
+    '## v1.76.1 - 2026-12-09'
+    '- Security'
+    '  - rc: Synthetic direct fix GHSA-2222-3333-4444'
+    '  - build'
+    '    - Synthetic dependency patch'
+    '  - Short standalone note'
+    '- Changes to be aware of'
+    '  - drive: Synthetic fix GHSA-2222-3333-4444'
+    '- VFS'
+    '  - Fix plain sentence'
+    '    - Additional selected component detail'
+    '- OtherBackend'
+    '  - Exclude unrelated note'
+) -join [char]10
+$expanded=Convert-Upd05Changelog $md2 $after $before @('drive','vfs')
+$labels=@($expanded | ForEach-Object { "$($_.Section)/$($_.Component):$($_.SecurityExplicit)" })
+Assert-Case ($expanded.Count -eq 6) ("direct and nested bullet regression; observed "+$expanded.Count+" ["+($labels -join ', ')+"]")
+Assert-Case (@($expanded | Where-Object { $_.SecurityExplicit }).Count -eq 4) 'all explicit security findings retained'
+Assert-Case (@($expanded | Where-Object { $_.SecurityExplicit -and $_.PublishedNote -ceq 'Short standalone note' -and !$_.Component }).Count -eq 1) 'short standalone security finding not discarded as heading'
+Assert-Case (@($expanded | Where-Object { $_.Component -ceq 'VFS' -and !$_.SecurityExplicit }).Count -eq 2) 'top-level selected component preserved in plain and nested bullets'
+Assert-Case (@($expanded | Where-Object { $_.Component -ceq 'drive' -and $_.SecurityExplicit -and $_.Relevance -eq 'SelectedComponent' }).Count -eq 1) 'explicit component/advisory link outside Security kept'
 
 # Real authorized public metadata only in this issue's designated shared batch.
 # Later batches run deterministic fixtures, but cannot provide live acceptance.

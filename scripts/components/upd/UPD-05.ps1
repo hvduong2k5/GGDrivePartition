@@ -64,7 +64,9 @@ function Convert-Upd05Changelog {
     if ($Baseline -gt $Version) { throw 'Baseline newer than candidate.' }
     $found=$false; $current=$null; $section=$null; $child=$null
     $findings=[Collections.Generic.List[object]]::new()
-    foreach ($line in ($Markdown -split '\r?\n')) {
+    $lines=@($Markdown -split '\r?\n')
+    for ($index=0; $index -lt $lines.Count; $index++) {
+        $line=$lines[$index]
         if ($line -match '\A## v([0-9]+\.[0-9]+\.[0-9]+) - [0-9]{4}-[0-9]{2}-[0-9]{2}\s*\z') {
             $current=Convert-Upd05Version $Matches[1]; $section=$null; $child=$null
             if ($current -eq $Version) { $found=$true }
@@ -74,18 +76,34 @@ function Convert-Upd05Changelog {
         if ($line -match '\A- (.+)\z') { $section=$Matches[1]; $child=$null; continue }
         if ($line -notmatch '\A( +)- (.+)\z') { continue }
         $indent=$Matches[1].Length; $message=$Matches[2]
+        $genericSection= !$section -or $section -match '\A(?:Security(?: fixes)?|Bug Fixes|Changes to be aware of)\z'
         if ($indent -eq 2) {
-            $child=if ($message -match '\A([A-Za-z0-9/ _-]{1,50}):\s') {$Matches[1]} elseif ($message -match '\A[A-Za-z0-9/ _-]{1,50}\z') {$message} else {$null}
+            $child=$null
+            # A component label is valid within a generic section, not in place
+            # of the explicit top-level component (e.g. VFS or Drive).
+            if ($genericSection -and $message -match '\A([A-Za-z0-9/ _-]{1,50}):\s') {
+                $label=$Matches[1]
+                if ($label -notmatch '\A(?:CVE-|GHSA-)') { $child=$label }
+            } elseif ($genericSection -and $message -match '\A[A-Za-z0-9/_-]+(?: [A-Za-z0-9/_-]+){0,2}\z') {
+                # Bare label is a heading ONLY if the following nonempty
+                # Markdown bullet is nested beneath it. A short standalone
+                # sentence must remain a finding, not be mistaken for a label.
+                $next=$index+1
+                while ($next -lt $lines.Count -and [string]::IsNullOrWhiteSpace($lines[$next])) { $next++ }
+                if ($next -lt $lines.Count -and $lines[$next] -match '\A( +)- ' -and $Matches[1].Length -gt $indent) {
+                    $child=$message
+                    continue
+                }
+            }
         }
         $ghsa=@([regex]::Matches($message,'\bGHSA-[23456789cfghjmpqrvwx]{4}-[23456789cfghjmpqrvwx]{4}-[23456789cfghjmpqrvwx]{4}\b') | ForEach-Object Value | Select-Object -Unique)
         $cves=@([regex]::Matches($message,'\bCVE-[0-9]{4}-[0-9]{4,}\b') | ForEach-Object Value | Select-Object -Unique)
         $explicitSecurity=($section -match '\ASecurity(?: fixes)?\z' -or $ghsa.Count -gt 0 -or $cves.Count -gt 0)
-        $component=if ($child) {$child} elseif ($section -and $section -notmatch '\A(?:Security|Bug Fixes|Changes to be aware of)\z') {$section} else {$null}
+        $component=if (!$genericSection) {$section} elseif ($child) {$child} else {$null}
         $relevance=Get-Upd05ComponentRelevance $component $Components
-        # Security entries are always kept, including other components for review.
-        # Selected component non-security changes are clearly labeled, not CVE guesses.
+        # Keep all explicit security entries; selected component non-security
+        # changes remain reviewable without inventing CVEs or severity.
         if (!$explicitSecurity -and $relevance -ne 'SelectedComponent') { continue }
-        if ($indent -eq 2 -and $message -ceq $child) { continue } # heading only
         $findings.Add([pscustomobject]@{Release="v$current";Component=$component;Section=$section;SecurityExplicit=[bool]$explicitSecurity;Relevance=$relevance;GHSA=$ghsa;CVE=$cves;Severity=$null;PublishedNote=$message})
     }
     if (!$found) { throw 'Candidate exact stable release not found in official changelog.' }

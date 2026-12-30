@@ -1,0 +1,28 @@
+{
+  "id": "COM-11",
+  "issue": 41,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/COM-11.Tests.ps1",
+  "expected": "All assertions pass; process exits 0.",
+  "actual": "GitHub Actions Windows unit job: COM-11 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "pull_request": 274,
+  "source_head": "2812b38a45a1bcb66db4dca6dc9e4422a5d6dd43",
+  "tested_blob_shas": {
+    "scripts/components/com/COM-11.ps1": "da8c4b35dc5d1ddc872922e4e5bb8f6304ecbebd",
+    "tests/unit/COM-11.Tests.ps1": "1e1e72040a238f8a5e3ecdaf1f50b779e66c6ae7"
+  },
+  "job": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52718901891/job/163159405390",
+  "artifact": {
+    "id": 18227851582,
+    "name": "windows-unit-evidence-52718901891-1",
+    "digest": "sha256:9fa37294ef7fdbea39df2e82b314a6daddaf7cc177f4526c768e4769532e3aa9"
+  },
+  "timestamp_utc": "2026-12-30T09:13:39.1958363Z",
+  "cases": [
+    "argument vector and separate output streams",
+    "nonzero exit throws with code, not command output",
+    "hung process terminated by deadline"
+  ],
+  "scope": "Short-lived native executables and bounded expected output; not an interactive/daemon API. Captured output is not suitable for public logs."
+}

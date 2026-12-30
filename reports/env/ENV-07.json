@@ -1,0 +1,28 @@
+{
+  "id": "ENV-07",
+  "issue": 27,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/ENV-07.Tests.ps1",
+  "expected": "Official MSI with a pinned SHA-256 and Valid Authenticode",
+  "actual": {
+    "Version": "2.2.26323",
+    "FileName": "winfsp-2.2.26323.msi",
+    "Release": "https://github.com/winfsp/winfsp/releases/tag/v2.2",
+    "Url": "https://github.com/winfsp/winfsp/releases/download/v2.2/winfsp-2.2.26323.msi",
+    "ExpectedSHA256": "36CE01F9EEDBBE6842B7FB4BEDC79D7D4F71983E8ACEB6877B46A07B331C7E19",
+    "SHA256": "36CE01F9EEDBBE6842B7FB4BEDC79D7D4F71983E8ACEB6877B46A07B331C7E19",
+    "Authenticode": "Valid",
+    "Signer": "CN=NAVIMATICS LLC, O=NAVIMATICS LLC, L=KIRKLAND, S=Washington, C=US, SERIALNUMBER=604 419 559, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.2=Washington, OID.1.3.6.1.4.1.311.60.2.1.3=US",
+    "Bytes": 2220032
+  },
+  "unit_test_result": "Exit code 0; official release downloaded and verified; unsafe version/redirect/corrupt fixture rejected",
+  "tested_pr_head": "ce123db545b3f1f67fd26f2b5bb3aaefbd6c15a7",
+  "source_blob": "523de992a4b9d4e58234241c3b591a3cf8a5b74a",
+  "test_blob": "81889f118db18ec15802e1f31b52ba85c2d719d9",
+  "runner": "GitHub Actions windows-latest",
+  "workflow_run": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52720413633",
+  "job": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52720413633/job/163164488151",
+  "artifact": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52720413633/artifacts/18228305677",
+  "artifact_name": "windows-unit-evidence-52720413633-1",
+  "scope": "Ephemeral Windows CI only; MSI retrieved to test-owned temporary directory, then removed; no install or driver execution."
+}

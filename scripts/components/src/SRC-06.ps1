@@ -105,12 +105,23 @@ function Get-ReleaseChecksums {
         [IO.File]::WriteAllText([IO.Path]::Combine($gpgHome,'common.conf'), '# isolated public-key-only home')
         $keyPath=[IO.Path]::Combine($dir.FullName,'KEYS'); $sumPath=[IO.Path]::Combine($dir.FullName,'SHA256SUMS')
         [IO.File]::WriteAllBytes($keyPath,$keys); [IO.File]::WriteAllBytes($sumPath,$sums)
-        $import=Invoke-Src06Gpg -Executable $gpg.Source -GpgHome $gpgHome -Arguments @('--import',$keyPath) -TimeoutSeconds $TimeoutSeconds
-        if ($import.ExitCode -ne 0) {
-            $classification = if ($import.Status -match '(?i)keyboxd|keybox daemon') {'keybox'} elseif ($import.Status -match '(?i)agent') {'agent'} elseif ($import.Status -match '(?i)invalid option|unknown option') {'unsupported option'} else {'unclassified'}
-            throw ('GPG key import failed ('+$classification+', exit '+$import.ExitCode+').')
+        # Use the downloaded public-key packets as an explicit, isolated keyring
+        # without importing into any default key database. Pin VALIDSIG below.
+        $keyRing=[IO.Path]::Combine($dir.FullName,'release.gpg')
+        $dearmor=Invoke-Src06Gpg -Executable $gpg.Source -GpgHome $gpgHome -Arguments @('--output',$keyRing,'--dearmor',$keyPath) -TimeoutSeconds $TimeoutSeconds
+        if ($dearmor.ExitCode -ne 0 -or ![IO.File]::Exists($keyRing) -or (Get-Item -LiteralPath $keyRing).Length -le 0) {
+            $detail=$dearmor.Status.Replace($dir.FullName,'<isolated-temp>')
+            $detail=($detail -replace '[\r\n]+','; ')
+            if ($detail.Length -gt 500) {$detail=$detail.Substring(0,500)}
+            throw ('GPG public key decoding failed (exit '+$dearmor.ExitCode+'): '+$detail)
         }
-        $verify=Invoke-Src06Gpg -Executable $gpg.Source -GpgHome $gpgHome -Arguments @('--decrypt',$sumPath) -TimeoutSeconds $TimeoutSeconds
+        $verify=Invoke-Src06Gpg -Executable $gpg.Source -GpgHome $gpgHome -Arguments @('--no-default-keyring','--keyring',$keyRing,'--decrypt',$sumPath) -TimeoutSeconds $TimeoutSeconds
+        if ($verify.ExitCode -ne 0) {
+            $detail=$verify.Status.Replace($dir.FullName,'<isolated-temp>')
+            $detail=($detail -replace '[\r\n]+','; ')
+            if ($detail.Length -gt 500) {$detail=$detail.Substring(0,500)}
+            throw ('GPG signature verification failed (exit '+$verify.ExitCode+'): '+$detail)
+        }
         $sig=Read-Src06SignatureStatus -ExitCode $verify.ExitCode -Status $verify.Status
         # Only the authenticated plaintext returned by GPG is parsed, not raw network bytes.
         $r.Checksums=Convert-Src06SignedChecksums -VerifiedPlaintext $verify.Plaintext -Tag $tag

@@ -1,0 +1,87 @@
+name: REST-01 approved synthetic config metadata lab
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: 'REST01-SYNTHETIC-CONFIG-PATHS-STOCK-PLUS-ONLY'
+        required: true
+        type: string
+      reviewed_branch:
+        description: 'Reviewed batch/YYYYMMDD-132 branch (exact bounded token)'
+        required: true
+        type: string
+      reviewed_sha:
+        description: 'Exact reviewed lowercase 40-character task SHA'
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: rest01-approved-synthetic-config-only
+  cancel-in-progress: false
+jobs:
+  config-metadata:
+    if: github.repository == 'hvduong2k5/GGDrivePartition' && github.ref == 'refs/heads/main' && inputs.confirmation == 'REST01-SYNTHETIC-CONFIG-PATHS-STOCK-PLUS-ONLY'
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - name: Verify explicit manual task132 scope
+        shell: pwsh
+        env:
+          LAB_CONFIRMATION: ${{ inputs.confirmation }}
+          REVIEWED_BRANCH: ${{ inputs.reviewed_branch }}
+          REVIEWED_SHA: ${{ inputs.reviewed_sha }}
+          HOST_ENVIRONMENT: ${{ runner.environment }}
+        run: |
+          $ErrorActionPreference='Stop'
+          if ($env:LAB_CONFIRMATION -cne 'REST01-SYNTHETIC-CONFIG-PATHS-STOCK-PLUS-ONLY' -or
+              $env:REVIEWED_BRANCH -cnotmatch '\Abatch/[0-9]{8}(?:-[0-9]{3})+\z' -or
+              $env:REVIEWED_BRANCH -cnotmatch '-132(?:-|\z)' -or
+              $env:REVIEWED_SHA -cnotmatch '\A[0-9a-f]{40}\z' -or
+              $env:GITHUB_REPOSITORY -cne 'hvduong2k5/GGDrivePartition' -or
+              $env:GITHUB_REF -cne 'refs/heads/main' -or $env:GITHUB_EVENT_NAME -cne 'workflow_dispatch' -or
+              $env:GITHUB_WORKFLOW_REF -cne 'hvduong2k5/GGDrivePartition/.github/workflows/rest01-config-path-lab.yml@refs/heads/main' -or
+              $env:HOST_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or
+              $env:RUNNER_OS -cne 'Windows' -or [Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString() -cne 'X64') {
+            throw 'BLOCKED: exact approved hosted task132 synthetic metadata scope required.'
+          }
+      - name: Check out reviewed task branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: refs/heads/${{ inputs.reviewed_branch }}
+          persist-credentials: false
+          fetch-depth: 1
+          submodules: false
+          lfs: false
+      - name: Verify actual reviewed checkout
+        shell: pwsh
+        env:
+          REVIEWED_BRANCH: ${{ inputs.reviewed_branch }}
+          REVIEWED_SHA: ${{ inputs.reviewed_sha }}
+        run: |
+          $ErrorActionPreference='Stop'
+          $head=& git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or @($head).Count -ne 1 -or ([string]$head).Trim() -cne $env:REVIEWED_SHA) {throw 'Reviewed HEAD changed.'}
+          $branch=& git symbolic-ref --short HEAD
+          if ($LASTEXITCODE -ne 0 -or @($branch).Count -ne 1 -or ([string]$branch).Trim() -cne $env:REVIEWED_BRANCH) {throw 'Reviewed branch changed.'}
+      - name: Retained Stock and Plus, local synthetic config paths and alias only
+        id: lab
+        shell: pwsh
+        env:
+          GGDP_REST01_APPROVED: 'true'
+          GGDP_REST01_BRANCH: ${{ inputs.reviewed_branch }}
+          GGDP_REST01_SHA: ${{ inputs.reviewed_sha }}
+          GGDP_RUNNER_ENVIRONMENT: ${{ runner.environment }}
+          GGDP_ARTIFACT_READ_TOKEN: ${{ github.token }}
+        run: |
+          pwsh -NoProfile -NonInteractive -File tests/runtime/REST-01.ConfigPathLab.ps1
+          if ($LASTEXITCODE -ne 0) {throw 'REST-01 synthetic metadata lab blocked or failed.'}
+      - name: Retain only sanitized local path/alias evidence JSON
+        if: always() && steps.lab.outputs.evidence_path != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rest01-metadata-evidence-${{ inputs.reviewed_sha }}-${{ github.run_id }}
+          path: ${{ steps.lab.outputs.evidence_path }}
+          if-no-files-found: error
+          retention-days: 7

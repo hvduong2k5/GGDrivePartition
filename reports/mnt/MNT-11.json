@@ -1,0 +1,30 @@
+{
+  "id": "MNT-11",
+  "issue": 116,
+  "pull_request": 305,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/MNT-11.Tests.ps1",
+  "expected": "Generate typed literal argv for validated local cache and profile: full mode, 5G cap, buffer4M/max32M/read-ahead32M, two transfers, 5s writeback, explicit network mode and RC disabled; reject shell injection, arbitrary flags, paths and invalid typed sizes.",
+  "actual": "2026-12-30T10:34:23.8206650Z MNT-11 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "tested_head": "fa6b61c124cc25df1d00bff1d314da01105737f5",
+  "task_commits": [
+    "184a122c2b33d4e8352220ea69a1065ccdb027d5"
+  ],
+  "tested_blob_shas": {
+    "scripts/components/mnt/MNT-11.ps1": "ceebc7f18aa5bd092519c12826c5a8ec7626a263",
+    "tests/unit/MNT-11.Tests.ps1": "ead62d4fc169b608af7dbd82726f6feb26d140a5"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52731815371",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52731815371/job/163202970993",
+  "artifact": {
+    "id": 18232277566,
+    "digest": "sha256:2b4257694289fbe694d72627ccfe1fe1df03c88c5954570d0f778fc5fcab469e",
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52731815371/artifacts/18232277566"
+  },
+  "observed": [
+    "2026-12-30T10:34:23.7689259Z MNT-11 ARGV PASS: Windows local fixture; exact defaults, literal paths, explicit network/RC policy, unsafe profiles rejected; no mount or remote access.",
+    "2026-12-30T10:34:23.8206650Z MNT-11 : PASS : Exit code 0"
+  ],
+  "scope": "Actual Windows local guarded fixture used to generate literal per-element arguments; no process invocation, WinFsp installation, remote access or claim of mount runtime. Effective Drive config/chunk must be verified before mount."
+}

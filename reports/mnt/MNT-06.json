@@ -1,0 +1,31 @@
+{
+  "id": "MNT-06",
+  "issue": 111,
+  "pull_request": 305,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/MNT-06.Tests.ps1",
+  "expected": "Actual local caller-available bytes; explicit minimum threshold and profile minimum; impossible threshold denied; soft VFS cache cap separately reported; invalid/unapproved paths denied before measurement, no cache writes.",
+  "actual": "2026-12-30T10:34:21.0484838Z MNT-06 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "tested_head": "fa6b61c124cc25df1d00bff1d314da01105737f5",
+  "task_commits": [
+    "e2751534a635d401289fa55e06c87766f95b9689"
+  ],
+  "tested_blob_shas": {
+    "scripts/components/mnt/MNT-06.ps1": "53fe0683bd16461f14fc5ef635c814a79f667506",
+    "tests/unit/MNT-06.Tests.ps1": "0c4de9b4581e1c2d0e1c1e5f61f29205e6236e84"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52731815371",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52731815371/job/163202970993",
+  "artifact": {
+    "id": 18232277566,
+    "digest": "sha256:2b4257694289fbe694d72627ccfe1fe1df03c88c5954570d0f778fc5fcab469e",
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52731815371/artifacts/18232277566"
+  },
+  "observed": [
+    "2026-12-30T10:34:20.9377609Z MNT-06 LOCAL SPACE PROOF: available=26484629504 min=1 deniedMinimum=9223372036854775807",
+    "2026-12-30T10:34:20.9983309Z MNT-06 PASS: actual local free-space threshold and independent soft cap; no cache writes.",
+    "2026-12-30T10:34:21.0484838Z MNT-06 : PASS : Exit code 0"
+  ],
+  "scope": "Actual Windows local volume measurement through accepted read-only preflight, positive and negative threshold fixtures. No storage reservation, eviction/deletion, WinFsp or Google Drive runtime."
+}

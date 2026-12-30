@@ -1,0 +1,31 @@
+{
+  "id": "MNT-05",
+  "issue": 110,
+  "pull_request": 305,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/MNT-05.Tests.ps1",
+  "expected": "Actual NTFS sparse logical 8 MiB fixture with physical allocated bytes smaller; production preflight only queries Windows filesystem capabilities and reuses accepted local cache guard; deny FAT/exFAT, missing sparse flag, timeout, out-of-scope path.",
+  "actual": "2026-12-30T10:34:20.0899274Z MNT-05 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "tested_head": "fa6b61c124cc25df1d00bff1d314da01105737f5",
+  "task_commits": [
+    "afa64b3f5dcc7db06178f43b629124c12de6d6f3"
+  ],
+  "tested_blob_shas": {
+    "scripts/components/mnt/MNT-05.ps1": "f2a9c2454a8141b0b18baef6014fa0f87953a1a2",
+    "tests/unit/MNT-05.Tests.ps1": "63aa4a08e6047c5a0ca1616c5f70625df1b518ae"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52731815371",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52731815371/job/163202970993",
+  "artifact": {
+    "id": 18232277566,
+    "digest": "sha256:2b4257694289fbe694d72627ccfe1fe1df03c88c5954570d0f778fc5fcab469e",
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52731815371/artifacts/18232277566"
+  },
+  "observed": [
+    "2026-12-30T10:34:19.7747967Z MNT-05 NTFS SPARSE PROOF: logical=8388608 allocated=65536",
+    "2026-12-30T10:34:20.0122055Z MNT-05 PASS: actual NTFS sparse fixture and incompatible/blocked cases.",
+    "2026-12-30T10:34:20.0899274Z MNT-05 : PASS : Exit code 0"
+  ],
+  "scope": "Actual Windows NTFS disposable sparse fixture, capability and rejection cases. Did not format volumes, test real FAT/exFAT partitions, write user cache or mount Google Drive."
+}

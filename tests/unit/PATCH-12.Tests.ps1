@@ -72,12 +72,19 @@ Assert-Patch12 ((Test-AllowedChangedPaths -Diff $fixtureDiff -Manifest $badManif
 Expect-Patch12Refusal { ConvertTo-Patch12ExactLocalRoot -Root ('C:\fixture'+$nul) }
 $rootHash='4c2a9d9707691d6466e056f580c24e5eb200105c3e568743ff20973ebffd713f'
 $fixtureCopy=[pscustomobject]@{Files=2850;Directories=562;Bytes=41878722;ReferenceContentHash=$rootHash;SourceBeforeContentHash=$rootHash;SourceBeforeMetadataHash=('c'*64)}
-$fixtureScope=[pscustomobject]@{Id='SRC-13';Status='PASS';Stage='complete';Profile=$allowed.Profile;Version=$allowed.Version;Commit=$allowed.SourceCommit;AuthenticatedDigest=$allowed.AuthenticatedDigest
+$fixtureScope=[pscustomobject]@{Id='SRC-13';Status='PASS';Stage='complete';Reason=$null;Profile=$allowed.Profile;Version=$allowed.Version;Commit=$allowed.SourceCommit;AuthenticatedDigest=$allowed.AuthenticatedDigest
     OriginalUnchanged=$true;ChangesTruncated=$false;Files=$fixtureCopy.Files;Directories=$fixtureCopy.Directories;Bytes=$fixtureCopy.Bytes;ReferenceContentHash=$rootHash
     SourceBeforeContentHash=$rootHash;SourceAfterContentHash=$rootHash;SourceBeforeMetadataHash=$fixtureCopy.SourceBeforeMetadataHash;SourceAfterMetadataHash=$fixtureCopy.SourceBeforeMetadataHash
     WorkContentHash=$allowed.WorkContentHash;WorkMetadataHash=$allowed.WorkMetadataHash;WorkAdded=0;WorkRemoved=0;WorkTypeChanged=0;WorkContentChanged=2;WorkMetadataOnly=2
     Changes=@([pscustomobject]@{Path='backend/all';Kind='metadata'},[pscustomobject]@{Path='backend/all/all.go';Kind='content'},[pscustomobject]@{Path='cmd/all';Kind='metadata'},[pscustomobject]@{Path='cmd/all/all.go';Kind='content'})}
 Assert-Patch12Scope -Scope $fixtureScope -Copy $fixtureCopy -Allowed $allowed
+$fixtureDiagnostics=Get-Patch12ScopeDiagnostic -Scope $fixtureScope -Copy $fixtureCopy -Allowed $allowed -HelperBudget 10 -ElapsedMs 1
+Assert-Patch12 ($fixtureDiagnostics.Status -ceq 'PASS' -and $fixtureDiagnostics.ReasonCode -ceq 'NONE' -and $fixtureDiagnostics.ContentPathListMatch -and $fixtureDiagnostics.MetadataPathListMatch -and $fixtureDiagnostics.WorkContentMatch -and $fixtureDiagnostics.WorkMetadataMatch -and $fixtureDiagnostics.SourceCountsMatch) 'bounded safe scope diagnostics exact fixture'
+$budgetTimer=[Diagnostics.Stopwatch]::StartNew()
+Start-Sleep -Milliseconds 10
+Expect-Patch12Refusal { Get-Patch08Budget -Timer $budgetTimer -Total 40 -Max 45 -Min 10 -Reserve 20 -Divisor 2 }
+$boundedBudget=Get-Patch08Budget -Timer $budgetTimer -Total 55 -Max 45 -Min 10 -Reserve 20 -Divisor 2
+Assert-Patch12 ($boundedBudget -ge 10 -and $boundedBudget -le 17) 'nonzero preflight needs a feasible total helper budget'
 foreach ($kind in @('content','metadata')) {
     $badScope=Copy-Patch12Fixture -Record $fixtureScope
     $at=if ($kind -ceq 'content') {1} else {0}
@@ -205,10 +212,16 @@ if ($Live -or $batchLive) {
         $before=@(foreach ($registryPath in $paths) {Get-Sha256 -Path $registryPath})
         $common=@{WorkspaceRoot=$workspace;Manifest=$core;VerifiedCopy=$copied;Diff=$diff;AllowedEvidence=$allowedActual;LabRoot=$lab;ProtectedRoots=@($protected)}
         $remaining=[int][Math]::Floor(108-$timer.Elapsed.TotalSeconds)
-        if ($remaining -lt 40) { throw 'ACTUAL PATCH-12 BLOCKED: insufficient acceptance deadline for both signed scope gates.' }
-        $proofBudget=[int][Math]::Min(90,[Math]::Max(40,$remaining-25))
+        if ($remaining -lt 45) { throw 'ACTUAL PATCH-12 BLOCKED: insufficient acceptance deadline for fresh signed scope.' }
+        # Each call independently reserves verification time and both helper
+        # legs. A total=40 would make its minimum helper budget impossible
+        # after any elapsed preflight. Use the actual remaining harness time,
+        # then independently recompute the remainder for the tamper gate.
+        $proofBudget=[int][Math]::Min(90,$remaining)
         $actual=Test-CoreSourceUnchanged @common -TimeoutSeconds $proofBudget -VerificationTimeoutSeconds 10 -HelperTimeoutSeconds 45
         Write-Output ("ACTUAL PATCH-12 CHECKS: status={0}; stage={1}; protectedCount={2}; elapsedMs={3}" -f $actual.Status,$actual.Stage,$actual.ProtectedCount,$timer.ElapsedMilliseconds)
+        $scopeCheck=[ordered]@{FreshScopeCompleted=$actual.FreshScopeCompleted;HelperBudgetSeconds=$actual.ScopeHelperBudgetSeconds;Budget=$actual.ScopeBudgetInfo;Scope=$actual.ScopeDiagnostic;UnauthorizedProtectedChanges=$actual.UnauthorizedProtectedChanges}
+        Write-Output ('ACTUAL PATCH-12 SCOPE CHECKS: '+(ConvertTo-Json -InputObject $scopeCheck -Depth 8 -Compress))
         Assert-Patch12 ($actual.Status -ceq 'PASS' -and $actual.Valid -and $actual.Stage -ceq 'complete' -and $actual.SourceScopeRechecked -and $actual.FreshScopeCompleted -and $actual.UnauthorizedProtectedChanges.Count -eq 0 -and
             $actual.OriginalUnchanged -and $actual.CoreSourceUnchanged -and $actual.OnlyImportBlocksChanged -and $actual.ProtectedCount -eq 11 -and $actual.RegistryChecks.Count -eq 2 -and
             $actual.SourceCommit -ceq $locked['commit'] -and $actual.AuthenticatedDigest -ceq $locked['sha256'] -and $actual.OriginalContentHash -ceq $copied.SourceBeforeContentHash -and
@@ -230,8 +243,10 @@ if ($Live -or $batchLive) {
             [IO.File]::AppendAllText($workFile,([string][char]10+'// PATCH-12 deliberate local tamper fixture'+[char]10),[Text.UTF8Encoding]::new($false,$true))
         }
         $remaining=[int][Math]::Floor(110-$timer.Elapsed.TotalSeconds)
-        if ($remaining -lt 40) { throw 'ACTUAL PATCH-12 BLOCKED: insufficient deadline to prove tamper refusal.' }
+        if ($remaining -lt 45) { throw 'ACTUAL PATCH-12 BLOCKED: insufficient deadline to prove tamper refusal.' }
         $blocked=Test-CoreSourceUnchanged @common -TimeoutSeconds ([Math]::Min(90,$remaining)) -VerificationTimeoutSeconds 10 -HelperTimeoutSeconds 30
+        $tamperCheck=[ordered]@{FreshScopeCompleted=$blocked.FreshScopeCompleted;HelperBudgetSeconds=$blocked.ScopeHelperBudgetSeconds;Budget=$blocked.ScopeBudgetInfo;Scope=$blocked.ScopeDiagnostic;UnauthorizedProtectedChanges=$blocked.UnauthorizedProtectedChanges}
+        Write-Output ('ACTUAL PATCH-12 TAMPER CHECKS: '+(ConvertTo-Json -InputObject $tamperCheck -Depth 8 -Compress))
         Assert-Patch12 ($blocked.Status -ceq 'BLOCKED' -and -not $blocked.Valid -and $blocked.Stage -ceq 'signed-scope' -and $blocked.FreshScopeCompleted -and -not $blocked.CoreSourceUnchanged -and $blocked.ProtectedChecks.Count -eq 0 -and
             $blocked.UnauthorizedProtectedChanges.Count -eq $tamperedPaths.Count -and @($tamperedPaths | Where-Object {$blocked.UnauthorizedProtectedChanges -cnotcontains $_}).Count -eq 0) 'actual extra VFS/Drive/OAuth work content changes refused by fresh scope'
         foreach ($relative in $tamperedPaths) {

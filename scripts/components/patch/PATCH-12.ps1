@@ -172,6 +172,58 @@ function Assert-Patch12Scope {
         -not (Test-Patch11ExactString -Actual $Scope.WorkContentHash -Expected $Allowed.WorkContentHash) -or
         -not (Test-Patch11ExactString -Actual $Scope.WorkMetadataHash -Expected $Allowed.WorkMetadataHash)) { throw 'Fresh signed scope differs from authenticated copy or allowed diff.' }
 }
+function Get-Patch12ScopeDiagnostic {
+    # Safe bounded diagnostics only. Never include arbitrary path, source
+    # text, digest bytes, exception text or remote response bodies.
+    param([object]$Scope,[object]$Copy,[object]$Allowed,[int]$HelperBudget,[long]$ElapsedMs)
+    $scopeStatus='UNKNOWN';$scopeStage='unknown';$reasonCode='UNKNOWN'
+    foreach ($candidate in @('PASS','BLOCKED','FAIL')) { if (Test-Patch11ExactString -Actual $Scope.Status -Expected $candidate) {$scopeStatus=$candidate} }
+    foreach ($candidate in @('isolation','lock','paths','baseline','proof','reference','compare','complete')) { if (Test-Patch11ExactString -Actual $Scope.Stage -Expected $candidate) {$scopeStage=$candidate} }
+    if ($null -eq $Scope.Reason) {$reasonCode='NONE'}
+    elseif (Test-Patch11ExactString -Actual $Scope.Reason -Expected 'Original source content or baseline metadata changed; do not build.') {$reasonCode='ORIGINAL_CHANGED'}
+    elseif (Test-Patch11ExactString -Actual $Scope.Reason -Expected 'Source comparison refused; see Stage. Do not build without successful verification.') {$reasonCode='COMPARISON_REFUSED'}
+    elseif (Test-Patch11ExactString -Actual $Scope.Reason -Expected 'Owned verification stage cleanup could not be safely confirmed.') {$reasonCode='CLEANUP_REFUSED'}
+    $counts=[ordered]@{}
+    foreach ($fieldName in @('Files','Directories','Bytes','WorkAdded','WorkRemoved','WorkContentChanged','WorkTypeChanged','WorkMetadataOnly')) {
+        $value=$Scope.$fieldName
+        $counts[$fieldName]=if (($value -is [int] -or $value -is [long]) -and $value -ge 0 -and $value -le 512MB) {[long]$value} else {$null}
+    }
+    $contentPaths=[Collections.Generic.List[string]]::new();$metadataPaths=[Collections.Generic.List[string]]::new()
+    $shapeValid=$Scope.Changes -is [array] -and $Scope.Changes.Count -le 512
+    $fieldNamesValid=$shapeValid
+    if ($shapeValid) {
+        foreach ($change in $Scope.Changes) {
+            try { Assert-Patch11ReceiptFields -Record $change -Required @('Path','Kind') }
+            catch {$fieldNamesValid=$false;continue}
+            if ($change.Path -isnot [string]) {$fieldNamesValid=$false;continue}
+            if (Test-Patch11ExactString -Actual $change.Kind -Expected 'content') {$contentPaths.Add($change.Path)}
+            elseif (Test-Patch11ExactString -Actual $change.Kind -Expected 'metadata') {$metadataPaths.Add($change.Path)}
+        }
+    }
+    return [pscustomobject][ordered]@{
+        Status=$scopeStatus;Stage=$scopeStage;ReasonCode=$reasonCode;HelperBudgetSeconds=$HelperBudget;ElapsedMs=$ElapsedMs
+        OriginalUnchanged=($Scope.OriginalUnchanged -is [bool] -and $Scope.OriginalUnchanged)
+        ChangesTruncated=($Scope.ChangesTruncated -is [bool] -and $Scope.ChangesTruncated)
+        ChangesArray=$shapeValid;ChangeFieldsValid=$fieldNamesValid;ChangesCount=if ($shapeValid) {$Scope.Changes.Count} else {$null}
+        Counts=$counts;IdMatch=(Test-Patch11ExactString -Actual $Scope.Id -Expected 'SRC-13')
+        ProfileMatch=(Test-Patch11ExactString -Actual $Scope.Profile -Expected $Allowed.Profile)
+        VersionMatch=(Test-Patch11ExactString -Actual $Scope.Version -Expected $Allowed.Version)
+        CommitMatch=(Test-Patch11ExactString -Actual $Scope.Commit -Expected $Allowed.SourceCommit)
+        AuthenticatedDigestMatch=(Test-Patch11ExactString -Actual $Scope.AuthenticatedDigest -Expected $Allowed.AuthenticatedDigest)
+        SourceCountsMatch=($Scope.Files -eq $Copy.Files -and $Scope.Directories -eq $Copy.Directories -and $Scope.Bytes -eq $Copy.Bytes)
+        ReviewedReferenceMatch=(Test-Patch11ExactString -Actual $Scope.ReferenceContentHash -Expected '4c2a9d9707691d6466e056f580c24e5eb200105c3e568743ff20973ebffd713f')
+        ReferenceCopyMatch=(Test-Patch11ExactString -Actual $Scope.ReferenceContentHash -Expected $Copy.ReferenceContentHash)
+        OriginalBeforeContentMatch=(Test-Patch11ExactString -Actual $Scope.SourceBeforeContentHash -Expected $Copy.SourceBeforeContentHash)
+        OriginalAfterContentMatch=(Test-Patch11ExactString -Actual $Scope.SourceAfterContentHash -Expected $Scope.SourceBeforeContentHash)
+        OriginalBeforeMetadataMatch=(Test-Patch11ExactString -Actual $Scope.SourceBeforeMetadataHash -Expected $Copy.SourceBeforeMetadataHash)
+        OriginalAfterMetadataMatch=(Test-Patch11ExactString -Actual $Scope.SourceAfterMetadataHash -Expected $Scope.SourceBeforeMetadataHash)
+        WorkContentMatch=(Test-Patch11ExactString -Actual $Scope.WorkContentHash -Expected $Allowed.WorkContentHash)
+        WorkMetadataMatch=(Test-Patch11ExactString -Actual $Scope.WorkMetadataHash -Expected $Allowed.WorkMetadataHash)
+        ContentPathListMatch=(Test-Patch12ExactArray -Actual $contentPaths.ToArray() -Expected @('backend/all/all.go','cmd/all/all.go'))
+        MetadataPathListMatch=(Test-Patch12ExactArray -Actual $metadataPaths.ToArray() -Expected $Allowed.MetadataOnlyPaths)
+        GateFailure='NONE'
+    }
+}
 function Test-CoreSourceUnchanged {
     <#
     .SYNOPSIS
@@ -198,7 +250,7 @@ function Test-CoreSourceUnchanged {
     )
     $r=[ordered]@{Id='PATCH-12';Status='BLOCKED';Stage='input';Valid=$false;Profile=$null;Version=$null;SourceCommit=$null;AuthenticatedDigest=$null
         DiffSha256=$null;ChangedPaths=@();ChangedCount=0;MetadataOnlyPaths=@();OriginalUnchanged=$false;CoreSourceUnchanged=$false;OnlyImportBlocksChanged=$false
-        SourceScopeRechecked=$false;FreshScopeCompleted=$false;UnauthorizedProtectedChanges=@();ReferenceContentHash=$null;OriginalContentHash=$null;OriginalMetadataHash=$null;WorkContentHash=$null;WorkMetadataHash=$null
+        SourceScopeRechecked=$false;FreshScopeCompleted=$false;UnauthorizedProtectedChanges=@();ScopeDiagnostic=$null;ScopeHelperBudgetSeconds=$null;ScopeBudgetInfo=$null;ReferenceContentHash=$null;OriginalContentHash=$null;OriginalMetadataHash=$null;WorkContentHash=$null;WorkMetadataHash=$null
         SourceFiles=$null;SourceDirectories=$null;SourceBytes=$null;ProtectedChecks=@();ProtectedCount=0;RegistryChecks=@()
         NoPatch=$true;NoBuild=$true;FormatterRerun=$false;RuntimeVerified=$false;DoNotBuild=$true;Reason=$null}
     $timer=[Diagnostics.Stopwatch]::StartNew()
@@ -234,8 +286,13 @@ function Test-CoreSourceUnchanged {
         if (-not (Test-Patch11ExactString -Actual $selectedOriginal -Expected $original) -or -not (Test-Patch11ExactString -Actual $selectedWork -Expected $work) -or -not (Test-PathWithinWorkspace -Path $original -WorkspaceRoot $workspace) -or
             -not (Test-PathWithinWorkspace -Path $work -WorkspaceRoot $workspace)) { throw 'Unsafe approved original or work root.' }
         $r.Stage='signed-scope'
+        $r.ScopeBudgetInfo=[pscustomobject]@{Computed=$false;TotalSeconds=$TimeoutSeconds;ElapsedBeforeMs=$timer.ElapsedMilliseconds;VerificationSeconds=$VerificationTimeoutSeconds
+            HelperMinSeconds=10;HelperMaxSeconds=$HelperTimeoutSeconds;ReserveSeconds=($VerificationTimeoutSeconds+10);Divisor=2}
         $budget=Get-Patch08Budget -Timer $timer -Total $TimeoutSeconds -Max $HelperTimeoutSeconds -Min 10 -Reserve ($VerificationTimeoutSeconds+10) -Divisor 2
+        $r.ScopeBudgetInfo.Computed=$true;$r.ScopeHelperBudgetSeconds=$budget
+        $scopeTimer=[Diagnostics.Stopwatch]::StartNew()
         $scope=Test-OriginalSourceUnchanged -WorkspaceRoot $workspace -ProfileName $r.Profile -LabRoot $LabRoot -ProtectedRoots $ProtectedRoots -CopyEvidence $VerifiedCopy -IncludeRelativeChanges -VerificationTimeoutSeconds $VerificationTimeoutSeconds -HelperTimeoutSeconds $budget
+        $r.ScopeDiagnostic=Get-Patch12ScopeDiagnostic -Scope $scope -Copy $VerifiedCopy -Allowed $allowed -HelperBudget $budget -ElapsedMs $scopeTimer.ElapsedMilliseconds
         # Distinguish actual authenticated tamper observation from a generic
         # deadline/provider/unsafe-input refusal. Only safe reviewed relative
         # names may be reported on failure; never echo arbitrary diff paths.
@@ -253,7 +310,28 @@ function Test-CoreSourceUnchanged {
                 (Test-Patch11ExactString -Actual $_.Kind -Expected 'content') -and $_.Path -is [string] -and $pinNames.Contains($_.Path)
             } | ForEach-Object {$_.Path})
         }
-        Assert-Patch12Scope -Scope $scope -Copy $VerifiedCopy -Allowed $allowed
+        try { Assert-Patch12Scope -Scope $scope -Copy $VerifiedCopy -Allowed $allowed }
+        catch {
+            # Map only reviewed literal messages to controlled diagnostic
+            # categories; never expose an arbitrary exception/path.
+            $code='OTHER'
+            foreach ($pair in @(
+                @{Message='Missing or ambiguous diff receipt.';Code='RECEIPT_FIELDS'},
+                @{Message='Malformed receipt field name.';Code='RECEIPT_FIELDS'},
+                @{Message='Missing, duplicate or case-ambiguous diff receipt field.';Code='RECEIPT_FIELDS'},
+                @{Message='Exact bounded fresh scope change list required.';Code='CHANGE_LIST'},
+                @{Message='Malformed actual scope path.';Code='CHANGE_PATH'},
+                @{Message='Unauthorized scope change path or kind.';Code='CHANGE_PATH'},
+                @{Message='Fresh scope path list differs from allowed diff.';Code='PATH_LIST'},
+                @{Message='Work tree or immutable source diff exceeds patch scope.';Code='PATCH08_SCOPE'},
+                @{Message='Unexpected work tree diff or metadata change.';Code='PATCH08_SCOPE'},
+                @{Message='Incomplete or inconsistent work tree diff.';Code='PATCH08_SCOPE'},
+                @{Message='Malformed actual scope digest.';Code='DIGEST'},
+                @{Message='Fresh signed scope differs from authenticated copy or allowed diff.';Code='SCOPE_BINDING'}
+            )) { if (Test-Patch11ExactString -Actual $_.Exception.Message -Expected $pair.Message) {$code=$pair.Code;break} }
+            $r.ScopeDiagnostic.GateFailure=$code
+            throw
+        }
 
         $r.Stage='registries'
         $registryResults=[Collections.Generic.List[object]]::new()

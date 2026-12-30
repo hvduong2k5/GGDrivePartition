@@ -24,7 +24,7 @@ function Assert-Offsets($result, $file) {
     }
 }
 $before = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash
-$r = Read-RegistryImports $source
+$r = Read-RegistryImports $source -Verbose
 Assert-Offsets $r $source
 if ($r.Package -cne (Read-GoPackageDeclaration $source) -or $r.ImportDeclCount -ne 1 -or
     $r.OtherDeclCount -ne 0 -or $r.Imports.Count -ne 78 -or @($r.Imports | Where-Object Alias -cne '_').Count -ne 0) {
@@ -53,7 +53,7 @@ import rawAlias {{BT}}example.org/five{{BT}}
 func x() {}
 '@
     [IO.File]::WriteAllText($fixture,($code.Replace('{{BT}}',[string][char]96) -replace '\r?\n',"\r\n"),[Text.UTF8Encoding]::new($false))
-    $r = Read-RegistryImports $fixture
+    $r = Read-RegistryImports $fixture -Verbose
     Assert-Offsets $r $fixture
     if (($r.Imports.Alias -join ',') -cne '_,dotAlias,.,,rawAlias' -or
         ($r.Imports.Path -join ',') -cne 'example.org/one,example.org/two,example.org/three,example.org/four,example.org/five' -or

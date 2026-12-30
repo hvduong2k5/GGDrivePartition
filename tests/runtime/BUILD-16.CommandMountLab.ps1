@@ -141,7 +141,7 @@ try{
     . (Join-Path $repo 'tests/runtime/BUILD-16.Transport.ps1')
     . (Join-Path $repo 'scripts/env.ps1')
     . (Join-Path $repo 'scripts/build.ps1')
-    . (Join-Path $repo 'scripts/mnt.ps1')
+    . (Join-Path $repo 'scripts/mount.ps1')
     if(-not (Test-Build16ApprovedLab)){throw 'Approved lab scope unavailable.'}
     # Refuse before MSI or executable if any actual accepted #94 pin absent.
     foreach($name in @('stock','core','plus')){$null=Get-Build16AcceptedVersionRow -Profile $name}

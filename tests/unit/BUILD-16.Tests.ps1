@@ -7,7 +7,7 @@ if(-not $IsWindows){throw 'BUILD-16 Windows fixture required.'}
 $repo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
 . (Join-Path $repo 'scripts/env.ps1')
 . (Join-Path $repo 'scripts/build.ps1')
-. (Join-Path $repo 'scripts/mnt.ps1')
+. (Join-Path $repo 'scripts/mount.ps1')
 if(-not (Get-Command Test-RegisteredCommands -CommandType Function -ErrorAction SilentlyContinue)){throw 'BUILD-16 build facade unavailable.'}
 function Expect-Build16Refused([scriptblock]$Action){
     $refused=$false;try{$null=& $Action}catch{$refused=$true};if(-not $refused){throw 'Unsafe or malformed fixture accepted.'}

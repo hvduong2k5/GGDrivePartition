@@ -23,7 +23,7 @@ if(Test-Path Env:GGDP_ARTIFACT_READ_TOKEN){throw 'Credential environment refused
 $repo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
 . (Join-Path $repo 'scripts/env.ps1')
 . (Join-Path $repo 'scripts/build.ps1')
-. (Join-Path $repo 'scripts/mnt.ps1')
+. (Join-Path $repo 'scripts/mount.ps1')
 $workspace=Resolve-Build08Scope -WorkspaceRoot $WorkspaceRoot -LabRoot $LabRoot -ProtectedRoots @($ProtectedRoot)
 $target=Resolve-Build08Path -Path $ArtifactPath -WorkspaceRoot $workspace
 $pin=Get-Build08AcceptedArtifact -Profile $target.Profile

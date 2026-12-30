@@ -1,0 +1,30 @@
+{
+  "id": "COM-14",
+  "issue": 44,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/COM-14.Tests.ps1",
+  "expected": "All assertions pass; process exits 0.",
+  "actual": "GitHub Actions Windows unit job: COM-14 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "pull_request": 287,
+  "source_head": "03c2d2741dc4a76c0e3aef0e902bf87bc3a5036f",
+  "tested_blob_shas": {
+    "scripts/components/com/COM-14.ps1": "8eb55b7afee0d7f5e159df92530b8b36ba0363f0",
+    "tests/unit/COM-14.Tests.ps1": "dbbc9cc83268431b6ada2b5155aa43966ef588ab",
+    "scripts/components/com/COM-13.ps1": "011323ba9614191ed7ee1e9ada03627d785e7ea7"
+  },
+  "job": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52720234592/job/163163879856",
+  "artifact": {
+    "id": 18228660132,
+    "name": "windows-unit-evidence-52720234592-1",
+    "digest": "sha256:cb8e30cd336e92b047ee5b92c6fae74d8a3492558c866416bcff6149e543da86"
+  },
+  "timestamp_utc": "2026-12-30T09:21:56.4126908Z",
+  "cases": [
+    "owned generated directory removed; WhatIf preserves it",
+    "owned generated file and marker removed",
+    "missing/invalid ownership marker, cache and roots refused",
+    "nested reparse-point refusal occurs before payload deletion"
+  ],
+  "scope": "Disposable private fixture only, includes actual NTFS junction. Never touched real cache, user files, or mounted Drive. Requires workspace exclusively controlled by caller; preflight is not a race-free authorization boundary against hostile concurrent writers."
+}

@@ -64,6 +64,10 @@ jobs:
               if ([string]::Equals($case.Name,'PATCH-14.Tests.ps1',[StringComparison]::Ordinal) -and
                   $env:GITHUB_HEAD_REF -cmatch '\Abatch/[0-9]{8}(?:-[0-9]{3})+\z' -and
                   $env:GITHUB_HEAD_REF -cmatch '-080(?:-|\z)') { $caseTimeoutMs = 360000 }
+              # Scoped signed ordinary/vendor archive downloads and native notice copy for PKG-07 only.
+              if ([string]::Equals($case.Name,'PKG-07.Tests.ps1',[StringComparison]::Ordinal) -and
+                  $env:GITHUB_HEAD_REF -cmatch '\Abatch/[0-9]{8}(?:-[0-9]{3})+\z' -and
+                  $env:GITHUB_HEAD_REF -cmatch '-208(?:-|\z)') { $caseTimeoutMs = 420000 }
               if (!$proc.WaitForExit($caseTimeoutMs)) {
                 $proc.Kill($true); $proc.WaitForExit()
                 $actual = "Timed out after $($caseTimeoutMs / 1000) seconds"

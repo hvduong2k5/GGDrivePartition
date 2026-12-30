@@ -1,0 +1,35 @@
+{
+  "id": "MNT-08",
+  "issue": 112,
+  "status": "PASS",
+  "tested_head": "442dd2280364d9c485f064adfe3f5d184348de9c",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/MNT-08.Tests.ps1",
+  "expected": "Read only ACL metadata of exact selected isolated config path; allowed current account/SYSTEM only; broad access/parent replacement/denied/unsafe routes refused with no content or ACL write by checker.",
+  "actual": "Actual Windows NTFS synthetic fixture: current account+SYSTEM file access and parent/workspace checks PASS; explicit and inherited broad access, current account read deny, broad directory/workspace modification, hardlink, outside/missing/case/cache overlap refused. Checker preserves fixture ACL/bytes, no real config or ACL modification, no executable/remote. Encryption UnknownNotInspected, not a claim encrypted; elevated admin access not absolute.",
+  "tested_blob_shas": {
+    "scripts/components/mnt/MNT-08.ps1": "084eed60f002f5d260fb9c90f0d259eb1a19b75b",
+    "tests/unit/MNT-08.Tests.ps1": "58e39033087f35fa0cbbe01bed2fa4828e990f43",
+    "docs/MNT-08-config-acl.md": "77b9866f72ec39bdcc688796f42bb09c3bb3846c"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52846187927",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52846187927/job/163592008521",
+  "artifact_id": 18280782334,
+  "artifact_digest": "sha256:e750e3dce3faff48e6aff17cf7b7b4ec2cc272e29e4852b758703b898dedaa83",
+  "actualVerifiedMetadata": {
+    "OwnerOnlySystemAllowed": true,
+    "ParentAndWorkspaceChecked": true,
+    "BroadExplicitDenied": true,
+    "BroadInheritedDenied": true,
+    "CurrentReadDenyRefused": true,
+    "BroadParentWriteRefused": true,
+    "BroadWorkspaceWriteRefused": true,
+    "HardlinkRefusedBeforeAcl": true,
+    "OutsideMissingCaseCacheOverlapRefused": true,
+    "FixtureAclAndBytesPreservedByChecker": true,
+    "EncryptionStatus": "UnknownNotInspected",
+    "RealConfigRead": false,
+    "RealAclModified": false,
+    "NoExecutableRun": true,
+    "NoRemote": true
+  }
+}

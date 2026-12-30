@@ -30,7 +30,12 @@ function Read-RegistryImports {
         $err = $p.StandardError.ReadToEndAsync()
         if (-not $p.WaitForExit($TimeoutSeconds*1000)) { throw 'Go parser timed out.' }
         if (-not [Threading.Tasks.Task]::WaitAll([Threading.Tasks.Task[]]@($out,$err),5000)) { throw 'Go parser streams timed out.' }
-        if ($p.ExitCode -ne 0) { throw "Go parser failed (exit $($p.ExitCode))." }
+        if ($p.ExitCode -ne 0) {
+            # Diagnostic text is opt-in via -Verbose; only used on public/fixture files in tests.
+            $detail = $err.Result.Replace($item.FullName,'<source>').Replace($script:Patch04GoHelper,'<helper>')
+            Write-Verbose ($detail.Substring(0,[Math]::Min(2000,$detail.Length)))
+            throw "Go parser failed (exit $($p.ExitCode))."
+        }
         return (ConvertFrom-Json -InputObject ($out.Result) -ErrorAction Stop)
     } finally {
         try { if (-not $p.HasExited) { $p.Kill($true) } } catch { }

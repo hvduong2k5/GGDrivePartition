@@ -1,0 +1,19 @@
+{
+  "id": "COM-01",
+  "issue": 31,
+  "status": "PASS",
+  "scope": "Formatted INFO records only; arbitrary unlabelled secret text must never be supplied.",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/COM-01.Tests.ps1",
+  "expected": "Every assertion in the reviewed issue-specific test must succeed; exit code 0.",
+  "actual": "2026-12-30T09:11:25.6782513Z COM-01 : PASS : Exit code 0",
+  "checks": "Single Unicode record, ISO UTC timestamp, control sanitization, named credential fields redacted, empty input rejected.",
+  "runner": "GitHub-hosted windows-latest, pwsh",
+  "verified_head": "67876833adfcb62eac41904a2f19c483917c50f4",
+  "source_blobs": {
+    "scripts/components/com/COM-01.ps1": "7e7ffd38b9fd324810e4dbdeea39f348f32c0d46",
+    "tests/unit/COM-01.Tests.ps1": "142a40b9a461da27942d4ad6450641ca811b38f8"
+  },
+  "evidence": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52718549405/job/163158237462",
+  "artifact": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52718549405/artifacts/18227530965",
+  "artifact_digest": "sha256:0d3c08a295e4a3812ff5685d892326c9a3fd7ab8d36f4df680c8f10322622762"
+}

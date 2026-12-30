@@ -19,7 +19,7 @@ on:
         description: 'Exact ready reviewed artifact check(s)'
         required: true
         type: choice
-        options: ['088', '089', '090', '092', '089-090-092', '093']
+        options: ['088', '089', '090', '092', '089-090-092', '093', '099-174-210', '194']
         default: '088'
 permissions:
   contents: read
@@ -48,7 +48,7 @@ jobs:
               $env:GITHUB_REF -cne 'refs/heads/main' -or $env:GITHUB_REPOSITORY -cne 'hvduong2k5/GGDrivePartition' -or
               $env:GGDP_ARTIFACT_BRANCH -cnotmatch '\Abatch/[0-9]{8}(?:-[0-9]{3})+\z' -or
               $env:GGDP_ARTIFACT_SHA -cnotmatch '\A[0-9a-f]{40}\z' -or
-              $env:GGDP_ARTIFACT_TASK -cnotin @('088','089','090','092','089-090-092','093')) { throw 'Unapproved target.' }
+              $env:GGDP_ARTIFACT_TASK -cnotin @('088','089','090','092','089-090-092','093','099-174-210','194')) { throw 'Unapproved target.' }
           foreach ($task in ($env:GGDP_ARTIFACT_TASK -split '-')) {
             if ($env:GGDP_ARTIFACT_BRANCH -cnotmatch ('-'+$task+'(?:-|\z)')) { throw 'Task not included in reviewed branch.' }
           }

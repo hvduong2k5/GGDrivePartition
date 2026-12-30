@@ -7,7 +7,7 @@ function Test-Build08ApprovedArtifactLab {
     if (-not $IsWindows -or $env:GITHUB_ACTIONS -cne 'true' -or $env:GGDP_RUNNER_ENVIRONMENT -cne 'github-hosted' -or
         $env:GITHUB_EVENT_NAME -cne 'workflow_dispatch' -or $env:GITHUB_REPOSITORY -cne 'hvduong2k5/GGDrivePartition' -or
         $env:GITHUB_REF -cne 'refs/heads/main' -or $env:GGDP_ARTIFACT_APPROVED -cne 'true' -or
-        $env:GGDP_ARTIFACT_TASK -cnotin @('088','089','090','092','089-090-092') -or
+        $env:GGDP_ARTIFACT_TASK -cnotin @('088','089','090','092','089-090-092','093') -or
         $env:GGDP_ARTIFACT_BRANCH -cnotmatch '\Abatch/[0-9]{8}(?:-[0-9]{3})+\z' -or
         $env:GGDP_ARTIFACT_SHA -cnotmatch '\A[0-9a-f]{40}\z' -or
         $env:GITHUB_RUN_ID -cnotmatch '\A[1-9][0-9]*\z') { return $false }
@@ -170,6 +170,7 @@ try {
             '089' { & (Join-Path $repo 'tests/unit/BUILD-09.Tests.ps1') -Live -ArtifactWorkspaceRoot $workspace -LabRoot $lab -ProtectedRoots @($protected) }
             '090' { & (Join-Path $repo 'tests/unit/BUILD-10.Tests.ps1') -Live -ArtifactWorkspaceRoot $workspace -LabRoot $lab -ProtectedRoots @($protected) }
             '092' { & (Join-Path $repo 'tests/unit/BUILD-12.Tests.ps1') -Live -ArtifactWorkspaceRoot $workspace -LabRoot $lab -ProtectedRoots @($protected) }
+            '093' { & (Join-Path $repo 'tests/unit/BUILD-13.Tests.ps1') -Live -ArtifactWorkspaceRoot $workspace -LabRoot $lab -ProtectedRoots @($protected) }
             default { throw 'Unexpected downstream test.' }
         }
     }

@@ -1,0 +1,28 @@
+{
+  "id": "MNT-04",
+  "issue": 108,
+  "pull_request": 300,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/MNT-04.Tests.ps1",
+  "expected": "Only explicit profile-selected cache directory within approved local parent; reject bad/UNC/escaped/mapped or config-overlapping paths, fixture reparse junction and insufficient ACL; no writes.",
+  "actual": "MNT-04 : PASS : Exit code 0",
+  "tested_head": "11067d596b5b2aafc874301820ca1d09aef8da35",
+  "tested_blob_shas": {
+    "scripts/components/mnt/MNT-04.ps1": "6722dcf789c459e953504d4313614f38a3204cbc",
+    "tests/unit/MNT-04.Tests.ps1": "c883b14d9716f88e63b3fc5820db8231095b4fee"
+  },
+  "runner": "Windows GitHub-hosted windows-latest",
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52722678208",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52722678208/job/163172104859",
+  "artifact": {
+    "id": 18227694801,
+    "name": "windows-unit-evidence-52722678208-1",
+    "expired": false,
+    "digest": "sha256:55aa208dc71c83a01ca349579013ae3cbd3eb985fe5f7b477f2e77e052519d24"
+  },
+  "observed": [
+    "2026-12-30T09:37:30.4959689Z MNT-04 PASS: local Windows fixture, scope/overlap/reparse and access denial; no cache writes.",
+    "2026-12-30T09:37:30.5562849Z MNT-04 : PASS : Exit code 0"
+  ],
+  "scope": "Windows local fixed partition and DACL metadata in a temporary fixture. Synthetic denied ACL and mapped-volume checks, actual fixture junction. No cache/config write, live mount, Google Drive or real user path; local path and DACL checks are conservative preflight, not atomic reservation or complete access proof. NTFS format/free space and runtime mount are separate gates."
+}

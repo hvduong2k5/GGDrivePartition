@@ -25,12 +25,61 @@ function Assert-Patch10True {
 
 function Get-Patch10GitBlobIdentity {
     param([byte[]]$Bytes)
-    $header=[Text.Encoding]::ASCII.GetBytes(('blob '+$Bytes.Length.ToString([Globalization.CultureInfo]::InvariantCulture)+[char]0))
-    $digest=[Security.Cryptography.IncrementalHash]::CreateHash([Security.Cryptography.HashAlgorithmName]::SHA1)
-    try {
-        $digest.AppendData($header);$digest.AppendData($Bytes)
-        return [Convert]::ToHexString($digest.GetHashAndReset()).ToLowerInvariant()
-    } finally { $digest.Dispose() }
+    # Assemble Git's ASCII type/length then one explicit zero BYTE, not a
+    # PowerShell character/string conversion. Hash the exact joined bytes.
+    $header=[Text.Encoding]::ASCII.GetBytes(('blob '+$Bytes.Length.ToString([Globalization.CultureInfo]::InvariantCulture)))
+    $joined=[byte[]]::new($header.Length+1+$Bytes.Length)
+    [Buffer]::BlockCopy($header,0,$joined,0,$header.Length)
+    $joined[$header.Length]=[byte]0
+    [Buffer]::BlockCopy($Bytes,0,$joined,$header.Length+1,$Bytes.Length)
+    return [Convert]::ToHexString([Security.Cryptography.SHA1]::HashData($joined)).ToLowerInvariant()
+}
+function ConvertFrom-Patch10PinnedCheckoutBytes {
+    # Exact tracked text only. This byte-oriented normalizer avoids ambiguous
+    # overload resolution/character conversions. Accept only canonical LF
+    # or complete checkout CRLF, preserving every other byte verbatim.
+    param([byte[]]$Bytes,[int]$ExpectedBytes,[int]$Newlines,[string]$ExpectedBlob,[string]$ExpectedSHA256,[string]$Kind)
+    if ($ExpectedBytes -lt 1 -or $ExpectedBytes -gt 64KB -or $Newlines -lt 1 -or $Newlines -gt $ExpectedBytes -or
+        $ExpectedBlob -cnotmatch '\A[0-9a-f]{40}\z' -or $ExpectedSHA256 -cnotmatch '\A[0-9a-f]{64}\z') { throw 'Invalid reviewed formatter file pin.' }
+    $rawBlob=Get-Patch10GitBlobIdentity -Bytes $Bytes
+    $rawSha=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($Bytes)).ToLowerInvariant()
+    $canonicalBlob='not-computed';$canonicalSha='not-computed';$canonicalBytes=-1
+    $candidate=$null
+    $lfCount=0;$crCount=0;$badNewline=$false
+    if ($Bytes.Length -eq $ExpectedBytes -or $Bytes.Length -eq ($ExpectedBytes+$Newlines)) {
+        $isCrlf=$Bytes.Length -eq ($ExpectedBytes+$Newlines)
+        $candidate=[byte[]]::new($ExpectedBytes)
+        $position=0
+        for ($i=0;$i -lt $Bytes.Length;$i++) {
+            $oneByte=$Bytes[$i]
+            if ($oneByte -eq 13) {
+                if (-not $isCrlf -or $i+1 -ge $Bytes.Length -or $Bytes[$i+1] -ne 10) { $badNewline=$true;break }
+                $crCount++
+                continue
+            }
+            if ($oneByte -eq 10) {
+                if ($isCrlf -and ($i -lt 1 -or $Bytes[$i-1] -ne 13)) { $badNewline=$true;break }
+                $lfCount++
+            }
+            if ($position -ge $candidate.Length) { $badNewline=$true;break }
+            $candidate[$position]=$oneByte;$position++
+        }
+        if (-not $badNewline -and $position -eq $ExpectedBytes -and $lfCount -eq $Newlines -and
+            (($isCrlf -and $crCount -eq $Newlines) -or (-not $isCrlf -and $crCount -eq 0))) {
+            $canonicalBytes=$candidate.Length
+            $canonicalBlob=Get-Patch10GitBlobIdentity -Bytes $candidate
+            $canonicalSha=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($candidate)).ToLowerInvariant()
+            # SHA-256 is the independently computed strong pin for the exact
+            # connector bytes; Git blob must also match, never accept a
+            # synthetic header/alternate text as a fallback.
+            if ($canonicalBlob -ceq $ExpectedBlob -and $canonicalSha -ceq $ExpectedSHA256) {
+                return ,$candidate
+            }
+        }
+    }
+    # Only approved labels, byte counts, and digests; never paths/content.
+    throw ("Tracked formatter pin mismatch: kind={0}; rawBytes={1}; rawBlob={2}; rawSHA256={3}; canonicalBytes={4}; canonicalBlob={5}; canonicalSHA256={6}; expectedBytes={7}; expectedBlob={8}; expectedSHA256={9}; lf={10}; cr={11}" -f
+        $Kind,$Bytes.Length,$rawBlob,$rawSha,$canonicalBytes,$canonicalBlob,$canonicalSha,$ExpectedBytes,$ExpectedBlob,$ExpectedSHA256,$lfCount,$crCount)
 }
 $script:Patch10RepositoryRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../..'))
 function Read-Patch10PinnedTrackedFile {
@@ -44,30 +93,17 @@ function Read-Patch10PinnedTrackedFile {
         $parent=Resolve-Patch02ExactChild -Parent $root -Name 'reports' -Directory $true
         $parent=Resolve-Patch02ExactChild -Parent $parent -Name 'patch' -Directory $true
         $path=Resolve-Patch02ExactChild -Parent $parent -Name 'PATCH-09.json' -Directory $false
-        $expected='204adc5394b9e0c18916d4e6d30ded539c3f6a'
+        $expected='204adc5394b9e0c18916d4e6d30ded539c3f6a';$expectedSha='495b7f08a4bd07ebbbd40a5fe53836f9f1c716f8637b2d893fe3c8b90a78ef0f';$expectedBytes=9570;$expectedNewlines=188
     } else {
         $parent=Resolve-Patch02ExactChild -Parent $root -Name 'scripts' -Directory $true
         $parent=Resolve-Patch02ExactChild -Parent $parent -Name 'components' -Directory $true
         $parent=Resolve-Patch02ExactChild -Parent $parent -Name 'patch' -Directory $true
         $path=Resolve-Patch02ExactChild -Parent $parent -Name 'PATCH-09.ps1' -Directory $false
-        $expected='10491d5c15bae980153c7f27cffe54143edb0990'
+        $expected='10491d5c15bae980153c7f27cffe54143edb0990';$expectedSha='d31bf3f587bedc3789a02ed039937fd7e490638cff55fa40f1f1bb892166f141';$expectedBytes=27154;$expectedNewlines=353
     }
     $reader=Get-Patch02ReaderType
     $bytes=$reader::ReadBounded($path,65536,5000)
-    # Git blob identity is SHA-1 of the type/length/NUL header plus bytes.
-    # This is the exact reviewed package blob identity, not a replacement for
-    # the independent signed official source SHA-256.
-    $blob=Get-Patch10GitBlobIdentity -Bytes $bytes
-    if ($blob -cne $expected) {
-        # A Windows Git checkout may use CRLF working-tree conversion. Accept
-        # only an entire CRLF text file whose exact canonical LF bytes match
-        # the reviewed Git blob; mixed/isolated CR and all other edits fail.
-        $checkoutText=[Text.UTF8Encoding]::new($false,$true).GetString($bytes)
-        if ($checkoutText -cnotmatch '\r\n' -or $checkoutText -cmatch '(?<!\r)\n|\r(?!\n)') { throw 'Tracked accepted formatter report/source blob changed.' }
-        $canonicalText=$checkoutText.Replace(([string][char]13+[char]10),[string][char]10)
-        $bytes=[Text.UTF8Encoding]::new($false,$true).GetBytes($canonicalText)
-        if ((Get-Patch10GitBlobIdentity -Bytes $bytes) -cne $expected) { throw 'Tracked accepted formatter report/source blob changed.' }
-    }
+    $bytes=ConvertFrom-Patch10PinnedCheckoutBytes -Bytes $bytes -ExpectedBytes $expectedBytes -Newlines $expectedNewlines -ExpectedBlob $expected -ExpectedSHA256 $expectedSha -Kind $Kind
     if ($Kind -ceq 'report') {
         $text=[Text.UTF8Encoding]::new($false,$true).GetString($bytes)
         return ,(ConvertFrom-Json -InputObject $text -AsHashtable -Depth 40 -ErrorAction Stop)

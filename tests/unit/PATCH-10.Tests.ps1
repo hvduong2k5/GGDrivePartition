@@ -39,6 +39,30 @@ function Assert-RoundTrip([object]$Entry,[string]$Before,[string]$After) {
     Assert-Case ((($old -join [char]10)+[char]10) -ceq $Before -and (($new -join [char]10)+[char]10) -ceq $After -and
         $old.Count -eq $Entry.OldLines -and $new.Count -eq $Entry.NewLines -and $deleted -eq $Entry.RemovedLines -and $added -eq $Entry.AddedLines) 'hunk reconstructs both complete exact file contents'
 }
+# Git blob identity and checkout byte conversion fixtures: pin both
+# algorithms against independently known ASCII "abc" and two line text.
+$abc=[Text.Encoding]::ASCII.GetBytes('abc')
+Assert-Case ((Get-Patch10GitBlobIdentity -Bytes $abc) -ceq 'f2ba8f84ab5c1bce84a7b441cb1959cfc7093b7f') 'known Git blob header/NUL identity'
+$lfBytes=[byte[]]@(97,10,98,10)
+$crlfBytes=[byte[]]@(97,13,10,98,13,10)
+$fixtureBlob=Get-Patch10GitBlobIdentity -Bytes $lfBytes
+$fixtureSha=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($lfBytes)).ToLowerInvariant()
+foreach ($checkoutVariant in @([pscustomobject]@{Bytes=$lfBytes},[pscustomobject]@{Bytes=$crlfBytes})) {
+    $normalized=ConvertFrom-Patch10PinnedCheckoutBytes -Bytes $checkoutVariant.Bytes -ExpectedBytes 4 -Newlines 2 -ExpectedBlob $fixtureBlob -ExpectedSHA256 $fixtureSha -Kind 'fixture'
+    Assert-Case (($normalized -join ',') -ceq '97,10,98,10') 'LF and complete CRLF exact byte conversion'
+}
+foreach ($invalidVariant in @([pscustomobject]@{Bytes=[byte[]]@(97,13,10,98,10)},[pscustomobject]@{Bytes=[byte[]]@(97,13,13,98,13,10)},[pscustomobject]@{Bytes=[byte[]]@(97,13,10,99,13,10)},[pscustomobject]@{Bytes=[byte[]]@(97,10,99,10)})) {
+    Assert-Rejected { ConvertFrom-Patch10PinnedCheckoutBytes -Bytes $invalidVariant.Bytes -ExpectedBytes 4 -Newlines 2 -ExpectedBlob $fixtureBlob -ExpectedSHA256 $fixtureSha -Kind 'fixture' } 'mixed/isolated CR or content changes rejected'
+}
+# Validate both exact tracked formatter blobs and full actual manual receipt
+# even on ordinary Windows fixture CI. This is a read of existing accepted
+# proof, not new gofmt execution, and catches checkout byte issues before live.
+if ($IsWindows) {
+    $trackedFormatReport=Read-Patch10AcceptedFormatReport
+    Assert-Case ($trackedFormatReport.manualLab.run_url -ceq 'https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52779417694' -and
+        $trackedFormatReport.manualLab.job_url -ceq 'https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52779417694/job/163364207532') 'accepted manual report/source canonical pins'
+    Write-Output 'PATCH-10 TRACKED PROVENANCE PASS: exact canonical LF/CRLF report/source Git blob and SHA256 pins; accepted actual manual run 52779417694; no fresh gofmt.'
+}
 $coreManifest=Read-ModuleManifest -Path (Join-Path $repo 'config/modules-core.json')
 $plusManifest=Read-ModuleManifest -Path (Join-Path $repo 'config/modules-plus.json')
 foreach ($manifestEntry in @($coreManifest,$plusManifest)) {

@@ -1,0 +1,10 @@
+{
+  "id": "SRC-04",
+  "status": "BLOCKED",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/SRC-04.Tests.ps1",
+  "expected": "Exact stable source/vendor URLs, reject unsafe or missing assets without download.",
+  "actual": "Official asset names and sizes verified from upstream listings. Test runner not yet executed.",
+  "official": "https://github.com/rclone/rclone/releases/expanded_assets/v1.76.1",
+  "official_sizes": "https://downloads.rclone.org/v1.76.1/",
+  "scope": "Pure selection from SRC-02; no HTTP request, redirect handling or actual download; no assumed digest."
+}

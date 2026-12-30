@@ -1,0 +1,86 @@
+name: AUTH-02 approved synthetic-listremotes artifact lab
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: 'AUTH02-SYNTHETIC-LISTREMOTES-THREE-RETAINED-ARTIFACTS'
+        required: true
+        type: string
+      reviewed_branch:
+        description: 'Reviewed batch/YYYYMMDD-100 branch (bounded exact token)'
+        required: true
+        type: string
+      reviewed_sha:
+        description: 'Exact reviewed lowercase 40-character commit on that branch'
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: auth02-approved-synthetic-listremotes
+  cancel-in-progress: false
+jobs:
+  synthetic-listremotes:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - name: Verify exact manual dispatch scope
+        shell: pwsh
+        env:
+          LAB_CONFIRMATION: ${{ inputs.confirmation }}
+          REVIEWED_BRANCH: ${{ inputs.reviewed_branch }}
+          REVIEWED_SHA: ${{ inputs.reviewed_sha }}
+          HOST_ENVIRONMENT: ${{ runner.environment }}
+        run: |
+          if ($env:LAB_CONFIRMATION -cne 'AUTH02-SYNTHETIC-LISTREMOTES-THREE-RETAINED-ARTIFACTS' -or
+              $env:REVIEWED_BRANCH -cnotmatch '\Abatch/[0-9]{8}(?:-[0-9]{3})+\z' -or
+              $env:REVIEWED_BRANCH -cnotmatch '-100(?:-|\z)' -or
+              $env:REVIEWED_SHA -cnotmatch '\A[0-9a-f]{40}\z' -or
+              $env:GITHUB_REPOSITORY -cne 'hvduong2k5/GGDrivePartition' -or
+              $env:GITHUB_REF -cne 'refs/heads/main' -or
+              $env:GITHUB_EVENT_NAME -cne 'workflow_dispatch' -or
+              $env:HOST_ENVIRONMENT -cne 'github-hosted' -or
+              $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or
+              $env:RUNNER_OS -cne 'Windows' -or
+              [Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString() -cne 'X64') {
+            throw 'BLOCKED: reviewed #100 explicit disposable hosted Windows synthetic-listremotes lab required.'
+          }
+      - name: Checkout reviewed task branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ inputs.reviewed_branch }}
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify exact reviewed checkout
+        shell: pwsh
+        env:
+          REVIEWED_BRANCH: ${{ inputs.reviewed_branch }}
+          REVIEWED_SHA: ${{ inputs.reviewed_sha }}
+        run: |
+          $head = (& git rev-parse HEAD | Out-String).Trim()
+          if ($LASTEXITCODE -ne 0 -or $head -cne $env:REVIEWED_SHA) { throw 'BLOCKED: reviewed SHA differs from checkout.' }
+          $branch = (& git rev-parse --abbrev-ref HEAD | Out-String).Trim()
+          if ($LASTEXITCODE -ne 0 -or $branch -cne $env:REVIEWED_BRANCH) { throw 'BLOCKED: reviewed branch differs from checkout.' }
+          Write-Output "Approved AUTH-02 checkout: $branch $head"
+      - name: Verify retained artifact bytes then local synthetic listremotes only
+        id: lab
+        shell: pwsh
+        env:
+          GGDP_AUTH02_APPROVED: 'true'
+          GGDP_RUNTIME_LAB_TASK: '100'
+          GGDP_RUNTIME_LAB_BRANCH: ${{ inputs.reviewed_branch }}
+          GGDP_RUNTIME_LAB_SHA: ${{ inputs.reviewed_sha }}
+          GGDP_RUNNER_ENVIRONMENT: ${{ runner.environment }}
+          GGDP_ARTIFACT_READ_TOKEN: ${{ github.token }}
+        run: |
+          pwsh -NoProfile -NonInteractive -File tests/runtime/AUTH-02.ListRemotesLab.ps1
+          if ($LASTEXITCODE -ne 0) { throw 'AUTH-02 runtime lab blocked or failed.' }
+      - name: Preserve only actual synthetic listremotes evidence JSON
+        if: always() && steps.lab.outputs.evidence_path != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: auth02-listremotes-evidence-${{ inputs.reviewed_sha }}-${{ github.run_id }}
+          path: ${{ steps.lab.outputs.evidence_path }}
+          if-no-files-found: error
+          retention-days: 14

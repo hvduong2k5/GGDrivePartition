@@ -1,0 +1,12 @@
+{
+  "id": "MOD-02",
+  "status": "BLOCKED",
+  "command": "pwsh -NoProfile -File tests/unit/MOD-02.Tests.ps1",
+  "expected": "Plus includes exact Core entries and only crypt/union and cryptcheck/dedupe additions; reject invalid variants.",
+  "actual": "Derived Plus from Core manifest and confirmed membership in both v1.76.1 upstream registries; initial staging host lacked PowerShell. Windows CI pending.",
+  "scope": "No upstream file modification, auth, mount or cache operations.",
+  "evidence": [
+    "config/modules-plus.json",
+    "tests/unit/MOD-02.Tests.ps1"
+  ]
+}

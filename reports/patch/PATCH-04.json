@@ -1,0 +1,36 @@
+{
+  "id": "PATCH-04",
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/PATCH-04.Tests.ps1",
+  "expected": "Go AST parser returns the 78 import specs from exact pinned upstream and synthetic alias, offset, raw comment/build constraint, and malformed-source controls.",
+  "actual": "PASS PATCH-04: pinned 78 upstream imports, source byte offsets, aliases, comments/build constraints, and malformed syntax; exit code 0",
+  "environment": "GitHub Actions windows-latest with local Go toolchain",
+  "tested_head": "99354b5b85ac76a4c02db5593d1a4033c620115a",
+  "files": [
+    {
+      "path": "scripts/components/patch/PATCH-04.go",
+      "sha": "ba1fa2121cd424935202873d6678e0e989d6cf3a"
+    },
+    {
+      "path": "scripts/components/patch/PATCH-04.ps1",
+      "sha": "3b4e7ca7108c313ae0fd8750bcfb95e3d3be34a9"
+    },
+    {
+      "path": "tests/fixtures/PATCH-04/rclone-v1.76.1-cmd-all.go",
+      "sha": "d17601dfe153bf2a91ee97d2960f701d748e651a"
+    },
+    {
+      "path": "tests/fixtures/PATCH-04/COPYING",
+      "sha": "8c27c67fd0a12a1e18db983f19450abed435e689"
+    },
+    {
+      "path": "tests/unit/PATCH-04.Tests.ps1",
+      "sha": "92444ba0f00031dbff22c054ec070d93db65af45"
+    }
+  ],
+  "upstream": "https://github.com/rclone/rclone/blob/v1.76.1/cmd/all/all.go",
+  "workflow_run": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52720753410",
+  "job": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52720753410/job/163165644444",
+  "artifact": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52720753410/artifacts/18229075223",
+  "scope": "Read-only parse helper and license-attributed pinned lab fixture. No changes to Rclone source registry, OAuth, Drive, VFS, user cache or driver. Build/mount verification outside PATCH-04."
+}

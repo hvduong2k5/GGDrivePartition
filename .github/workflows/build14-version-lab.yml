@@ -1,0 +1,86 @@
+name: BUILD-14 approved version-only artifact lab
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: 'BUILD14-VERSION-ONLY-THREE-RETAINED-ARTIFACTS'
+        required: true
+        type: string
+      reviewed_branch:
+        description: 'Reviewed batch/YYYYMMDD-094 branch (bounded exact token)'
+        required: true
+        type: string
+      reviewed_sha:
+        description: 'Exact reviewed lowercase 40-character commit on that branch'
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: build14-approved-version-only
+  cancel-in-progress: false
+jobs:
+  version-only:
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - name: Verify exact manual dispatch scope
+        shell: pwsh
+        env:
+          LAB_CONFIRMATION: ${{ inputs.confirmation }}
+          REVIEWED_BRANCH: ${{ inputs.reviewed_branch }}
+          REVIEWED_SHA: ${{ inputs.reviewed_sha }}
+          HOST_ENVIRONMENT: ${{ runner.environment }}
+        run: |
+          if ($env:LAB_CONFIRMATION -cne 'BUILD14-VERSION-ONLY-THREE-RETAINED-ARTIFACTS' -or
+              $env:REVIEWED_BRANCH -cnotmatch '\Abatch/[0-9]{8}(?:-[0-9]{3})+\z' -or
+              $env:REVIEWED_BRANCH -cnotmatch '-094(?:-|\z)' -or
+              $env:REVIEWED_SHA -cnotmatch '\A[0-9a-f]{40}\z' -or
+              $env:GITHUB_REPOSITORY -cne 'hvduong2k5/GGDrivePartition' -or
+              $env:GITHUB_REF -cne 'refs/heads/main' -or
+              $env:GITHUB_EVENT_NAME -cne 'workflow_dispatch' -or
+              $env:HOST_ENVIRONMENT -cne 'github-hosted' -or
+              $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or
+              $env:RUNNER_OS -cne 'Windows' -or
+              [Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString() -cne 'X64') {
+            throw 'BLOCKED: reviewed #094 explicit disposable hosted Windows version-only lab required.'
+          }
+      - name: Checkout reviewed task branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ inputs.reviewed_branch }}
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify exact reviewed checkout
+        shell: pwsh
+        env:
+          REVIEWED_BRANCH: ${{ inputs.reviewed_branch }}
+          REVIEWED_SHA: ${{ inputs.reviewed_sha }}
+        run: |
+          $head = (& git rev-parse HEAD | Out-String).Trim()
+          if ($LASTEXITCODE -ne 0 -or $head -cne $env:REVIEWED_SHA) { throw 'BLOCKED: reviewed SHA differs from checkout.' }
+          $branch = (& git rev-parse --abbrev-ref HEAD | Out-String).Trim()
+          if ($LASTEXITCODE -ne 0 -or $branch -cne $env:REVIEWED_BRANCH) { throw 'BLOCKED: reviewed branch differs from checkout.' }
+          Write-Output "Approved BUILD-14 checkout: $branch $head"
+      - name: Verify retained artifact bytes then local version only
+        id: lab
+        shell: pwsh
+        env:
+          GGDP_BUILD14_APPROVED: 'true'
+          GGDP_RUNTIME_LAB_TASK: '094'
+          GGDP_RUNTIME_LAB_BRANCH: ${{ inputs.reviewed_branch }}
+          GGDP_RUNTIME_LAB_SHA: ${{ inputs.reviewed_sha }}
+          GGDP_RUNNER_ENVIRONMENT: ${{ runner.environment }}
+          GGDP_ARTIFACT_READ_TOKEN: ${{ github.token }}
+        run: |
+          pwsh -NoProfile -NonInteractive -File tests/runtime/BUILD-14.VersionLab.ps1
+          if ($LASTEXITCODE -ne 0) { throw 'BUILD-14 runtime lab blocked or failed.' }
+      - name: Preserve only actual version evidence JSON
+        if: always() && steps.lab.outputs.evidence_path != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: build14-version-evidence-${{ inputs.reviewed_sha }}-${{ github.run_id }}
+          path: ${{ steps.lab.outputs.evidence_path }}
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,284 @@
+{
+  "id": "UPD-03",
+  "issue": 214,
+  "pull_request": 347,
+  "status": "PASS",
+  "tested_head": "cf97ca415a1e5525318fdd3c14bec2cbc22eec59",
+  "tested_blob_shas": {
+    "scripts/components/upd/UPD-03.ps1": "42bacf2551e0073f9330e5f0e419f7ae282aafb9",
+    "tests/unit/UPD-03.Tests.ps1": "343f18114e78e7b0a44cc2889a2bca318408d025"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52830195466",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52830195466/job/163537705893",
+  "artifact": {
+    "id": 18273619355,
+    "digest": "sha256:28761aa263c20b8c878befb38fe6405ebeb33b76fad250b7be1d8f9685396689",
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52830195466/artifacts/18273619355"
+  },
+  "artifact_id": 18273619355,
+  "artifact_digest": "sha256:28761aa263c20b8c878befb38fe6405ebeb33b76fad250b7be1d8f9685396689",
+  "artifact_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52830195466/artifacts/18273619355",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/UPD-03.Tests.ps1 on exact owning -214 pull request; strict ordinal semantic version comparator and accepted historical actual dependency reports, Windows read-only unit actual marker.",
+  "expected": "Numeric major/minor/patch (including 1.9 vs 1.10), prerelease precedence, equal/older/newer, custom Lite suffix separate, invalid/ambiguous input refused. Exact three accepted private retained EXE version receipts versus accepted historical official latest v1.76.1, no new network/user installed state claim, no automatic update or release.",
+  "actual": "Actual accepted historical private retained artifact version receipts Stock v1.76.1, Core v1.76.1-lite-core, Plus v1.76.1-lite-plus compared with accepted historical official latest v1.76.1. All Equal (comparison0) and UpdateAvailable=false, upstream version and custom suffix kept separate. 25 semantic fixture cases, 59 malformed refusals, exact accepted source/final dependency evidence pinned and read-only. No fresh latest or user-installed state observation, network, writing, install, build, scheduling or publication.",
+  "runner": "GitHub-hosted Windows ordinary actual accepted historical evidence read only",
+  "task_commits": [
+    "389662fbdd68857668179a3d5bd346dc2ae4d5fd",
+    "cf97ca415a1e5525318fdd3c14bec2cbc22eec59"
+  ],
+  "actualVerifiedMetadata": {
+    "Id": "UPD-03",
+    "Status": "PASS",
+    "EvidenceMode": "ExactAcceptedHistoricalDependencies",
+    "CurrentEvidenceBlob": "1764cffa8766b82c2eb45ac85991ddd3669d572e",
+    "CurrentManualRun": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52826976605",
+    "CurrentReceiptScope": "ExplicitPrivateLabOnly",
+    "CurrentAcceptedMerge": "1437b78d7fb52b6eb72789581cd4114649933116",
+    "CurrentFinalHead": "7a9dc14c8f5aaa2dd57e27ddde4eb9d1b4896e86",
+    "CurrentFinalManualRun": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52827928916",
+    "CurrentFinalManualJob": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52827928916/job/163529969054",
+    "CurrentFinalManualArtifactId": 18272686469,
+    "CurrentFinalManualArtifactDigest": "sha256:7e6f868cd10bd1768a478a590ff964ec9fb76882f9e643c058455ccf2b523677",
+    "CurrentFinalOrdinaryRun": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52827828663",
+    "CurrentFinalOrdinaryJob": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52827828663/job/163529612592",
+    "CurrentFinalOrdinaryArtifactId": 18271354178,
+    "CurrentFinalOrdinaryArtifactDigest": "sha256:6f6714bad490d34351bf6f8e587ba25f8fc0666613b140df5b3bb636c8b10ef5",
+    "LatestEvidenceBlob": "9c1973d9725ab67d3a6a51df0a673d91d4009280",
+    "LatestHistoricalJob": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52722098383/job/163170209703",
+    "LatestHistoricalCheckedAt": "2026-12-30T09:34:12.7253301+00:00",
+    "Comparisons": [
+      {
+        "Profile": "stock",
+        "CurrentFullVersion": "v1.76.1",
+        "CurrentUpstreamVersion": "v1.76.1",
+        "CurrentCustomSuffix": "",
+        "ArtifactSHA256": "b7d140f0e31bbf5d26dcbbfaac2bca2157dbf51bc5767f3cfb4f47441b91504d",
+        "ArtifactBytes": 84347392,
+        "LatestUpstreamVersion": "v1.76.1",
+        "Comparison": 0,
+        "Relation": "Equal",
+        "UpdateAvailable": false,
+        "LatestStable": true
+      },
+      {
+        "Profile": "core",
+        "CurrentFullVersion": "v1.76.1-lite-core",
+        "CurrentUpstreamVersion": "v1.76.1",
+        "CurrentCustomSuffix": "-lite-core",
+        "ArtifactSHA256": "a76f24c8a8e344fca8a3bb16469c2aa579fbebf9b9cea4245e5616f7a5689a06",
+        "ArtifactBytes": 26610688,
+        "LatestUpstreamVersion": "v1.76.1",
+        "Comparison": 0,
+        "Relation": "Equal",
+        "UpdateAvailable": false,
+        "LatestStable": true
+      },
+      {
+        "Profile": "plus",
+        "CurrentFullVersion": "v1.76.1-lite-plus",
+        "CurrentUpstreamVersion": "v1.76.1",
+        "CurrentCustomSuffix": "-lite-plus",
+        "ArtifactSHA256": "f101f2fcd69dcde2c5dd06cb425f04ee6d3bfdbfb15cc743c4457eff7cd6952c",
+        "ArtifactBytes": 26883584,
+        "LatestUpstreamVersion": "v1.76.1",
+        "Comparison": 0,
+        "Relation": "Equal",
+        "UpdateAvailable": false,
+        "LatestStable": true
+      }
+    ],
+    "MalformedRefusals": 59,
+    "SemanticFixtures": [
+      {
+        "Case": "numeric-minor-9-before-10",
+        "Comparison": -1,
+        "Relation": "Older",
+        "Update": true,
+        "LatestStable": true
+      },
+      {
+        "Case": "numeric-major",
+        "Comparison": -1,
+        "Relation": "Older",
+        "Update": true,
+        "LatestStable": true
+      },
+      {
+        "Case": "numeric-patch",
+        "Comparison": -1,
+        "Relation": "Older",
+        "Update": true,
+        "LatestStable": true
+      },
+      {
+        "Case": "equal",
+        "Comparison": 0,
+        "Relation": "Equal",
+        "Update": false,
+        "LatestStable": true
+      },
+      {
+        "Case": "latest-older",
+        "Comparison": 1,
+        "Relation": "Newer",
+        "Update": false,
+        "LatestStable": true
+      },
+      {
+        "Case": "large-numeric-no-overflow",
+        "Comparison": -1,
+        "Relation": "Older",
+        "Update": true,
+        "LatestStable": true
+      },
+      {
+        "Case": "pre-release-before-final",
+        "Comparison": -1,
+        "Relation": "Older",
+        "Update": true,
+        "LatestStable": true
+      },
+      {
+        "Case": "stable-above-prerelease",
+        "Comparison": 1,
+        "Relation": "Newer",
+        "Update": false,
+        "LatestStable": false
+      },
+      {
+        "Case": "higher-prerelease-not-update",
+        "Comparison": -1,
+        "Relation": "Older",
+        "Update": false,
+        "LatestStable": false
+      },
+      {
+        "Case": "numeric-prerelease",
+        "Comparison": -1,
+        "Relation": "Older",
+        "Update": false,
+        "LatestStable": false
+      },
+      {
+        "Case": "large-prerelease-numeric",
+        "Comparison": -1,
+        "Relation": "Older",
+        "Update": false,
+        "LatestStable": false
+      },
+      {
+        "Case": "numeric-below-alpha",
+        "Comparison": -1,
+        "Relation": "Older",
+        "Update": false,
+        "LatestStable": false
+      },
+      {
+        "Case": "ordinal-case-sensitive-alpha",
+        "Comparison": -1,
+        "Relation": "Older",
+        "Update": false,
+        "LatestStable": false
+      },
+      {
+        "Case": "prerelease-prefix-count",
+        "Comparison": -1,
+        "Relation": "Older",
+        "Update": false,
+        "LatestStable": false
+      },
+      {
+        "Case": "pre-release-equal",
+        "Comparison": 0,
+        "Relation": "Equal",
+        "Update": false,
+        "LatestStable": false
+      },
+      {
+        "Case": "build-metadata-ignored",
+        "Comparison": 0,
+        "Relation": "Equal",
+        "Update": false,
+        "LatestStable": true
+      },
+      {
+        "Case": "custom-plus-same-upstream-stable",
+        "Comparison": 0,
+        "Relation": "Equal",
+        "Update": false,
+        "LatestStable": true
+      },
+      {
+        "Case": "custom-core-older",
+        "Comparison": -1,
+        "Relation": "Older",
+        "Update": true,
+        "LatestStable": true
+      },
+      {
+        "Case": "custom-plus-upstream-prerelease",
+        "Comparison": -1,
+        "Relation": "Older",
+        "Update": true,
+        "LatestStable": true
+      },
+      {
+        "Case": "semver-sequence-0",
+        "Comparison": -1,
+        "Relation": "Older",
+        "Update": false,
+        "LatestStable": false
+      },
+      {
+        "Case": "semver-sequence-1",
+        "Comparison": -1,
+        "Relation": "Older",
+        "Update": false,
+        "LatestStable": false
+      },
+      {
+        "Case": "semver-sequence-2",
+        "Comparison": -1,
+        "Relation": "Older",
+        "Update": false,
+        "LatestStable": false
+      },
+      {
+        "Case": "semver-sequence-3",
+        "Comparison": -1,
+        "Relation": "Older",
+        "Update": false,
+        "LatestStable": false
+      },
+      {
+        "Case": "semver-sequence-4",
+        "Comparison": -1,
+        "Relation": "Older",
+        "Update": false,
+        "LatestStable": false
+      },
+      {
+        "Case": "semver-sequence-5",
+        "Comparison": -1,
+        "Relation": "Older",
+        "Update": false,
+        "LatestStable": false
+      }
+    ],
+    "NoFreshInstalledStateClaim": true,
+    "NoFreshLatestReleaseClaim": true,
+    "NoNetwork": true,
+    "NoWrites": true,
+    "NoInstall": true,
+    "NoBuild": true,
+    "NoScheduling": true,
+    "NoReleasePublication": true,
+    "RuntimeVerified": false
+  },
+  "observed": [
+    "2026-12-30T20:11:41.0396535Z UPD-03 fixture PASS {\"Cases\":[{\"Case\":\"numeric-minor-9-before-10\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":true,\"LatestStable\":true},{\"Case\":\"numeric-major\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":true,\"LatestStable\":true},{\"Case\":\"numeric-patch\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":true,\"LatestStable\":true},{\"Case\":\"equal\",\"Comparison\":0,\"Relation\":\"Equal\",\"Update\":false,\"LatestStable\":true},{\"Case\":\"latest-older\",\"Comparison\":1,\"Relation\":\"Newer\",\"Update\":false,\"LatestStable\":true},{\"Case\":\"large-numeric-no-overflow\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":true,\"LatestStable\":true},{\"Case\":\"pre-release-before-final\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":true,\"LatestStable\":true},{\"Case\":\"stable-above-prerelease\",\"Comparison\":1,\"Relation\":\"Newer\",\"Update\":false,\"LatestStable\":false},{\"Case\":\"higher-prerelease-not-update\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":false,\"LatestStable\":false},{\"Case\":\"numeric-prerelease\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":false,\"LatestStable\":false},{\"Case\":\"large-prerelease-numeric\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":false,\"LatestStable\":false},{\"Case\":\"numeric-below-alpha\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":false,\"LatestStable\":false},{\"Case\":\"ordinal-case-sensitive-alpha\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":false,\"LatestStable\":false},{\"Case\":\"prerelease-prefix-count\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":false,\"LatestStable\":false},{\"Case\":\"pre-release-equal\",\"Comparison\":0,\"Relation\":\"Equal\",\"Update\":false,\"LatestStable\":false},{\"Case\":\"build-metadata-ignored\",\"Comparison\":0,\"Relation\":\"Equal\",\"Update\":false,\"LatestStable\":true},{\"Case\":\"custom-plus-same-upstream-stable\",\"Comparison\":0,\"Relation\":\"Equal\",\"Update\":false,\"LatestStable\":true},{\"Case\":\"custom-core-older\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":true,\"LatestStable\":true},{\"Case\":\"custom-plus-upstream-prerelease\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":true,\"LatestStable\":true},{\"Case\":\"semver-sequence-0\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":false,\"LatestStable\":false},{\"Case\":\"semver-sequence-1\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":false,\"LatestStable\":false},{\"Case\":\"semver-sequence-2\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":false,\"LatestStable\":false},{\"Case\":\"semver-sequence-3\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":false,\"LatestStable\":false},{\"Case\":\"semver-sequence-4\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":false,\"LatestStable\":false},{\"Case\":\"semver-sequence-5\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":false,\"LatestStable\":false}],\"MalformedRefusals\":59}",
+    "2026-12-30T20:11:42.2520573Z UPD-03 ACTUAL RESULT {\"Id\":\"UPD-03\",\"Status\":\"PASS\",\"EvidenceMode\":\"ExactAcceptedHistoricalDependencies\",\"CurrentEvidenceBlob\":\"1764cffa8766b82c2eb45ac85991ddd3669d572e\",\"CurrentManualRun\":\"https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52826976605\",\"CurrentReceiptScope\":\"ExplicitPrivateLabOnly\",\"CurrentAcceptedMerge\":\"1437b78d7fb52b6eb72789581cd4114649933116\",\"CurrentFinalHead\":\"7a9dc14c8f5aaa2dd57e27ddde4eb9d1b4896e86\",\"CurrentFinalManualRun\":\"https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52827928916\",\"CurrentFinalManualJob\":\"https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52827928916/job/163529969054\",\"CurrentFinalManualArtifactId\":18272686469,\"CurrentFinalManualArtifactDigest\":\"sha256:7e6f868cd10bd1768a478a590ff964ec9fb76882f9e643c058455ccf2b523677\",\"CurrentFinalOrdinaryRun\":\"https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52827828663\",\"CurrentFinalOrdinaryJob\":\"https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52827828663/job/163529612592\",\"CurrentFinalOrdinaryArtifactId\":18271354178,\"CurrentFinalOrdinaryArtifactDigest\":\"sha256:6f6714bad490d34351bf6f8e587ba25f8fc0666613b140df5b3bb636c8b10ef5\",\"LatestEvidenceBlob\":\"9c1973d9725ab67d3a6a51df0a673d91d4009280\",\"LatestHistoricalJob\":\"https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52722098383/job/163170209703\",\"LatestHistoricalCheckedAt\":\"2026-12-30T09:34:12.7253301+00:00\",\"Comparisons\":[{\"Profile\":\"stock\",\"CurrentFullVersion\":\"v1.76.1\",\"CurrentUpstreamVersion\":\"v1.76.1\",\"CurrentCustomSuffix\":\"\",\"ArtifactSHA256\":\"b7d140f0e31bbf5d26dcbbfaac2bca2157dbf51bc5767f3cfb4f47441b91504d\",\"ArtifactBytes\":84347392,\"LatestUpstreamVersion\":\"v1.76.1\",\"Comparison\":0,\"Relation\":\"Equal\",\"UpdateAvailable\":false,\"LatestStable\":true},{\"Profile\":\"core\",\"CurrentFullVersion\":\"v1.76.1-lite-core\",\"CurrentUpstreamVersion\":\"v1.76.1\",\"CurrentCustomSuffix\":\"-lite-core\",\"ArtifactSHA256\":\"a76f24c8a8e344fca8a3bb16469c2aa579fbebf9b9cea4245e5616f7a5689a06\",\"ArtifactBytes\":26610688,\"LatestUpstreamVersion\":\"v1.76.1\",\"Comparison\":0,\"Relation\":\"Equal\",\"UpdateAvailable\":false,\"LatestStable\":true},{\"Profile\":\"plus\",\"CurrentFullVersion\":\"v1.76.1-lite-plus\",\"CurrentUpstreamVersion\":\"v1.76.1\",\"CurrentCustomSuffix\":\"-lite-plus\",\"ArtifactSHA256\":\"f101f2fcd69dcde2c5dd06cb425f04ee6d3bfdbfb15cc743c4457eff7cd6952c\",\"ArtifactBytes\":26883584,\"LatestUpstreamVersion\":\"v1.76.1\",\"Comparison\":0,\"Relation\":\"Equal\",\"UpdateAvailable\":false,\"LatestStable\":true}],\"MalformedRefusals\":59,\"SemanticFixtures\":[{\"Case\":\"numeric-minor-9-before-10\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":true,\"LatestStable\":true},{\"Case\":\"numeric-major\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":true,\"LatestStable\":true},{\"Case\":\"numeric-patch\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":true,\"LatestStable\":true},{\"Case\":\"equal\",\"Comparison\":0,\"Relation\":\"Equal\",\"Update\":false,\"LatestStable\":true},{\"Case\":\"latest-older\",\"Comparison\":1,\"Relation\":\"Newer\",\"Update\":false,\"LatestStable\":true},{\"Case\":\"large-numeric-no-overflow\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":true,\"LatestStable\":true},{\"Case\":\"pre-release-before-final\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":true,\"LatestStable\":true},{\"Case\":\"stable-above-prerelease\",\"Comparison\":1,\"Relation\":\"Newer\",\"Update\":false,\"LatestStable\":false},{\"Case\":\"higher-prerelease-not-update\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":false,\"LatestStable\":false},{\"Case\":\"numeric-prerelease\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":false,\"LatestStable\":false},{\"Case\":\"large-prerelease-numeric\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":false,\"LatestStable\":false},{\"Case\":\"numeric-below-alpha\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":false,\"LatestStable\":false},{\"Case\":\"ordinal-case-sensitive-alpha\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":false,\"LatestStable\":false},{\"Case\":\"prerelease-prefix-count\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":false,\"LatestStable\":false},{\"Case\":\"pre-release-equal\",\"Comparison\":0,\"Relation\":\"Equal\",\"Update\":false,\"LatestStable\":false},{\"Case\":\"build-metadata-ignored\",\"Comparison\":0,\"Relation\":\"Equal\",\"Update\":false,\"LatestStable\":true},{\"Case\":\"custom-plus-same-upstream-stable\",\"Comparison\":0,\"Relation\":\"Equal\",\"Update\":false,\"LatestStable\":true},{\"Case\":\"custom-core-older\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":true,\"LatestStable\":true},{\"Case\":\"custom-plus-upstream-prerelease\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":true,\"LatestStable\":true},{\"Case\":\"semver-sequence-0\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":false,\"LatestStable\":false},{\"Case\":\"semver-sequence-1\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":false,\"LatestStable\":false},{\"Case\":\"semver-sequence-2\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":false,\"LatestStable\":false},{\"Case\":\"semver-sequence-3\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":false,\"LatestStable\":false},{\"Case\":\"semver-sequence-4\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":false,\"LatestStable\":false},{\"Case\":\"semver-sequence-5\",\"Comparison\":-1,\"Relation\":\"Older\",\"Update\":false,\"LatestStable\":false}],\"NoFreshInstalledStateClaim\":true,\"NoFreshLatestReleaseClaim\":true,\"NoNetwork\":true,\"NoWrites\":true,\"NoInstall\":true,\"NoBuild\":true,\"NoScheduling\":true,\"NoReleasePublication\":true,\"RuntimeVerified\":false}",
+    "2026-12-30T20:11:42.3359595Z UPD-03 : PASS : Exit code 0"
+  ],
+  "scope": "Pure semantic version comparison for accepted historical dependencies only; no current user-machine version inference, no fresh official latest network check, candidate creation/updater/schedule/release."
+}

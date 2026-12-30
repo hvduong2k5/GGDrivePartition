@@ -1,0 +1,145 @@
+{
+  "id": "AUTH-01",
+  "issue": 99,
+  "pull_request": 345,
+  "status": "PASS",
+  "tested_head": "3b8b9def9387170600eb4e9b3058536756f088d6",
+  "tested_blob_shas": {
+    "scripts/components/auth/AUTH-01.ps1": "bfb4c03c7be96bf6fb9c38a33baf1d7e6b9e9143",
+    "tests/unit/AUTH-01.Tests.ps1": "d9182c1814cf19f2dd05402b6624244043595b3e"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52826780736",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52826780736/job/163526055353",
+  "artifact": {
+    "id": 18270939481,
+    "digest": "sha256:6ca06d09fb7ccb8f26c3408ff6710755a7592ef5e0b39bd072cf96fbda5691f9",
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52826780736/artifacts/18270939481"
+  },
+  "artifact_id": 18270939481,
+  "artifact_digest": "sha256:6ca06d09fb7ccb8f26c3408ff6710755a7592ef5e0b39bd072cf96fbda5691f9",
+  "artifact_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52826780736/artifacts/18270939481",
+  "command": "Exact approved shared task099-174-210 hosted Windows retained-artifact lab, verified physical artifacts; explicit private --config intended path with exact typed two-element argv and precedence, no bytes read or written.",
+  "expected": "All three exact verified retained artifacts bound to the selected absent private config path (explicit flag over explicit private env); no config creation/content/ambient access, EXE execution, auth or remote.",
+  "actual": "Actual three retained exact Stock/Core/Plus EXE identities verified and bound to `--config config/auth01-selected.conf` (redacted relative evidence; canonical absolute intended path internally verified). Explicit flag wins over unselected private env path; selected and unselected remain absent. No config content or ambient config access, no EXE launch, auth, real user config or remote. This is a verified intended command plan, not runtime-discovered config location.",
+  "runner": "GitHub-hosted Windows 2025 same approved disposable retained-artifact VM; ordinary fixtures separately",
+  "task_commits": [
+    "d311a39fdd66f77a4c2526120356570edbcca502"
+  ],
+  "manualLab": {
+    "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52826976605",
+    "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52826976605/job/163526735372",
+    "dispatchMain": "56b1871245c77f1fd9dd9bae1149110fe84289fc",
+    "workflowPath": ".github/workflows/build08-artifact-lab.yml",
+    "workflowBlob": "fa58916e7cc5a64d08a2156307a0d18ec1cf879a",
+    "task": "099-174-210",
+    "artifact": {
+      "id": 18271931941,
+      "name": "artifact-check-099-174-210-3b8b9def9387170600eb4e9b3058536756f088d6",
+      "size": 1164,
+      "digest": "sha256:75e4810d91adf18cc058f31daa2932b6504208a223d201cdf61ea7f6045e0fc8",
+      "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52826976605/artifacts/18271931941"
+    }
+  },
+  "actualVerifiedMetadata": {
+    "Id": "AUTH-01",
+    "Status": "PASS",
+    "Mode": "ExplicitConfigPlan",
+    "Task": "099-174-210",
+    "Head": "3b8b9def9387170600eb4e9b3058536756f088d6",
+    "RunId": "52826976605",
+    "Results": [
+      {
+        "Profile": "stock",
+        "Artifact": "dist/rclone-stock.exe",
+        "ArtifactSha256": "b7d140f0e31bbf5d26dcbbfaac2bca2157dbf51bc5767f3cfb4f47441b91504d",
+        "ArtifactBytes": 84347392,
+        "BuildRunId": "52778544880",
+        "ArtifactId": "18251199063",
+        "RelativeConfigPath": "config/auth01-selected.conf",
+        "ConfigExists": false,
+        "Selection": "explicit-flag",
+        "ArgVectorRedacted": [
+          "--config",
+          "config/auth01-selected.conf"
+        ],
+        "ExactCanonicalArgumentVerified": true,
+        "ExplicitConfigFlag": true,
+        "ExecutableVerified": true,
+        "NoExecutableRun": true,
+        "RuntimePathObserved": false,
+        "ConfigContentRead": false,
+        "ConfigWritten": false,
+        "AmbientConfigRead": false,
+        "NoUserConfig": true,
+        "NoRemoteCommand": true,
+        "AuthenticationAttempted": false
+      },
+      {
+        "Profile": "core",
+        "Artifact": "dist/rclone-lite-core.exe",
+        "ArtifactSha256": "a76f24c8a8e344fca8a3bb16469c2aa579fbebf9b9cea4245e5616f7a5689a06",
+        "ArtifactBytes": 26610688,
+        "BuildRunId": "52804085882",
+        "ArtifactId": "18263312802",
+        "RelativeConfigPath": "config/auth01-selected.conf",
+        "ConfigExists": false,
+        "Selection": "explicit-flag",
+        "ArgVectorRedacted": [
+          "--config",
+          "config/auth01-selected.conf"
+        ],
+        "ExactCanonicalArgumentVerified": true,
+        "ExplicitConfigFlag": true,
+        "ExecutableVerified": true,
+        "NoExecutableRun": true,
+        "RuntimePathObserved": false,
+        "ConfigContentRead": false,
+        "ConfigWritten": false,
+        "AmbientConfigRead": false,
+        "NoUserConfig": true,
+        "NoRemoteCommand": true,
+        "AuthenticationAttempted": false
+      },
+      {
+        "Profile": "plus",
+        "Artifact": "dist/rclone-lite-plus.exe",
+        "ArtifactSha256": "f101f2fcd69dcde2c5dd06cb425f04ee6d3bfdbfb15cc743c4457eff7cd6952c",
+        "ArtifactBytes": 26883584,
+        "BuildRunId": "52804144988",
+        "ArtifactId": "18261389592",
+        "RelativeConfigPath": "config/auth01-selected.conf",
+        "ConfigExists": false,
+        "Selection": "explicit-flag",
+        "ArgVectorRedacted": [
+          "--config",
+          "config/auth01-selected.conf"
+        ],
+        "ExactCanonicalArgumentVerified": true,
+        "ExplicitConfigFlag": true,
+        "ExecutableVerified": true,
+        "NoExecutableRun": true,
+        "RuntimePathObserved": false,
+        "ConfigContentRead": false,
+        "ConfigWritten": false,
+        "AmbientConfigRead": false,
+        "NoUserConfig": true,
+        "NoRemoteCommand": true,
+        "AuthenticationAttempted": false
+      }
+    ],
+    "ExactCanonicalArgumentsVerified": true,
+    "NoExecutableRun": true,
+    "RuntimePathObserved": false,
+    "NoUserConfig": true,
+    "NoRemoteCommand": true,
+    "AuthenticationAttempted": false
+  },
+  "observed": [
+    "2026-12-30T19:47:31.3551093Z FIXTURE AUTH-01 PASS: private default, explicit flag > caller private environment, typed paths with spaces, existing file identity only, malicious path/case/alias/link and synthetic EXE refused; no real EXE execution/config contents/remote/auth.",
+    "2026-12-30T19:47:31.3717952Z LIVE SKIP AUTH-01: exact real EXE-to-config-plan binding requires separately approved materialized artifact lab. Fixture does not claim actual EXE or running-process config.",
+    "2026-12-30T19:47:31.3719657Z PASS AUTH-01: read-only explicit config path plan; no user config access or authentication.",
+    "2026-12-30T19:47:31.5063688Z AUTH-01 : PASS : Exit code 0",
+    "2026-12-30T19:49:13.4551420Z ACTUAL ARTIFACT LAB COMPLETE: three retained input hashes unchanged; no EXE execution/build/install."
+  ],
+  "scope": "Actual real artifact identity plus intended explicit private config path. No user config read/write, OAuth, remote or executable invocation."
+}

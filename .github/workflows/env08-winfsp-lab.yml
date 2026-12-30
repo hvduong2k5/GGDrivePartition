@@ -1,0 +1,71 @@
+name: ENV-08 approved WinFsp disposable lab
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: 'Approved package scope: ENV-08-WINFSP-2.2.26323-CORE-DEVELOPER'
+        required: true
+        type: string
+      reviewed_sha:
+        description: 'Exact reviewed 40-character commit on issue-28-env-08'
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: env08-winfsp-disposable-manual
+  cancel-in-progress: false
+jobs:
+  winfsp-lab:
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - name: Require exact main dispatch and reviewed SHA
+        shell: pwsh
+        env:
+          LAB_CONFIRMATION: ${{ inputs.confirmation }}
+          REVIEWED_SHA: ${{ inputs.reviewed_sha }}
+          HOST_ENVIRONMENT: ${{ runner.environment }}
+        run: |
+          if ($env:LAB_CONFIRMATION -cne 'ENV-08-WINFSP-2.2.26323-CORE-DEVELOPER' -or
+              $env:REVIEWED_SHA -cnotmatch '\A[0-9a-f]{40}\z' -or
+              $env:GITHUB_REF -cne 'refs/heads/main' -or
+              $env:GITHUB_EVENT_NAME -cne 'workflow_dispatch' -or
+              $env:HOST_ENVIRONMENT -cne 'github-hosted' -or
+              $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or
+              [Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString() -cne 'X64') {
+            throw 'BLOCKED: exact manually approved main dispatch and hosted Windows x64 runner required.'
+          }
+      - name: Checkout fixed ENV-08 review branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: refs/heads/issue-28-env-08
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify independently reviewed head before running code
+        shell: pwsh
+        env:
+          REVIEWED_SHA: ${{ inputs.reviewed_sha }}
+        run: |
+          $actual = (& git rev-parse HEAD | Out-String).Trim()
+          if ($LASTEXITCODE -ne 0 -or $actual -cne $env:REVIEWED_SHA) { throw 'BLOCKED: reviewed SHA differs from checkout.' }
+          $branch = (& git rev-parse --abbrev-ref HEAD | Out-String).Trim()
+          if ($LASTEXITCODE -ne 0 -or $branch -cne 'issue-28-env-08') { throw 'BLOCKED: unexpected checkout branch.' }
+          Write-Output "Approved ENV-08 checkout: $branch $actual"
+      - name: Approved official MSI and isolated MEMFS runtime
+        shell: pwsh
+        env:
+          GGDP_APPROVED_WINFSP_LAB: ENV-08-WINFSP-2.2.26323-CORE-DEVELOPER
+          GGDP_LAB_CHECKOUT_REF: refs/heads/issue-28-env-08
+          GGDP_REVIEWED_SHA: ${{ inputs.reviewed_sha }}
+        run: |
+          pwsh -NoProfile -NonInteractive -File tests/runtime/ENV-08.Lab.ps1 -ApprovedDisposableLab
+          if ($LASTEXITCODE -ne 0) { throw 'ENV-08 runtime blocked or failed.' }
+      - name: Preserve only actual runtime evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: env08-winfsp-runtime-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ggdp-env08-evidence.json
+          if-no-files-found: warn
+          retention-days: 14

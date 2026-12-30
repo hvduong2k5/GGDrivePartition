@@ -1,0 +1,17 @@
+{
+  "remote": "example-drive:lab",
+  "config": "C:\\RcloneLiteLab\\example.conf",
+  "letter": "X:",
+  "cacheDir": "C:\\RcloneLiteLab\\cache",
+  "mode": "fixed",
+  "vfsCacheMode": "full",
+  "sizes": {
+    "cacheMaxBytes": 5368709120,
+    "bufferBytes": 4194304,
+    "maxBufferMemoryBytes": 33554432,
+    "readAheadBytes": 33554432,
+    "minFreeBytes": 1073741824
+  },
+  "transfers": 2,
+  "writebackSeconds": 5
+}

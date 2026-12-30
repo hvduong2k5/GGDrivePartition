@@ -1,0 +1,29 @@
+{
+  "id": "MNT-01",
+  "issue": 107,
+  "pull_request": 284,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/MNT-01.Tests.ps1",
+  "expected": "Validate required fields and integer nonnegative sizes; preserve remote, config, cache directory and normalized letter, reject invalid JSON, bad values, wrong type or unexpected secret without leaking it.",
+  "actual": "MNT-01 : PASS : Exit code 0",
+  "tested_head": "05f57b219294a00e47388972876a617c66b7dbd2",
+  "tested_blob_shas": {
+    "scripts/components/mnt/MNT-01.ps1": "b005ebb545e96d5c4b5ebdb42a5e3e49b8667f8c",
+    "tests/unit/MNT-01.Tests.ps1": "7d8f44cd8c9050df1fbbba64b085484ca4c7fa5c",
+    "config/mount-profile.example.json": "e5314c61bf3bc5929a734506123495724e57ebb2"
+  },
+  "runner": "Windows GitHub-hosted windows-latest",
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52719755462",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52719755462/job/163162274597",
+  "artifact": {
+    "id": 18227143204,
+    "name": "windows-unit-evidence-52719755462-1",
+    "expired": false,
+    "digest": "sha256:ac236b34bf00098abe936b31fa947f7a0dee99db46821b283519787df2b64e20"
+  },
+  "observed": [
+    "2026-12-30T09:18:55.5379713Z MNT-01 PASS: example, required fields, integer sizes and secret-safe validation.",
+    "2026-12-30T09:18:55.5791634Z MNT-01 : PASS : Exit code 0"
+  ],
+  "scope": "Standalone JSON validation using temporary local fixtures and placeholder example; no mount, actual rclone config, secrets, Google Drive, filesystem/ACL, or free-space checks. Read uses COM-07's 16 MiB cap and CI process timeout; runtime permission and mount preflight are separate issues."
+}

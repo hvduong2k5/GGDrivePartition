@@ -1,0 +1,32 @@
+{
+  "id": "SRC-05",
+  "issue": 49,
+  "pull_request": 303,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/SRC-05.Tests.ps1 (actual issue-token scope via GITHUB_HEAD_REF)",
+  "expected": "Official SRC-01 metadata and exact SRC-02/04 selected artifact, 17,326,632 bytes & gzip magic, bounded stream/no overwrite, complete rename/no partial; local mapped/reparse refusal.",
+  "actual": "2026-12-30T10:18:32.8458686Z SRC-05 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "tested_head": "60b4dc721639f69b50e6a2afa45ed4c9be069c0c",
+  "task_commits": [
+    "05077c5f4f12465c78f74ceacbb0af27a3bf7a66",
+    "60b4dc721639f69b50e6a2afa45ed4c9be069c0c"
+  ],
+  "tested_blob_shas": {
+    "scripts/components/src/SRC-05.ps1": "dcb16f73ead46b5a48bc8ddf316a1c0c98da11f6",
+    "tests/unit/SRC-05.Tests.ps1": "2543cc4e06ce8b899ae1100e70e38344743581d9"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52729209696",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52729209696/job/163194156172",
+  "artifact": {
+    "id": 18231642036,
+    "digest": "sha256:d187d20796ab2880aa944f7925809a109da96400f63db39b9f804a30fe8f6be0",
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52729209696/artifacts/18231642036"
+  },
+  "observed": [
+    "2026-12-30T10:18:32.7601180Z ACTUAL SRC-05 pinned source download: 17326632 bytes, complete rename, no partials. Hash verification deferred to SRC-07.",
+    "2026-12-30T10:18:32.7777566Z PASS SRC-05: exact stream length, redirect allowlist, selected URL, marked lab destination and existing-file controls",
+    "2026-12-30T10:18:32.8458686Z SRC-05 : PASS : Exit code 0"
+  ],
+  "scope": "Actual anonymous HTTPS retrieval of official published source archive via selected pinned asset URL, into disposable local marked fixture only. Gzip magic and exact size tested; not extracted/executed, no cryptographic SHA/signature verification (SRC-07), no real user data."
+}

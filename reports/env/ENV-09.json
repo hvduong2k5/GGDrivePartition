@@ -1,0 +1,50 @@
+{
+  "id": "ENV-09",
+  "issue": 29,
+  "pull_request": 293,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/ENV-09.Tests.ps1",
+  "expected": "Load planned facades, create isolated workspace on verified local fixed volume, preserve existing files, reject unsafe roots and mapped/subst/network/unknown-partition fixture; stable ordinal discovery and gitignore policy.",
+  "actual": "ENV-09 : PASS : Exit code 0",
+  "tested_head": "9aabe42dd142f436ad09ae76ab2cbba09420c4bb",
+  "tested_blob_shas": {
+    "scripts/component-loader.ps1": "c9aa73c6798cd3c72eaf4eecf4c3c7898690ca4a",
+    "scripts/components/env/ENV-09.ps1": "5b21a1ba8b03d960fda21482ac28a7190fd8279b",
+    ".gitignore": "9b62d6f75b89089490c7a9622eac0be59e2dc457",
+    "scripts/README.md": "18d4da12ddd8c76c30d30a82c60e571e6e4977d6",
+    "scripts/common.ps1": "d146e96b1959a04dee35954fcf19b390ce64cec8",
+    "scripts/env.ps1": "70785cab9ae4763d6fd56de0b926c136e6092a76",
+    "scripts/fetch.ps1": "e2610899b06d5e9a19d3042d30b55e6d5404f3f2",
+    "scripts/prepare.ps1": "304b4d2ccac40905b92147282ecf508aee903cac",
+    "scripts/build.ps1": "5a103a7fda883efd5c3d651937b4492eefe17cc4",
+    "scripts/mount.ps1": "76eacf1ccbdea1c8806390bbc26921b3d53c982a",
+    "scripts/backup-config.ps1": "5f63f3b0f0521594797d68aea92a3a4f0ed5e20c",
+    "scripts/package.ps1": "12128ae8b99e45edc849ff73663103899d78b578",
+    "scripts/update.ps1": "27621adf252968f38cc27c0c700f6f94a5c4f8db",
+    "scripts/install-update.ps1": "1410c8e6702f7bf68578bc30ec3e567e6c057b2c",
+    "tests/fixtures.ps1": "ca846b78c21f554bab039b01a62c99f5f6d9e976",
+    "tests/integration/run.ps1": "dbac76eb5a7bff535be5d890bd39a082dabf5dda",
+    "tests/recovery/run.ps1": "e5a8a405bd06cb6ad3243a790b10c9cfbd41baed",
+    "tests/performance/run.ps1": "6737a8e08008e48db4f1a3fa9e248e1e4c82c1ca",
+    "tests/performance/tune.ps1": "3f502557acbbc6761c95af46284cb83fe5540361",
+    "docs/.gitkeep": "2d6c6bf4fcd46606ed3ab6c8395474ecc5df3010",
+    "upstream/.gitkeep": "2d6c6bf4fcd46606ed3ab6c8395474ecc5df3010",
+    "work/.gitkeep": "2d6c6bf4fcd46606ed3ab6c8395474ecc5df3010",
+    "dist/.gitkeep": "2d6c6bf4fcd46606ed3ab6c8395474ecc5df3010",
+    "tests/unit/ENV-09.Tests.ps1": "11fdab0891dc46f0b76f0f6b1f36824b128ff197"
+  },
+  "runner": "Windows GitHub-hosted windows-latest",
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52722144478",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52722144478/job/163170352956",
+  "artifact": {
+    "id": 18229151998,
+    "name": "windows-unit-evidence-52722144478-1",
+    "expired": false,
+    "digest": "sha256:3931f869c6df50b6e9e7c680fb283873aa12c3512f71350ab3946231a2f7cd17"
+  },
+  "observed": [
+    "2026-12-30T09:34:13.8871575Z ENV-09 PASS: trusted facade loading, isolated idempotent workspace and ignore patterns.",
+    "2026-12-30T09:34:13.9349494Z ENV-09 : PASS : Exit code 0"
+  ],
+  "scope": "Actual Windows local fixed partition with temporary dedicated workspace; synthetic mapped/subst/network/unknown-partition and denied-volume fixtures, no real mappings created. No live profile, user data, WinFsp install or mount. Volume verification is conservative and not a guarantee that every possible virtual storage technology is local. Require an explicitly chosen private local lab parent; path preflight is not an atomic lock against concurrent malicious rename."
+}

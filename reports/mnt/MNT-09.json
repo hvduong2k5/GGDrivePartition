@@ -1,0 +1,35 @@
+{
+  "id": "MNT-09",
+  "issue": 115,
+  "pull_request": 305,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/MNT-09.Tests.ps1",
+  "expected": "Actual Windows CIM process inventory and accepted local cache guard, disposable PID identity and stale/corrupt locks denied, real junction lock refused, native CommandLineToArgvW synthetic duplicate/independent/ambiguous cases. No process stop or lock removal by production guard.",
+  "actual": "2026-12-30T10:34:22.8567195Z MNT-09 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "tested_head": "fa6b61c124cc25df1d00bff1d314da01105737f5",
+  "task_commits": [
+    "69399950840a545256d49212930f10e1d8f42d0d",
+    "fa6b61c124cc25df1d00bff1d314da01105737f5"
+  ],
+  "tested_blob_shas": {
+    "scripts/components/mnt/MNT-09.ps1": "81e24ff030dc721131fa980016ba6733d31bde55",
+    "tests/unit/MNT-09.Tests.ps1": "3385fa16fd055758e58681c69a26f8364bcf3e9c"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52731815371",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52731815371/job/163202970993",
+  "artifact": {
+    "id": 18232277566,
+    "digest": "sha256:2b4257694289fbe694d72627ccfe1fe1df03c88c5954570d0f778fc5fcab469e",
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52731815371/artifacts/18232277566"
+  },
+  "observed": [
+    "2026-12-30T10:34:22.2628634Z PASS: actual Windows process inventory and accepted mount facade preflight on disposable paths",
+    "2026-12-30T10:34:22.3045498Z PASS: real disposable process PID, identity conflict, stale/unverified and corrupt lock all block without deleting lock or stopping process",
+    "2026-12-30T10:34:22.3094292Z PASS: actual Windows junction lock refused without following target",
+    "2026-12-30T10:34:22.7776371Z PASS: quoted Windows arguments, same cache or same config/remote blocked; independent verified paths clear",
+    "2026-12-30T10:34:22.7809872Z PASS: missing/unreadable/duplicate flags and unfamiliar invocations fail closed",
+    "2026-12-30T10:34:22.8567195Z MNT-09 : PASS : Exit code 0"
+  ],
+  "scope": "Actual Windows read-only process and lock preflight with disposable fixtures, actual native parser; no rclone launched, no WinFsp or remote mount. Scope named rclone*.exe; no atomic launch/lock reservation, MNT-12 required."
+}

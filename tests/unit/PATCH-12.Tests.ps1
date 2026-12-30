@@ -203,15 +203,22 @@ if ($Live -or $batchLive) {
         $originalCommand=[IO.Path]::Combine($sourceRoot,'cmd','all','all.go')
         $backend=Generate-BackendImportBlock -Manifest $core;$command=Generate-CommandImportBlock -Manifest $core
         $patch=Replace-RegistryImportBlock -Path @($workBackend,$workCommand) -Block @($backend,$command) -Manifest $core -WorkspaceRoot $workspace -VerifiedCopy $copied -VerifiedExtraction $expanded -LabRoot $lab -ProtectedRoots @($protected) -VerificationTimeoutSeconds 10 -HelperTimeoutSeconds 60 -ParserTimeoutSeconds 25 -TotalTimeoutSeconds 100
+        Write-Output ("ACTUAL PATCH-12 PATCH CHECKS: status={0}; stage={1}; published={2}; elapsedMs={3}" -f $patch.Status,$patch.Stage,$patch.PublishedCount,$timer.ElapsedMilliseconds)
         Assert-Patch12 ($patch.Status -ceq 'PASS' -and $patch.OriginalUnchanged -and $patch.OnlyImportBlocksChanged) 'actual accepted pair patch on work only'
         $diff=Get-SourceDiff -Original $sourceRoot -Modified $copied.Destination -Manifest $core -WorkspaceRoot $workspace -VerifiedCopy $copied -PatchEvidence $patch -FormatEvidence $formatProof -LabRoot $lab -ProtectedRoots @($protected) -TimeoutSeconds 90 -VerificationTimeoutSeconds 10 -HelperTimeoutSeconds 45
+        Write-Output ("ACTUAL PATCH-12 DIFF CHECKS: status={0}; stage={1}; changedCount={2}; elapsedMs={3}" -f $diff.Status,$diff.Stage,$diff.ChangedCount,$timer.ElapsedMilliseconds)
         Assert-Patch12 ($diff.Status -ceq 'PASS' -and $diff.FormatEvidenceMode -ceq 'PreviouslyVerifiedIdenticalBytes' -and -not $diff.FormatterRerun) 'actual exact diff from fresh signed source'
         $allowedActual=Test-AllowedChangedPaths -Diff $diff -Manifest $core
         Assert-Patch12 ($allowedActual.Status -ceq 'PASS' -and $allowedActual.Valid -and $allowedActual.ChangedCount -eq 2 -and $allowedActual.RemovedLines -eq 118) 'actual accepted allowed diff'
         $paths=@($workBackend,$workCommand,$originalBackend,$originalCommand)
         $before=@(foreach ($registryPath in $paths) {Get-Sha256 -Path $registryPath})
         $common=@{WorkspaceRoot=$workspace;Manifest=$core;VerifiedCopy=$copied;Diff=$diff;AllowedEvidence=$allowedActual;LabRoot=$lab;ProtectedRoots=@($protected)}
-        $remaining=[int][Math]::Floor(108-$timer.Elapsed.TotalSeconds)
+        # The owning -077 Windows CI process alone has an explicitly
+        # scoped 240s enclosing budget; ordinary fixture processes stay 120s.
+        # Keep each public verifier bounded by its existing max90 here.
+        # Absolute live checkpoints leave time for the second independent
+        # signed tamper gate and cleanup; never skip either on deadline.
+        $remaining=[int][Math]::Floor(210-$timer.Elapsed.TotalSeconds)
         if ($remaining -lt 45) { throw 'ACTUAL PATCH-12 BLOCKED: insufficient acceptance deadline for fresh signed scope.' }
         # Each call independently reserves verification time and both helper
         # legs. A total=40 would make its minimum helper budget impossible
@@ -234,27 +241,41 @@ if ($Live -or $batchLive) {
         # Actual adversarial content tamper is ONLY an isolated work-copy fixture.
         # Touch distinct protected subsystems, never the immutable original.
         $tamperedPaths=[string[]]@('vfs/vfs.go','backend/drive/drive.go','lib/oauthutil/oauthutil.go')
+        $remaining=[int][Math]::Floor(225-$timer.Elapsed.TotalSeconds)
+        if ($remaining -lt 50) { throw 'ACTUAL PATCH-12 BLOCKED: insufficient remaining time for work-only tamper and fresh proof.' }
+        # Native representative helper TimeoutSeconds max120 is unchanged.
+        # Use a separate bounded phase stopwatch while preserving the
+        # absolute live deadline and reserving at least45s for SRC-13.
+        $tamperHashTimer=[Diagnostics.Stopwatch]::StartNew()
+        $tamperHashBudget=[int][Math]::Min(20,$remaining-45)
         foreach ($relative in $tamperedPaths) {
+            if ($timer.Elapsed.TotalSeconds -ge 180 -or $tamperHashTimer.Elapsed.TotalSeconds -ge $tamperHashBudget) { throw 'ACTUAL PATCH-12 BLOCKED: work tamper preparation deadline.' }
             $workFile=[IO.Path]::Combine($copied.Destination,$relative.Replace('/','\'))
             if (-not (Test-PathWithinWorkspace -Path $workFile -WorkspaceRoot $copied.Destination)) { throw 'Unsafe work tamper fixture.' }
-            $sample=Get-Patch12ProtectedFileHash -Root $copied.Destination -RelativePath $relative -Timer $timer -TimeoutSeconds 110
+            $sample=Get-Patch12ProtectedFileHash -Root $copied.Destination -RelativePath $relative -Timer $tamperHashTimer -TimeoutSeconds $tamperHashBudget
             $known=@($actual.ProtectedChecks | Where-Object RelativePath -CEQ $relative)
             Assert-Patch12 ($known.Count -eq 1 -and $sample.SHA256 -ceq $known[0].WorkSHA256) 'tamper fixture exact approved private work file before mutation'
             [IO.File]::AppendAllText($workFile,([string][char]10+'// PATCH-12 deliberate local tamper fixture'+[char]10),[Text.UTF8Encoding]::new($false,$true))
         }
-        $remaining=[int][Math]::Floor(110-$timer.Elapsed.TotalSeconds)
+        $remaining=[int][Math]::Floor(225-$timer.Elapsed.TotalSeconds)
         if ($remaining -lt 45) { throw 'ACTUAL PATCH-12 BLOCKED: insufficient deadline to prove tamper refusal.' }
         $blocked=Test-CoreSourceUnchanged @common -TimeoutSeconds ([Math]::Min(90,$remaining)) -VerificationTimeoutSeconds 10 -HelperTimeoutSeconds 30
         $tamperCheck=[ordered]@{FreshScopeCompleted=$blocked.FreshScopeCompleted;HelperBudgetSeconds=$blocked.ScopeHelperBudgetSeconds;Budget=$blocked.ScopeBudgetInfo;Scope=$blocked.ScopeDiagnostic;UnauthorizedProtectedChanges=$blocked.UnauthorizedProtectedChanges}
         Write-Output ('ACTUAL PATCH-12 TAMPER CHECKS: '+(ConvertTo-Json -InputObject $tamperCheck -Depth 8 -Compress))
         Assert-Patch12 ($blocked.Status -ceq 'BLOCKED' -and -not $blocked.Valid -and $blocked.Stage -ceq 'signed-scope' -and $blocked.FreshScopeCompleted -and -not $blocked.CoreSourceUnchanged -and $blocked.ProtectedChecks.Count -eq 0 -and
             $blocked.UnauthorizedProtectedChanges.Count -eq $tamperedPaths.Count -and @($tamperedPaths | Where-Object {$blocked.UnauthorizedProtectedChanges -cnotcontains $_}).Count -eq 0) 'actual extra VFS/Drive/OAuth work content changes refused by fresh scope'
+        $remaining=[int][Math]::Floor(230-$timer.Elapsed.TotalSeconds)
+        if ($remaining -lt 1) { throw 'ACTUAL PATCH-12 BLOCKED: insufficient deadline for final immutable source checks.' }
+        $finalHashTimer=[Diagnostics.Stopwatch]::StartNew()
+        $finalHashBudget=[int][Math]::Min(15,$remaining)
         foreach ($relative in $tamperedPaths) {
-            $originalFile=Get-Patch12ProtectedFileHash -Root $sourceRoot -RelativePath $relative -Timer $timer -TimeoutSeconds 115
+            if ($timer.Elapsed.TotalSeconds -ge 230 -or $finalHashTimer.Elapsed.TotalSeconds -ge $finalHashBudget) { throw 'ACTUAL PATCH-12 BLOCKED: final immutable source hash deadline.' }
+            $originalFile=Get-Patch12ProtectedFileHash -Root $sourceRoot -RelativePath $relative -Timer $finalHashTimer -TimeoutSeconds $finalHashBudget
             $known=@($actual.ProtectedChecks | Where-Object RelativePath -CEQ $relative)
             Assert-Patch12 ($originalFile.SHA256 -ceq $known[0].OriginalSHA256) 'immutable original unaffected by deliberate work tamper'
         }
         Assert-Patch12 ([IO.File]::ReadAllText($sentinel) -ceq 'unchanged') 'protected fixture remains untouched'
+        if ($timer.Elapsed.TotalSeconds -ge 230) { throw 'ACTUAL PATCH-12 BLOCKED: final evidence deadline.' }
         $safe=[ordered]@{Id=$actual.Id;Status=$actual.Status;Stage=$actual.Stage;Valid=$actual.Valid;Profile=$actual.Profile;Version=$actual.Version;SourceCommit=$actual.SourceCommit;AuthenticatedDigest=$actual.AuthenticatedDigest
             DiffSHA256=$actual.DiffSha256;ChangedPaths=$actual.ChangedPaths;ChangedCount=$actual.ChangedCount;MetadataOnlyPaths=$actual.MetadataOnlyPaths
             SourceScopeRechecked=$true;OriginalUnchanged=$true;CoreSourceUnchanged=$true;OnlyImportBlocksChanged=$true

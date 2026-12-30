@@ -1,0 +1,27 @@
+{
+  "id": "COM-12",
+  "issue": 42,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/COM-12.Tests.ps1",
+  "expected": "All assertions pass; process exits 0.",
+  "actual": "GitHub Actions Windows unit job: COM-12 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "pull_request": 276,
+  "source_head": "c8c1142741173686830507e5286f561b05e2973e",
+  "tested_blob_shas": {
+    "scripts/components/com/COM-12.ps1": "45d94b12f14b6e6f7a8c15add2357ee05b6fdd48",
+    "tests/unit/COM-12.Tests.ps1": "9a6d8bd9dcfcb4dabb3d712389bae86d13c353a8"
+  },
+  "job": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52719014010/job/163159785624",
+  "artifact": {
+    "id": 18227666515,
+    "name": "windows-unit-evidence-52719014010-1",
+    "digest": "sha256:e45e0ec93bb6ab45210e38a31c3458aacc5dce9c2d7fe58d3596d5d0f2f330ac"
+  },
+  "timestamp_utc": "2026-12-30T09:14:21.1562781Z",
+  "cases": [
+    "all supported statuses serialize with UTC time and evidence",
+    "unsupported status rejected"
+  ],
+  "scope": "Synthetic non-secret fixture; evidence references must not include credentials or private payloads."
+}

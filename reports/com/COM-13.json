@@ -1,0 +1,28 @@
+{
+  "id": "COM-13",
+  "issue": 43,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/COM-13.Tests.ps1",
+  "expected": "All assertions pass; process exits 0.",
+  "actual": "GitHub Actions Windows unit job: COM-13 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "pull_request": 279,
+  "source_head": "4f966a8ea2b893b27da430ebfda94e378173556f",
+  "tested_blob_shas": {
+    "scripts/components/com/COM-13.ps1": "011323ba9614191ed7ee1e9ada03627d785e7ea7",
+    "tests/unit/COM-13.Tests.ps1": "5a97222da845a2b243f50a88d1f654e9d6bb010b"
+  },
+  "job": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52719125140/job/163160158972",
+  "artifact": {
+    "id": 18227154354,
+    "name": "windows-unit-evidence-52719125140-1",
+    "digest": "sha256:e986c5ac587a824fd8a83a7a7c89935df70f7a763f4c18e9ce2eab8066529c13"
+  },
+  "timestamp_utc": "2026-12-30T09:14:58.5431767Z",
+  "cases": [
+    "existing and new descendants accepted, root and sibling rejected",
+    "reparse-point or symlink subtree rejected",
+    "invalid roots and Windows namespaces rejected"
+  ],
+  "scope": "Single-process preflight in a private test workspace, including a real NTFS junction. Not an authorization boundary against concurrent path replacement."
+}

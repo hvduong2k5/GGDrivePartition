@@ -1,0 +1,8 @@
+{
+  "id": "MOD-03",
+  "status": "BLOCKED",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/MOD-03.Tests.ps1",
+  "expected": "Read accepted Core/Plus exactly; validate profile/backends/commands types; reject malformed, missing, and wrong-typed JSON.",
+  "actual": "Source and fixture tests written; staging host does not have PowerShell. Windows CI pending.",
+  "scope": "Read-only manifest validation using COM-07. Duplicate/allowlist checks remain MOD-04/05."
+}

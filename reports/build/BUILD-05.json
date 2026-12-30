@@ -1,0 +1,185 @@
+{
+  "id": "BUILD-05",
+  "issue": 85,
+  "pull_request": 323,
+  "status": "PASS",
+  "command": "Manual workflow_dispatch BUILD-05 approved disposable stock compile on exact task SHA; Build-StockRclone in hosted isolated Windows x64 with verified official Go ZIP, signed source/vendor, exact typed argv, no module downloads. Windows ordinary fixture test also passed.",
+  "expected": "Stock counterpart compiles successfully from pinned unmodified signed source/vendor with exact approved toolchain, exit0 and local version matches; record native stdout/stderr, binary SHA256 and architecture; independently show full stock source and archives unchanged and no user data/credentials.",
+  "actual": "Actual stock Rclone v1.76.1 Windows amd64 compiled in 84.953s, exit0, PE32+ AMD64 84347392 bytes, SHA256 b7d140f0e31bbf5d26dcbbfaac2bca2157dbf51bc5767f3cfb4f47441b91504d, local version exit0 rclone v1.76.1. Fresh official authenticated ordinary/vendor archives and exact Go1.27.5 portable ZIP; typed offline child and private caches; source tree before/after identical, protected sentinel and PATH restored; no user config, no source patch, no mount or release. Actual stdout/stderr 0 bytes, retained native JSON log and stock EXE artifact. Ordinary fixture CI exit0.",
+  "runner": "GitHub-hosted Windows 2025 manual lab (x64); ordinary Windows unit CI",
+  "tested_head": "591e9ce813e05ed80330687c553b60e7aa5a9c0d",
+  "task_commits": [
+    "591e9ce813e05ed80330687c553b60e7aa5a9c0d"
+  ],
+  "tested_blob_shas": {
+    "scripts/components/build/BUILD-05.ps1": "2425fe321923503867b8721bf3d0ce193e3e45e5",
+    "tests/unit/BUILD-05.Tests.ps1": "1d4cb6a17dc9972a28b7044ac63155da1f0c818e",
+    "tests/runtime/BUILD-05.StockLab.ps1": "bfbfff593c482f8886108156060f3e21dee894ac",
+    "docs/BUILD-05-stock-lab.md": "d3936661a1c473a92976eeffd65d9374362bec43"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52777921465",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52777921465/job/163359079758",
+  "artifact": {
+    "id": 18252625666,
+    "digest": "sha256:942fb743b6afda615fb718281016af301b3c2633986c53115b74c51d74f62bdf",
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52777921465/artifacts/18252625666"
+  },
+  "manualLab": {
+    "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52778544880",
+    "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52778544880/job/163361214613",
+    "dispatchMain": "89aa3973927aa62a926b1d526a4528891b62510e",
+    "workflowPath": ".github/workflows/build05-stock-lab.yml",
+    "workflowBlob": "a4eb5f2321784a991f061f02f59c8a59541f19a8",
+    "artifacts": [
+      {
+        "id": 18252366695,
+        "name": "build05-receipt-591e9ce813e05ed80330687c553b60e7aa5a9c0d",
+        "size": 1722,
+        "digest": "sha256:aab82488fbd424e01121f24d6cbb162ffedb05b04304262e79b29350a7865c8d",
+        "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52778544880/artifacts/18252366695"
+      },
+      {
+        "id": 18252167199,
+        "name": "build05-native-log-591e9ce813e05ed80330687c553b60e7aa5a9c0d",
+        "size": 224,
+        "digest": "sha256:3c730e3e15c87dc9116b226cc6f95946b72a5328ba7bdf44635f2f7806db3bae",
+        "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52778544880/artifacts/18252167199"
+      },
+      {
+        "id": 18251199063,
+        "name": "build05-stock-rclone-591e9ce813e05ed80330687c553b60e7aa5a9c0d",
+        "size": 29662912,
+        "digest": "sha256:5048cb0df26d0f3523b2ff56c92b9c7ddcba3dd4a37ea9c6d87b90bf4d5b29dd",
+        "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52778544880/artifacts/18251199063"
+      }
+    ]
+  },
+  "actualVerifiedMetadata": {
+    "Id": "BUILD-05",
+    "Status": "PASS",
+    "Stage": "complete",
+    "Expected": "Verified portable Go 1.27.5 and signed stock rclone v1.76.1 Windows amd64 compile, PE and version",
+    "Asset": "go1.27.5.windows-amd64.zip",
+    "OfficialUrl": "https://go.dev/dl/go1.27.5.windows-amd64.zip",
+    "PublishedDigestSource": "https://go.dev/dl/",
+    "ExpectedSha256": "d32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1847",
+    "ActualSha256": "d32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1847",
+    "Bytes": 79174232,
+    "RequiredVersion": "1.26.0",
+    "PinnedVersion": "1.27.5",
+    "SourceDigest": "94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2",
+    "ActualVersion": "1.27.5",
+    "Platform": "windows/amd64",
+    "VerifiedArchive": true,
+    "ExtractedEntries": 15674,
+    "ExtractedBytes": 247623631,
+    "SelectedVerifiedExecutable": true,
+    "ParentPathRestored": true,
+    "ProbeToolchain": "local",
+    "CanBuild": true,
+    "UnitLiveExit": 0,
+    "Head": "591e9ce813e05ed80330687c553b60e7aa5a9c0d",
+    "Branch": "batch/20261230-085",
+    "ExactCheckoutVerified": true,
+    "RunId": "52778544880",
+    "BuildAttempted": true,
+    "BuildExecuted": true,
+    "StockBuild": {
+      "Id": "BUILD-05",
+      "Status": "PASS",
+      "Stage": "complete",
+      "Reason": null,
+      "Tag": "v1.76.1",
+      "Commit": "90b51bb9bccc1df9ab0edb9524b30345315ab00b",
+      "SourceSha256": "94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2",
+      "VendorSha256": "ced1d4ebbdd66e402fb1fa14c1b7f27f04b0c24d0dcdc494fb64812c8274fe9e",
+      "SourceSigner": "FBF737ECE9F8AB18604BD2AC93935E02FF3B54FA",
+      "VendorSigner": "FBF737ECE9F8AB18604BD2AC93935E02FF3B54FA",
+      "GoVersion": "1.27.5",
+      "GoExeSha256": "cd2b16395b939317e74e2237612ebd7a95cca6d423427f71905fb26341cdb109",
+      "GoZipSha256": "d32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1847",
+      "Target": "windows/amd64",
+      "BuildAttempted": true,
+      "BuildExecuted": true,
+      "ArgVectorChecked": true,
+      "ArgVectorExecuted": true,
+      "ArgVector": [
+        "build",
+        "-trimpath",
+        "-mod=vendor",
+        "-buildmode=exe",
+        "-tags",
+        "cmount",
+        "-ldflags",
+        "-s -X github.com/rclone/rclone/fs.Version=v1.76.1",
+        "-o",
+        "dist/rclone-stock.exe",
+        "."
+      ],
+      "ChildSettingsObserved": true,
+      "ChildSettings": {
+        "GOOS": "windows",
+        "GOARCH": "amd64",
+        "CGO_ENABLED": "0",
+        "GOTOOLCHAIN": "local",
+        "GOPROXY": "off",
+        "GOSUMDB": "off",
+        "GOVCS": "*:off"
+      },
+      "OrdinaryExtraction": {
+        "Files": 2850,
+        "Directories": 562,
+        "Bytes": 41878722
+      },
+      "VendorExtraction": {
+        "Files": 8611,
+        "Directories": 1633,
+        "Bytes": 85824103
+      },
+      "RequiredModules": 270,
+      "VendorModules": 270,
+      "BuildExitCode": 0,
+      "VersionExitCode": 0,
+      "Version": "rclone v1.76.1",
+      "Artifact": "dist/rclone-stock.exe",
+      "ArtifactSha256": "b7d140f0e31bbf5d26dcbbfaac2bca2157dbf51bc5767f3cfb4f47441b91504d",
+      "ArtifactBytes": 84347392,
+      "Format": "PE32+",
+      "Machine": "amd64",
+      "SourceTreeBefore": {
+        "Sha256": "c7fceab9fb1f44322f745e941892e7f55177a76ef4d2b87109fe8b028a0bd1e5",
+        "Files": 11461,
+        "Directories": 2196,
+        "Bytes": 127702825
+      },
+      "SourceTreeAfter": {
+        "Sha256": "c7fceab9fb1f44322f745e941892e7f55177a76ef4d2b87109fe8b028a0bd1e5",
+        "Files": 11461,
+        "Directories": 2196,
+        "Bytes": 127702825
+      },
+      "ArchivesUnchanged": true,
+      "VendorPackages": 1187,
+      "GoModSha256": "524c87dc5a14e9933c48e2aeac64397e15fd2023ef315a19e26190928fbc3e64",
+      "StdoutBytes": 0,
+      "StderrBytes": 0,
+      "BuildElapsedMilliseconds": 84953,
+      "LogPath": "reports/build/BUILD-05.native.json",
+      "NoUserConfig": true,
+      "ModuleDownloadDisabled": true,
+      "NoPatch": true,
+      "ArtifactPathValidated": true,
+      "LogPathValidated": true
+    },
+    "ProtectedSentinelUnchanged": true,
+    "NoMachineInstall": true,
+    "NoMachinePathChange": true,
+    "Reason": null
+  },
+  "observed": [
+    "2026-12-30T15:12:34.4469864Z FIXTURE BUILD-05 PASS: actual bounded Windows child streams/nonzero/timeout/cap, synthetic PE and receipt rejection, tree digest mutation detection; no stock compile, no Go execution.",
+    "2026-12-30T15:12:34.4470894Z LIVE SKIP BUILD-05: real stock compile requires separate approved workflow_dispatch at exact reviewed -085 head; ordinary fixture PASS does not satisfy acceptance.",
+    "2026-12-30T15:12:34.4976757Z BUILD-05 : PASS : Exit code 0"
+  ],
+  "scope": "Actual stock baseline only on approved ephemeral hosted runner, official signed source/vendor and pinned Go; never commit EXE or machine install, no personal PC, Google Drive, real mount, credentials or live user app workload. Subsequent Lite Core/Plus build, dependency metrics, runtime and release gates separate. Artifact ZIP digests are distinct from the executable's SHA256."
+}

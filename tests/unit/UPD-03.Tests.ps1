@@ -68,7 +68,21 @@ foreach($customLatest in @('v1.76.1-lite-core','v1.76.1-lite-plus','v1.76.1-beta
     $invalidCount++
 }
 Write-Host ('UPD-03 fixture PASS '+(ConvertTo-Json -InputObject ([ordered]@{Cases=$fixtureCases.ToArray();MalformedRefusals=$invalidCount}) -Depth 5 -Compress))
-$owned=$Live -or ($env:GITHUB_REF_NAME -cmatch '\Abatch/[0-9]{8}(?:-[0-9]{3})+\z' -and $env:GITHUB_REF_NAME -cmatch '-214(?:-|$)')
+function Test-Upd03OwningBranch {
+    param([AllowNull()][string]$EventName,[AllowNull()][string]$HeadRef,[AllowNull()][string]$RefName)
+    # For pull_request, GITHUB_REF_NAME is the merge ref (e.g. 347/merge),
+    # not the reviewed task branch. Use GITHUB_HEAD_REF, never fall back
+    # from a missing or malformed PR head to another unverified ref.
+    $taskBranch=if($EventName -ceq 'pull_request'){$HeadRef}else{$RefName}
+    return ($taskBranch -cmatch '\Abatch/[0-9]{8}(?:-[0-9]{3})+\z' -and $taskBranch -cmatch '-214(?:-|\z)')
+}
+Assert-Upd03Test (Test-Upd03OwningBranch -EventName 'pull_request' -HeadRef 'batch/20261230-214-252' -RefName '347/merge') 'owning PR head ref resolves actual dependency evidence'
+Assert-Upd03Test (-not (Test-Upd03OwningBranch -EventName 'pull_request' -HeadRef 'batch/20261230-213' -RefName 'batch/20261230-214')) 'non-owning PR cannot fall back to ref name'
+Assert-Upd03Test (-not (Test-Upd03OwningBranch -EventName 'pull_request' -HeadRef '' -RefName 'batch/20261230-214')) 'missing PR head fails closed'
+Assert-Upd03Test (-not (Test-Upd03OwningBranch -EventName 'pull_request' -HeadRef 'other/batch/20261230-214' -RefName '347/merge')) 'unanchored PR branch refused'
+Assert-Upd03Test (-not (Test-Upd03OwningBranch -EventName 'pull_request' -HeadRef 'batch/20261230-2140' -RefName '347/merge')) 'non-exact task token refused'
+Assert-Upd03Test (Test-Upd03OwningBranch -EventName 'push' -HeadRef '' -RefName 'batch/20261230-214') 'ordinary non-PR exact branch'
+$owned=$Live -or (Test-Upd03OwningBranch -EventName $env:GITHUB_EVENT_NAME -HeadRef $env:GITHUB_HEAD_REF -RefName $env:GITHUB_REF_NAME)
 if(-not $owned){Write-Host 'UPD-03 actual dependency evidence not requested.';exit 0}
 # The dependency evidence is historical and exact, not a new latest release
 # API check nor user-PC inspection. Only known tracked report/source/tests

@@ -1,0 +1,22 @@
+{
+  "id": "COM-03",
+  "issue": 33,
+  "pull_request": 270,
+  "status": "PASS",
+  "scope": "Standalone PowerShell component on Windows CI (not a live mount or user data test)",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/COM-03.Tests.ps1",
+  "expected": "Exit code 0; all positive and negative assertions hold",
+  "actual": "Exit code 0",
+  "tested_head": "a1a95f370551dfe85f99b749b88307b022f24895",
+  "source_blob_sha": "620b62fe630c65eee4d847c42c5be805167aee3d",
+  "test_blob_sha": "6c39d31f854416654a5542011bfa5cbc13e91ced",
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52718772873",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52718772873/job/163158975807",
+  "artifact_name": "windows-unit-evidence-52718772873-1",
+  "artifact_id": 18228045809,
+  "artifact_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52718772873/artifacts/18228045809",
+  "artifact_status_at_check": "available",
+  "observed": [
+    "2026-12-30T09:12:49.8489034Z COM-03 : PASS : Exit code 0"
+  ]
+}

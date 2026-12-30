@@ -1,0 +1,24 @@
+{
+  "id": "UPD-07",
+  "issue": 222,
+  "status": "PASS",
+  "tested_head": "4b6f31ac591702f5056fab9965a6fc0783a1a42a",
+  "runner": "Windows GitHub Actions",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/UPD-07.Tests.ps1",
+  "expected": "Public official issue/PR GET with bounded module filtering; preserve source/status/date/scope and distinguish unverified reports from verified bugs or accepted patches.",
+  "actual": "Official public GET returned five leads, fixture classifier and isolation guards passed; no leads verified or applied.",
+  "observed": {
+    "liveMarker": "2026-12-30T11:34:33.9158756Z UPD-07 LIVE PASS: official public GET returned 5"
+  },
+  "scope": "Actual public read-only official upstream data and disposable fixtures. No upstream changes, patch application, candidate promotion, release or real userdata; this is not proof that a reported issue affects the local build or actual runtime.",
+  "tested_blob_shas": {
+    "scripts/components/upd/UPD-07.ps1": "fcd7b4d2d3a43cd3c8490794ba32d796d09a274a",
+    "tests/unit/UPD-07.Tests.ps1": "592c5fc54f13f8f9b77f5c14b5d981c711b9ed99"
+  },
+  "run_id": 52741206259,
+  "job_id": 163234604016,
+  "artifact_id": 18235963653,
+  "artifact_digest": "sha256:ae40f4e486bd7567775b44a98d547780eba04a95727bcf412f7e5962b7684dc5",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52741206259/job/163234604016",
+  "evidence": "2026-12-30T11:34:34.7831085Z UPD-07 : PASS : Exit code 0"
+}

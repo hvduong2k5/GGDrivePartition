@@ -1,0 +1,111 @@
+{
+  "id": "UPD-08",
+  "issue": 225,
+  "pull_request": 312,
+  "status": "PASS",
+  "mappingStatus": "PASS",
+  "regressionGate": "BLOCKED",
+  "verifiedReproductions": 0,
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/UPD-08.Tests.ps1 (actual issue-token live branch)",
+  "expected": "Map six canonical upstream public issue/PR identifiers to corresponding project regression test requirements, current official statuses with correct type and URL, profile applicability, unknown and blocked reproduction status where not executed, bounded isolated valid/error fixtures. Never infer a released fix or runtime pass from public status or static test.",
+  "actual": "2026-12-30T11:57:37.3619085Z UPD-08 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "tested_head": "7195c9da3e45d0423585a995e0507ea4c67545ef",
+  "task_commits": [
+    "7195c9da3e45d0423585a995e0507ea4c67545ef"
+  ],
+  "tested_blob_shas": {
+    "scripts/components/upd/UPD-08.ps1": "06d23770eb19c757c6c690f06e784ef705f95b1b",
+    "tests/unit/UPD-08.Tests.ps1": "526438177bedea3525bea04f3fb46d616ee3cd2d"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52744772610",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52744772610/job/163246633487",
+  "artifact": {
+    "id": 18238029478,
+    "digest": "sha256:6ac796910539ff2fa5a67ca1b9f3b8052afbaebfd1c75de218f2a98ae614ff31"
+  },
+  "observed": [
+    "2026-12-30T11:57:30.8629926Z UPD-08 FIXTURES PASS: map six canonical task requirements, profile applicability, public-state distinctions and scope/failure controls; no actual reproduction proof.",
+    "2026-12-30T11:57:37.2762888Z ACTUAL UPD-08 PASS: tag=v1.76.1; mapping=PASS; live-status=6/6; states=10806:pull_request/open,9943:issue/open,10186:issue/open,10791:issue/open,10803:issue/open,10731:issue/open; regression=BLOCKED; reproductions=0; no runtime test or released fix claimed",
+    "2026-12-30T11:57:37.2797687Z PASS UPD-08: requirement mapping fixture controls; actual official status proof separate; reproduction UNKNOWN/BLOCKED.",
+    "2026-12-30T11:57:37.3619085Z UPD-08 : PASS : Exit code 0"
+  ],
+  "actualMapping": {
+    "version": "v1.76.1",
+    "mappingStatus": "PASS",
+    "observedStatusCount": 6,
+    "regressionGate": "BLOCKED",
+    "verifiedReproductions": 0,
+    "appliedPatch": false,
+    "releasedFixVerified": false,
+    "requirements": [
+      {
+        "number": 10806,
+        "kind": "pull_request",
+        "remoteState": "open",
+        "testId": "FS-21",
+        "testIssue": 155,
+        "source": "https://github.com/rclone/rclone/pull/10806",
+        "applicable": "Core/Plus relevant",
+        "reproductionStatus": "UNKNOWN",
+        "executionStatus": "BLOCKED"
+      },
+      {
+        "number": 9943,
+        "kind": "issue",
+        "remoteState": "open",
+        "testId": "FS-18",
+        "testIssue": 150,
+        "source": "https://github.com/rclone/rclone/issues/9943",
+        "applicable": "Core/Plus relevant",
+        "reproductionStatus": "UNKNOWN",
+        "executionStatus": "BLOCKED"
+      },
+      {
+        "number": 10186,
+        "kind": "issue",
+        "remoteState": "open",
+        "testId": "FS-22",
+        "testIssue": 154,
+        "source": "https://github.com/rclone/rclone/issues/10186",
+        "applicable": "Core/Plus relevant",
+        "reproductionStatus": "UNKNOWN",
+        "executionStatus": "BLOCKED"
+      },
+      {
+        "number": 10791,
+        "kind": "issue",
+        "remoteState": "open",
+        "testId": "FS-22",
+        "testIssue": 154,
+        "source": "https://github.com/rclone/rclone/issues/10791",
+        "applicable": "Core/Plus relevant",
+        "reproductionStatus": "UNKNOWN",
+        "executionStatus": "BLOCKED"
+      },
+      {
+        "number": 10803,
+        "kind": "issue",
+        "remoteState": "open",
+        "testId": "MNT-07",
+        "testIssue": 113,
+        "source": "https://github.com/rclone/rclone/issues/10803",
+        "applicable": "Core/Plus relevant",
+        "reproductionStatus": "UNKNOWN",
+        "executionStatus": "BLOCKED"
+      },
+      {
+        "number": 10731,
+        "kind": "issue",
+        "remoteState": "open",
+        "testId": "FS-05",
+        "testIssue": 139,
+        "source": "https://github.com/rclone/rclone/issues/10731",
+        "applicable": "Plus only when Union selected",
+        "reproductionStatus": "UNKNOWN",
+        "executionStatus": "BLOCKED"
+      }
+    ]
+  },
+  "scope": "PASS applies only to Get-RegressionTestRequirements mapping and latest actual public metadata. All six observed open (one PR, five issues). Corresponding test task IDs #155,#150,#154 (two),#113,#139 checked against canonical project issues. MNT-07 static guard is not actual runtime reproduction. Actual regression gate BLOCKED; all applicable reproductions UNKNOWN, Union unselected profiles SKIP. No runtime mount or real Drive data, no build execution, applied patch or released fix."
+}

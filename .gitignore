@@ -1,0 +1,40 @@
+# Runtime/private configuration (only named public schema/manifests are tracked)
+/config/*
+!/config/.gitkeep
+!/config/mount-profile.example.json
+!/config/modules-core.json
+!/config/modules-plus.json
+!/config/upstream-lock.json
+# Local credentials, caches and detached build artifacts
+.env
+.env.*
+*.conf
+*.token
+*.tokens
+*.pem
+*.key
+*.pfx
+*.p12
+token.json
+tokens.json
+credentials.json
+secrets.json
+rclone.conf*
+cache/
+.cache/
+.vfs/
+.ggdrivepartition-workspace
+/upstream/*
+!/upstream/.gitkeep
+/work/*
+!/work/.gitkeep
+/dist/*
+!/dist/.gitkeep
+*.exe
+*.msi
+*.dll
+*.zip
+*.tar.gz
+*.log
+*.tmp
+# Keep reports explicitly reviewed and sanitized before commit.

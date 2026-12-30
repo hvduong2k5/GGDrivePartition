@@ -1,0 +1,52 @@
+{
+  "id": "UPD-06",
+  "issue": 223,
+  "pull_request": 311,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/UPD-06.Tests.ps1 (actual issue-token live branch)",
+  "expected": "Classify official upstream release notes and advisory/changelog evidence by Drive, VFS, WinFspGlue, OAuth, Crypt, Union, removed modules, unknown; preserve exact provenance and published evidence, unknown requires review. Multi-category and safety fixture controls pass. Never treat lead or classification as confirmed fix or release approval.",
+  "actual": "2026-12-30T11:50:26.2475657Z UPD-06 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "tested_head": "17ae4c60006b6dceaec8b61dbaf4fd9a420aef9f",
+  "task_commits": [
+    "17ae4c60006b6dceaec8b61dbaf4fd9a420aef9f"
+  ],
+  "tested_blob_shas": {
+    "scripts/components/upd/UPD-06.ps1": "454dc52fe0226733b654f2200d67746954ff1768",
+    "tests/unit/UPD-06.Tests.ps1": "bdcdda19f7245c364d8097c986bb788e2c380bf6"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52743694425",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52743694425/job/163243006913",
+  "artifact": {
+    "id": 18238350872,
+    "digest": "sha256:ded612d2a43ca77a5cf211942784db98e218da4e3d61a0d306d4eb18a7401744"
+  },
+  "observed": [
+    "2026-12-30T11:50:23.8153270Z UPD-06 FIXTURES PASS: multi-category relevance, unknown review, published advisory evidence only, provenance validation; not actual official-input acceptance.",
+    "2026-12-30T11:50:26.1634855Z ACTUAL UPD-06 PASS: tag=v1.76.1; release body SHA256=0c1816871e62fd0471d63f30b9b1ffee1c0c225665df581a0835e6b65dfd739b; entries=125; Drive=4,VFS=3,WinFspGlue=0,OAuth=1,Crypt=0,Union=0,RemovedModules=15,Unknown=102; unknown-review=102; source=https://github.com/rclone/rclone/releases/tag/v1.76.1; advisory=https://api.github.com/repos/rclone/rclone/security-advisories; changelog=https://raw.githubusercontent.com/rclone/rclone/v1.76.1/docs/content/changelog.md; no patch or release",
+    "2026-12-30T11:50:26.1672222Z PASS UPD-06: classification fixture controls; actual official proof separate as required.",
+    "2026-12-30T11:50:26.2475657Z UPD-06 : PASS : Exit code 0"
+  ],
+  "actualClassification": {
+    "version": "v1.76.1",
+    "bodySHA256": "0c1816871e62fd0471d63f30b9b1ffee1c0c225665df581a0835e6b65dfd739b",
+    "entries": 125,
+    "categoryCounts": {
+      "Drive": 4,
+      "VFS": 3,
+      "WinFspGlue": 0,
+      "OAuth": 1,
+      "Crypt": 0,
+      "Union": 0,
+      "RemovedModules": 15,
+      "Unknown": 102
+    },
+    "unknownReview": 102,
+    "officialRelease": "https://github.com/rclone/rclone/releases/tag/v1.76.1",
+    "officialAdvisories": "https://api.github.com/repos/rclone/rclone/security-advisories",
+    "officialChangelog": "https://raw.githubusercontent.com/rclone/rclone/v1.76.1/docs/content/changelog.md",
+    "released": false,
+    "appliedPatch": false
+  },
+  "scope": "Actual official source retrieval plus isolated classification; 125 entries, 102 unknown require review. Categories without actual observations covered by deterministic positive/negative fixtures; zero count is not proof no related issue exists. No patch, candidate approval, release, build, runtime mount or user data."
+}

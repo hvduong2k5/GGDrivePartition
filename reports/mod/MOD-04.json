@@ -1,0 +1,21 @@
+{
+  "id": "MOD-04",
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/MOD-04.Tests.ps1",
+  "expected": "Actual Core/Plus manifests pass; duplicates after trim/case/NFC rejected independently per list with warning identifier locations; no mutation or raw secret echo.",
+  "actual": "PASS MOD-04: actual manifests, case/trim/Unicode duplicates with safe ID locations, no cross-list collision; exit code 0",
+  "environment": "GitHub Actions windows-latest, PowerShell 7",
+  "tested_head": "d5e63573b7ec42e89a6486c0f61716100c9a14a9",
+  "source_blob": {
+    "path": "scripts/components/mod/MOD-04.ps1",
+    "sha": "5f7c2c48f7e08250fbe86208f03eb82c525ff102"
+  },
+  "test_blob": {
+    "path": "tests/unit/MOD-04.Tests.ps1",
+    "sha": "475b5036d5f8974ba24e50fb18511cae0ebd306e"
+  },
+  "workflow_run": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52722874527",
+  "job": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52722874527/job/163172782808",
+  "artifact": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52722874527/artifacts/18229121825",
+  "scope": "Read-only manifest duplicate check, separate from MOD-05 allowlist validation."
+}

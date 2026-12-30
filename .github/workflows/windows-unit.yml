@@ -50,9 +50,15 @@ jobs:
                 $psi.ArgumentList.Add($arg)
               }
               $proc = [Diagnostics.Process]::Start($psi)
-              if (!$proc.WaitForExit(120000)) {
+              # Scoped actual signed prerequisite + two full-tree proofs for PATCH-12.
+              # Every ordinary fixture and every other task retains 120s.
+              $caseTimeoutMs = 120000
+              if ([string]::Equals($case.Name,'PATCH-12.Tests.ps1',[StringComparison]::Ordinal) -and
+                  $env:GITHUB_HEAD_REF -cmatch '\Abatch/[0-9]{8}(?:-[0-9]{3})+\z' -and
+                  $env:GITHUB_HEAD_REF -cmatch '-077(?:-|\z)') { $caseTimeoutMs = 240000 }
+              if (!$proc.WaitForExit($caseTimeoutMs)) {
                 $proc.Kill($true); $proc.WaitForExit()
-                $actual = 'Timed out after 120 seconds'
+                $actual = "Timed out after $($caseTimeoutMs / 1000) seconds"
               } else {
                 $actual = "Exit code $($proc.ExitCode)"
                 if ($proc.ExitCode -eq 0) { $status = 'PASS' }

@@ -1,0 +1,32 @@
+{
+  "id": "MNT-07",
+  "issue": 113,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/MNT-07.Tests.ps1",
+  "expected": "All assertions pass; process exits 0.",
+  "actual": "GitHub Actions Windows unit job: MNT-07 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "pull_request": 291,
+  "source_head": "1b115b634ba2ee4733509c38a3d6cec68966fec5",
+  "tested_blob_shas": {
+    "scripts/components/mnt/MNT-07.ps1": "f9866515912f563e8f31894e873a60a9002adbfb",
+    "tests/unit/MNT-07.Tests.ps1": "604d82bbaa8468a43cbb683a4089c5f5e1e07557",
+    "scripts/components/com/COM-07.ps1": "60225da2e23c026426305386e9bc838db5e349de",
+    "scripts/components/mnt/MNT-01.ps1": "b005ebb545e96d5c4b5ebdb42a5e3e49b8667f8c",
+    "config/mount-profile.example.json": "e5314c61bf3bc5929a734506123495724e57ebb2"
+  },
+  "job": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52720759108/job/163165663478",
+  "artifact": {
+    "id": 18228581827,
+    "name": "windows-unit-evidence-52720759108-1",
+    "digest": "sha256:8acc906c5b078f62ae071319ccfd4cb068069e2de9e4d9e1da2b897f1abe2d01"
+  },
+  "timestamp_utc": "2026-12-30T09:25:25.0522439Z",
+  "cases": [
+    "example, exact chunk cap and disk read-ahead independent of RAM cap",
+    "regression #10803, configured buffer and default Drive chunk exceed finite cap",
+    "explicit upstream unlimited cap and disabled read buffering",
+    "invalid or missing fields, overflow, non-full cache and transfer count rejected"
+  ],
+  "scope": "Pure normalized-profile validation using synthetic profile. No WinFsp mount, no live Drive access, and no runtime measurement. Default Drive upload chunk upper check assumes effective chunk size is 8 MiB; caller must verify or pin that value if backend config overrides. cap=0 means unlimited."
+}

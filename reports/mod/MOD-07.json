@@ -1,0 +1,45 @@
+{
+  "id": "MOD-07",
+  "issue": 64,
+  "pull_request": 309,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/MOD-07.Tests.ps1 (actual issue-token live branch)",
+  "expected": "Actual read-only inventory of verified extracted cmd registry, 78 imports including root/nested packages, bounded AST + package parsing, static Linux mount/Windows cmount tag and primary/alias relationship; unchanged cmd tree SHA.",
+  "actual": "2026-12-30T11:21:37.8264633Z MOD-07 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "tested_head": "7d5018f41b1a369873c874bfb96418426063555d",
+  "task_commits": [
+    "7d5018f41b1a369873c874bfb96418426063555d"
+  ],
+  "tested_blob_shas": {
+    "scripts/components/mod/MOD-07.ps1": "b2e1a82ef94d81bf8a88ecb2007b9bdc53abc520",
+    "tests/unit/MOD-07.Tests.ps1": "2cc4630a2ba80cc3546216b7c1b308f2a72adc1a",
+    "docs/MOD-07-command-inventory.md": "1df9318e465ecb44f73f2435894767272dc2ff96"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52739206900",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52739206900/job/163227904281",
+  "artifact": {
+    "id": 18235768839,
+    "digest": "sha256:7895f6ac12b07820db918679aec8c25cb0aec9629a34df104144778d9c82ab1c"
+  },
+  "observed": [
+    "2026-12-30T11:21:23.5281092Z PASS: fixture registry AST, nested command inventory, helper distinction, Windows build constraints and unchanged source",
+    "2026-12-30T11:21:23.5535191Z PASS: invalid authenticated extraction receipt rejected; source root must be strict lab descendant",
+    "2026-12-30T11:21:24.5043718Z PASS: duplicate, missing and traversal registry imports reject",
+    "2026-12-30T11:21:25.8588650Z PASS: changed mount build constraint and linked subtree refuse scan",
+    "2026-12-30T11:21:36.9614651Z ACTUAL MOD-07 PASS: tag=v1.76.1; signedArchiveSha256=94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2; registeredImports=78; packages=92; goFiles=199; directories=98; cmdTreeSha256BeforeAfter=43ae7d4f240cfb205610097afe247f6aeb995fc339dee35a46dda1e10190fe64; mountBuild=linux; cmountBuild=cmount && ((linux && cgo) || (darwin && cgo) || (freebsd && cgo) || (openbsd && cgo) || windows); observedWindowsPrimary=mount; observedAlias=cmount; runtimeVerified=false",
+    "2026-12-30T11:21:37.8264633Z MOD-07 : PASS : Exit code 0"
+  ],
+  "scope": "Actual signed extracted source command inventory, 78 import paths,92 package directories,199 Go files,98 scanned directories, static metadata for mount/cmount. No runtime mount proof, upstream build/execution, user data or source changes.",
+  "actualRegistryInventory": {
+    "sha": "94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2",
+    "registeredImports": 78,
+    "packages": 92,
+    "goFiles": 199,
+    "directories": 98,
+    "cmdTreeSha": "43ae7d4f240cfb205610097afe247f6aeb995fc339dee35a46dda1e10190fe64",
+    "mountBuild": "linux",
+    "cmountBuild": "cmount && ((linux && cgo) || (darwin && cgo) || (freebsd && cgo) || (openbsd && cgo) || windows)",
+    "runtimeVerified": false
+  }
+}

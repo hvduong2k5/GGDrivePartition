@@ -1,0 +1,45 @@
+{
+  "id": "SRC-07",
+  "issue": 51,
+  "pull_request": 307,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/SRC-07.Tests.ps1 (actual issue-token live branch)",
+  "expected": "Exact published rclone-v1.76.1 source artifact, 17,326,632 bytes, fresh authenticated publisher SHA-2 signature/pinned full signer and signed plaintext expected digest, COM10 local archive comparison true; fixture mismatch/tamper/missing provenance/invalid path fail closed.",
+  "actual": "2026-12-30T11:01:24.9884009Z SRC-07 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "tested_head": "ae5f6fa0009cfc7e5f2aa1710c3c460de881c8dd",
+  "task_commits": [
+    "ae5f6fa0009cfc7e5f2aa1710c3c460de881c8dd"
+  ],
+  "tested_blob_shas": {
+    "scripts/components/src/SRC-07.ps1": "630bc79d0739b1925420ac02d350c2c1ff3dc2d3",
+    "tests/unit/SRC-07.Tests.ps1": "159c809009575aa6abb62061be48566392998ae4"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52735992418",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52735992418/job/163217151947",
+  "artifact": {
+    "id": 18233204335,
+    "digest": "sha256:6988d185c74af68d592d4a97e3abf58567af3c4a49f12174b4d678218c141f89"
+  },
+  "observed": [
+    "2026-12-30T11:01:20.5410739Z FIXTURE SRC-07 PASS: exact hash, failed mismatch/tamper, invalid assertion/path and signed provenance controls (mock only).",
+    "2026-12-30T11:01:24.9127207Z ACTUAL SRC-07 PASS: {\"Id\":\"SRC-07\",\"Status\":\"PASS\",\"Version\":\"v1.76.1\",\"Artifact\":\"rclone-v1.76.1.tar.gz\",\"Bytes\":17326632,\"HashVerified\":true,\"ExpectedHash\":\"94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2\",\"SignatureHashAlgorithm\":\"8\",\"SourceUrl\":\"https://downloads.rclone.org/v1.76.1/SHA256SUMS\",\"SignerFingerprint\":\"FBF737ECE9F8AB18604BD2AC93935E02FF3B54FA\",\"PrimaryFingerprint\":\"FBF737ECE9F8AB18604BD2AC93935E02FF3B54FA\",\"Reason\":null}",
+    "2026-12-30T11:01:24.9203212Z PASS SRC-07: authenticated digest contract, fixture integrity and guarded verification",
+    "2026-12-30T11:01:24.9884009Z SRC-07 : PASS : Exit code 0"
+  ],
+  "actualArchiveVerification": {
+    "Id": "SRC-07",
+    "Status": "PASS",
+    "Version": "v1.76.1",
+    "Artifact": "rclone-v1.76.1.tar.gz",
+    "Bytes": 17326632,
+    "HashVerified": true,
+    "ExpectedHash": "94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2",
+    "SignatureHashAlgorithm": "8",
+    "SourceUrl": "https://downloads.rclone.org/v1.76.1/SHA256SUMS",
+    "SignerFingerprint": "FBF737ECE9F8AB18604BD2AC93935E02FF3B54FA",
+    "PrimaryFingerprint": "FBF737ECE9F8AB18604BD2AC93935E02FF3B54FA",
+    "Reason": null
+  },
+  "scope": "Actual official source archive was downloaded into isolated Windows fixture and byte-for-byte SHA-256 digest matched freshly authenticated publisher checksum. No extraction or source execution, no upstream edits or user data. Synthetic negative cases are fixture-only and not real publisher metadata."
+}

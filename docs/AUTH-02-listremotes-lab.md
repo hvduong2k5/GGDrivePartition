@@ -1,0 +1,23 @@
+# AUTH-02 synthetic-only listremotes lab
+
+Requires accepted #99 AUTH-01 exact explicit config-location contract. Ordinary Windows unit CI uses synthetic parser inputs and native single-link fixture guards; no executable starts. Actual execution requires separate explicit approved manual task `-100`, exact reviewed `batch/YYYYMMDD-100` branch and full lowercase SHA, confirmation `AUTH02-SYNTHETIC-LISTREMOTES-THREE-RETAINED-ARTIFACTS`, workflow `auth02-listremotes-lab.yml`. Only a disposable GitHub-hosted Windows 2025 x64 runner. No self-hosted or personal machine, install, elevation, user config/aliases, account, OAuth, Drive API, mount, actual remote, or production release. This component deliberately does not read or list real user config; later user-authorized account configuration is separate.
+
+Exact byte-identical 8013-character retained artifact transport helper bodies from accepted BUILD-14 runtime Git blob `693887c7e261e6432ffa82bf7eee2d4066a67b11`, previously matched BUILD-08. Permissions contents:read/actions:read only, exact official pinned retained same-repo archive IDs, no auth forwarded to CDN, token removed before facade load and cleared after materialization. Fresh approved private workspace, protected synthetic sentinel and all actual three archive/EXE hashes checked before and after. Expired/missing/mismatched input blocks; never rebuild, substitute an artifact or upload executable/config files.
+
+Public `Get-ConfiguredRemotes` accepts exact verified artifact path, marked workspace/LabRoot/ProtectedRoots, exact ConfigPath, reviewed FixtureKind (missing/empty/synthetic) and explicit ApprovedDisposableLab. Reuses fresh AUTH-01 path plan and BUILD-08 actual artifact checks. Config paths under workspace/config only: `auth02-missing.conf` (must not exist; return empty without running any EXE), `auth02-empty.conf` (zero bytes), `auth02-synthetic.conf` (two exact fake aliases, type labels only, no backend options, tokens, user aliases, descriptions, client IDs or credentials). Existing synthetic config is verified byte-for-byte against known fixed fixture, using native no-follow single-link locked handle before/after; unexpected content is rejected without reporting it. No real config is read. Do not fall back to any default config. Executable-adjacent config must be absent. Native retained EXE handle stays locked and exact SHA/length verified before/after child. Config and EXE unchanged.
+
+Only approved actual child command, fixed typed argv, no arbitrary arguments:
+
+```text
+<exact verified dist executable> --config <exact private synthetic config> --cache-dir <private cache> --temp-dir <private temp> --log-level ERROR listremotes
+```
+
+No filters, `--long`, `--json`, remote argument, config dump, authentication, backend creation, or network command. Pinned upstream default `listremotes` calls config.GetRemotes, which lists file/environment section names/type/description without instantiating backend; plain output prints names only. Minimal cleared environment using fresh private home/appdata/cache/tmp and explicit config, no inherited token, proxy or RCLONE_CONFIG_* remote values, stdin closed. Bounded accepted child output ≤16KiB per stream, 20-second usual timeout/30 max, direct no shell. This is not an OS-level network sandbox; execute only exact approved retained binaries with fixed source-confirmed local list command.
+
+Strict parser accepts only exact expected names `ggdp_fixture_drive`, `ggdp_fixture_local` with final colon and LF/CRLF; empty expected output for empty config. Unknown, sensitive-looking, malformed, non-ASCII, duplicate or extra lines block the result; raw stdout/stderr/config never logged or retained. The fake type=drive label is not evidence of authenticated Google Drive access. Actual lab obtains 6 local listremotes invocations (empty/synthetic per Stock/Core/Plus) and 3 missing-config empty results without invocation. Accepted evidence includes exact synthetic alias names only, relative fixture paths, counts, exact input/archive provenance, immutable synthetic config/EXE hashes, exit code, stream byte counts and protected sentinel status, not raw output or actual user paths. Failure or unavailable artifact cannot close #100.
+
+Official pinned source:
+- https://github.com/rclone/rclone/blob/90b51bb9bccc1df9ab0edb9524b30345315ab00b/cmd/listremotes/listremotes.go
+- https://github.com/rclone/rclone/blob/90b51bb9bccc1df9ab0edb9524b30345315ab00b/fs/config/config.go
+- https://github.com/rclone/rclone/blob/90b51bb9bccc1df9ab0edb9524b30345315ab00b/fs/config/configfile/configfile.go
+- https://rclone.org/drive/

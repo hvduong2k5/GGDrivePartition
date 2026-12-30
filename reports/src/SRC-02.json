@@ -1,0 +1,23 @@
+{
+  "id": "SRC-02",
+  "issue": 46,
+  "pull_request": 294,
+  "status": "PASS",
+  "scope": "Windows CI local fixture release-list selection; no network, upstream writes, installation or mount",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/SRC-02.Tests.ps1",
+  "expected": "Exit code 0 after exact stable selection and report save, beta/draft/missing/duplicate/unofficial/invalid metadata rejection, prior report preservation and explicit older version selection",
+  "actual": "Exit code 0",
+  "tested_head": "58a705a7ce49c433c277c50f101aa7409ae1afea",
+  "source_blob_sha": "f21ac751ef1d0c9d40f3a5c6e44c4a99fdf9d87a",
+  "test_blob_sha": "141d7c7fe4787994b0d8c0ac903ea721d69a28b7",
+  "dependency_blob_sha": "ca7ea9819b8667fec904b3ecc3cb6622d7a1f858",
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52721558662",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52721558662/job/163168378372",
+  "artifact_name": "windows-unit-evidence-52721558662-1",
+  "artifact_id": 18228463416,
+  "artifact_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52721558662/artifacts/18228463416",
+  "artifact_status_at_check": "available",
+  "observed": [
+    "2026-12-30T09:30:39.0183432Z SRC-02 : PASS : Exit code 0"
+  ]
+}

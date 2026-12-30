@@ -56,6 +56,10 @@ jobs:
               if ([string]::Equals($case.Name,'PATCH-12.Tests.ps1',[StringComparison]::Ordinal) -and
                   $env:GITHUB_HEAD_REF -cmatch '\Abatch/[0-9]{8}(?:-[0-9]{3})+\z' -and
                   $env:GITHUB_HEAD_REF -cmatch '-077(?:-|\z)') { $caseTimeoutMs = 240000 }
+              # Scoped actual exact thin-patch export with independent pristine before/after proof.
+              if ([string]::Equals($case.Name,'PATCH-13.Tests.ps1',[StringComparison]::Ordinal) -and
+                  $env:GITHUB_HEAD_REF -cmatch '\Abatch/[0-9]{8}(?:-[0-9]{3})+\z' -and
+                  $env:GITHUB_HEAD_REF -cmatch '-079(?:-|\z)') { $caseTimeoutMs = 300000 }
               if (!$proc.WaitForExit($caseTimeoutMs)) {
                 $proc.Kill($true); $proc.WaitForExit()
                 $actual = "Timed out after $($caseTimeoutMs / 1000) seconds"

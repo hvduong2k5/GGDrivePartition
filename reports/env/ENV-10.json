@@ -1,0 +1,31 @@
+{
+  "id": "ENV-10",
+  "issue": 30,
+  "pull_request": 303,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/ENV-10.Tests.ps1 (actual issue-token scope via GITHUB_HEAD_REF)",
+  "expected": "Windows local marked workspace strict descendant + disjoint protected roots; reparse/escape/unmarked/unknown volume denied, fixture data unchanged.",
+  "actual": "2026-12-30T10:18:06.0767164Z ENV-10 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "tested_head": "60b4dc721639f69b50e6a2afa45ed4c9be069c0c",
+  "task_commits": [
+    "73a9c6395ae2c7b74a11684468f82dcff91ec4e5",
+    "71f4a092226af8af8700e4bf3514826bda56d1c9"
+  ],
+  "tested_blob_shas": {
+    "scripts/components/env/ENV-10.ps1": "c7748951461bbb18a97111b1d3424d09d3d2c1c7",
+    "tests/unit/ENV-10.Tests.ps1": "7e411896847bd94152f93b13a8d0066a0b32ad4d"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52729209696",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52729209696/job/163194156172",
+  "artifact": {
+    "id": 18231642036,
+    "digest": "sha256:d187d20796ab2880aa944f7925809a109da96400f63db39b9f804a30fe8f6be0",
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52729209696/artifacts/18231642036"
+  },
+  "observed": [
+    "2026-12-30T10:18:06.0280298Z ENV-10 PASS: local lab workspace only, protected roots disjoint, invalid/linked roots rejected.",
+    "2026-12-30T10:18:06.0767164Z ENV-10 : PASS : Exit code 0"
+  ],
+  "scope": "Actual Windows disposable workspace and fixture reparse/negative cases; not any real mounted drive or user data."
+}

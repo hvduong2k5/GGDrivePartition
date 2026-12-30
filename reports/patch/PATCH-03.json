@@ -1,0 +1,26 @@
+{
+  "id": "PATCH-03",
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/PATCH-03.Tests.ps1",
+  "expected": "Accept ordinary Go package clauses, comments, BOM, Unicode letters and explicit/implicit semicolon; reject invalid/missing/keyword package identifiers, invalid UTF-8, missing file.",
+  "actual": "All positive and negative controls passed; Windows workflow log: PATCH-03 : PASS : Exit code 0",
+  "environment": "GitHub Actions windows-latest, PowerShell 7",
+  "tested_head": "62830600f4d8a8475d2b5c9189013e497bc3f7ee",
+  "source_blob": {
+    "path": "scripts/components/patch/PATCH-03.ps1",
+    "sha": "ffb943c16f4b01962b7563374a0b3c08061646db"
+  },
+  "test_blob": {
+    "path": "tests/unit/PATCH-03.Tests.ps1",
+    "sha": "4c58141a7d84de9d4ca789209a6a78e7949126d1"
+  },
+  "upstream": {
+    "registry": "https://github.com/rclone/rclone/blob/v1.76.1/cmd/all/all.go",
+    "blob": "d17601dfe153bf2a91ee97d2960f701d748e651a",
+    "declaration": "package all"
+  },
+  "workflow_run": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52718681315",
+  "job": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52718681315/job/163158667923",
+  "artifact": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52718681315/artifacts/18227615825",
+  "scope": "Reads Go source only; no change to upstream registry, OAuth, VFS, cache, or drivers. No live Google Drive/WinFsp test; those are outside PATCH-03."
+}

@@ -281,27 +281,90 @@ function Test-Build08Artifacts {
     [pscustomobject]@{Id='BUILD-08';Status=$status;Artifacts=$records;NoExecution=$true;RuntimeVerified=$false}
 }
 
+function Get-Build08SafeExceptionClass {
+    param([Exception]$Exception)
+    # Classify only a fixed taxonomy. Never echo raw exception messages,
+    # inner messages, response bodies, file paths, request URI or token.
+    $current=$Exception
+    $observed='other'
+    for ($index=0;$index -lt 6 -and $null -ne $current;$index++) {
+        if ($current -is [OperationCanceledException] -or $current -is [TimeoutException]) { return 'deadline' }
+        if ($current -is [Net.Http.HttpRequestException]) { return 'http-transport' }
+        if ($current -is [UnauthorizedAccessException]) { return 'access-denied' }
+        if ($current -is [ObjectDisposedException]) { return 'stream-disposed' }
+        if ($current -is [IO.IOException]) { $observed='io' }
+        elseif ($current -is [ArgumentException] -and $observed -ceq 'other') { $observed='argument' }
+        elseif ($current -is [InvalidOperationException] -and $observed -ceq 'other') { $observed='invalid-operation' }
+        $current=$current.InnerException
+    }
+    return $observed
+}
+function Get-Build08CopyDiagnostic {
+    param([Exception]$Exception)
+    $current=$Exception
+    for ($index=0;$index -lt 6 -and $null -ne $current;$index++) {
+        $data=$current.Data
+        if ($data.Contains('GGDPBuild08CopyV1') -and $data['GGDPBuild08CopyV1'] -eq $true) {
+            $phase=[string]$data['Phase'];$code=[string]$data['Code'];$kind=[string]$data['Kind']
+            $expected=[long]$data['ExpectedBytes'];$read=[long]$data['ReadBytes'];$written=[long]$data['WrittenBytes']
+            $expectedSha=[string]$data['ExpectedSha256'];$actualSha=$data['ActualSha256']
+            if ($phase -cnotin @('read','hash','write','eof','digest','flush','receipt') -or
+                $code -cnotin @('stream-error','short-input','long-input','invalid-count','digest-mismatch') -or
+                $kind -cnotin @('other','deadline','http-transport','access-denied','stream-disposed','io','argument','invalid-operation') -or
+                $expected -lt 1 -or $expected -gt 512MB -or $read -lt 0 -or $read -gt $expected -or $written -lt 0 -or $written -gt $read -or
+                $expectedSha -cnotmatch '\A[0-9a-f]{64}\z' -or
+                ($null -ne $actualSha -and ($actualSha -isnot [string] -or $actualSha -cnotmatch '\A[0-9a-f]{64}\z' -or $read -ne $expected))) {
+                return $null
+            }
+            return [pscustomobject]@{Phase=$phase;Code=$code;Kind=$kind;ExpectedBytes=$expected;ReadBytes=$read;WrittenBytes=$written;ExpectedSha256=$expectedSha;ActualSha256=$actualSha}
+        }
+        $current=$current.InnerException
+    }
+    return $null
+}
 function Copy-Build08ExactStream {
     param([IO.Stream]$InputStream,[IO.Stream]$OutputStream,[long]$ExpectedBytes,[string]$ExpectedSha256,[Threading.CancellationToken]$CancellationToken)
-    # Used only for verified archive materialization in an approved lab.
+    # Only exact bytes, bounded by known reviewed length + one EOF probe.
+    # Never emit async void task results into the PowerShell success pipeline.
     if ($ExpectedBytes -lt 1 -or $ExpectedBytes -gt 512MB -or $ExpectedSha256 -cnotmatch '\A[0-9a-f]{64}\z') { throw 'Unsafe copy bound.' }
     $hash=[Security.Cryptography.IncrementalHash]::CreateHash([Security.Cryptography.HashAlgorithmName]::SHA256)
+    [long]$readTotal=0;[long]$writtenTotal=0
+    $phase='read';$code='stream-error';$actualDigest=$null
     try {
-        [long]$total=0;$buffer=[byte[]]::new(1048576)
-        while ($total -lt $ExpectedBytes) {
-            $CancellationToken.ThrowIfCancellationRequested()
-            $limit=[int][Math]::Min($buffer.Length,$ExpectedBytes-$total)
+        $buffer=[byte[]]::new(1048576)
+        while ($readTotal -lt $ExpectedBytes) {
+            $phase='read'
+            [void]$CancellationToken.ThrowIfCancellationRequested()
+            $limit=[int][Math]::Min($buffer.Length,$ExpectedBytes-$readTotal)
             $count=$InputStream.ReadAsync($buffer,0,$limit,$CancellationToken).GetAwaiter().GetResult()
-            if ($count -le 0) { throw 'Actual bytes shorter than reviewed amount.' }
-            $hash.AppendData($buffer,0,$count)
-            $OutputStream.WriteAsync($buffer,0,$count,$CancellationToken).GetAwaiter().GetResult()
-            $total+=$count
+            if ($count -eq 0) { $code='short-input';throw 'Actual bytes shorter than reviewed amount.' }
+            if ($count -isnot [int] -or $count -lt 0 -or $count -gt $limit) { $code='invalid-count';throw 'Invalid bounded stream read count.' }
+            $readTotal+=$count
+            $phase='hash'
+            [void]$hash.AppendData($buffer,0,$count)
+            $phase='write'
+            [void]$OutputStream.WriteAsync($buffer,0,$count,$CancellationToken).GetAwaiter().GetResult()
+            $writtenTotal+=$count
         }
-        if ($InputStream.ReadAsync($buffer,0,1,$CancellationToken).GetAwaiter().GetResult() -ne 0) { throw 'Actual bytes exceed reviewed amount.' }
-        $digest=([Convert]::ToHexString($hash.GetHashAndReset())).ToLowerInvariant()
-        if ($digest -cne $ExpectedSha256) { throw 'Actual copied digest differs from reviewed artifact.' }
-        $OutputStream.FlushAsync($CancellationToken).GetAwaiter().GetResult()
-        [pscustomobject]@{Bytes=$total;Sha256=$digest}
+        $phase='eof'
+        $extra=$InputStream.ReadAsync($buffer,0,1,$CancellationToken).GetAwaiter().GetResult()
+        if ($extra -ne 0) { $code='long-input';throw 'Actual bytes exceed reviewed amount.' }
+        $phase='digest'
+        $actualDigest=([Convert]::ToHexString($hash.GetHashAndReset())).ToLowerInvariant()
+        if ($actualDigest -cne $ExpectedSha256) { $code='digest-mismatch';throw 'Actual copied digest differs from reviewed artifact.' }
+        $phase='flush'
+        [void]$OutputStream.FlushAsync($CancellationToken).GetAwaiter().GetResult()
+        $phase='receipt'
+        return [pscustomobject]@{Bytes=$writtenTotal;Sha256=$actualDigest}
+    } catch {
+        # Sanitized machine diagnostics only. Actual hash is set ONLY after
+        # complete exact-length bytes plus EOF; never a digest of partial data.
+        $safe=[IO.IOException]::new('Bounded exact artifact copy failed.')
+        $safe.Data['GGDPBuild08CopyV1']=$true
+        $safe.Data['Phase']=$phase;$safe.Data['Code']=$code;$safe.Data['Kind']=(Get-Build08SafeExceptionClass -Exception $_.Exception)
+        $safe.Data['ExpectedBytes']=$ExpectedBytes;$safe.Data['ReadBytes']=$readTotal;$safe.Data['WrittenBytes']=$writtenTotal
+        $safe.Data['ExpectedSha256']=$ExpectedSha256;$safe.Data['ActualSha256']=$actualDigest
+        throw $safe
     } finally { $hash.Dispose() }
 }
 function Expand-Build08VerifiedZip {
@@ -322,6 +385,7 @@ function Expand-Build08VerifiedZip {
         Assert-Build08SingleLinkHandle -Stream $archiveStream
         if ($archiveStream.Length -ne $Pin.ArchiveBytes) { throw 'Archive size differs from reviewed.' }
         $archiveFacts=Copy-Build08ExactStream -InputStream $archiveStream -OutputStream ([IO.Stream]::Null) -ExpectedBytes $Pin.ArchiveBytes -ExpectedSha256 $Pin.ArchiveSha256 -CancellationToken $cts.Token
+        if (@($archiveFacts).Count -ne 1 -or $archiveFacts -isnot [pscustomobject]) { throw 'Invalid archive copy receipt.' }
         $archiveStream.Position=0
         $zip=[IO.Compression.ZipArchive]::new($archiveStream,[IO.Compression.ZipArchiveMode]::Read,$true)
         if ($zip.Entries.Count -ne 1) { throw 'Expected exactly one archive member.' }
@@ -338,6 +402,7 @@ function Expand-Build08VerifiedZip {
             $targetStream=[IO.File]::Open($output,'CreateNew','Write','None')
             Assert-Build08SingleLinkHandle -Stream $targetStream
             $facts=Copy-Build08ExactStream -InputStream $memberStream -OutputStream $targetStream -ExpectedBytes $Pin.Bytes -ExpectedSha256 $Pin.Sha256 -CancellationToken $cts.Token
+            if (@($facts).Count -ne 1 -or $facts -isnot [pscustomobject]) { throw 'Invalid member copy receipt.' }
             $targetStream.Flush($true)
         } finally {
             if ($null -ne $targetStream) { $targetStream.Dispose() }

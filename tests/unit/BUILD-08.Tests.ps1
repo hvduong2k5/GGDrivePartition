@@ -91,6 +91,45 @@ try {
         Assert-Throws { Get-Build08FileFacts -Path $core -WorkspaceRoot $scope -ExpectedBytes $bytes.Length -ExpectedSha256 $expected }
         Assert ([IO.File]::ReadAllText($sentinel) -ceq 'protected synthetic fixture remains unchanged')
     } finally { [IO.File]::Delete($core) }
+    # Actual Windows async FileStream, not just MemoryStream/null stream.
+    # Exact receipt count catches leaked VoidTaskResult pipeline objects.
+    $copyPath=Join-Path $scope 'work/copy-async.fixture'
+    $inputStream=[IO.MemoryStream]::new($bytes,$false)
+    $outputStream=[IO.FileStream]::new($copyPath,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None,4096,$true)
+    $copyCts=[Threading.CancellationTokenSource]::new([TimeSpan]::FromSeconds(5))
+    try {
+        $copyReceipt=Copy-Build08ExactStream -InputStream $inputStream -OutputStream $outputStream -ExpectedBytes $bytes.Length -ExpectedSha256 $expected -CancellationToken $copyCts.Token
+        Assert (@($copyReceipt).Count -eq 1 -and $copyReceipt -is [pscustomobject] -and $copyReceipt.Bytes -eq $bytes.Length -and $copyReceipt.Sha256 -ceq $expected)
+        $outputStream.Flush($true)
+    } finally { $inputStream.Dispose();$outputStream.Dispose();$copyCts.Dispose() }
+    Assert ((Get-Sha256 -Path $copyPath) -ceq $expected)
+    # Short/long/digest/cancel/write error diagnostic fixtures: safe counts,
+    # completed digest only; no partial-hash claim.
+    foreach ($case in @('short','long','digest','cancel','write')) {
+        $inputStream=[IO.MemoryStream]::new($bytes,$false)
+        $outputStream=[IO.MemoryStream]::new()
+        $copyCts=[Threading.CancellationTokenSource]::new([TimeSpan]::FromSeconds(5))
+        $wantBytes=$bytes.Length;$wantSha=$expected
+        if ($case -ceq 'short') { $wantBytes++ }
+        elseif ($case -ceq 'long') { $wantBytes-- }
+        elseif ($case -ceq 'digest') { $wantSha='0'*64 }
+        elseif ($case -ceq 'cancel') { $copyCts.Cancel() }
+        elseif ($case -ceq 'write') { $outputStream.Dispose() }
+        $diagnostic=$null
+        try {
+            $null=Copy-Build08ExactStream -InputStream $inputStream -OutputStream $outputStream -ExpectedBytes $wantBytes -ExpectedSha256 $wantSha -CancellationToken $copyCts.Token
+        } catch { $diagnostic=Get-Build08CopyDiagnostic -Exception $_.Exception }
+        finally { $inputStream.Dispose();$outputStream.Dispose();$copyCts.Dispose() }
+        Assert ($null -ne $diagnostic -and $diagnostic.ExpectedBytes -eq $wantBytes -and $diagnostic.ExpectedSha256 -ceq $wantSha)
+        switch -CaseSensitive ($case) {
+            'short' { Assert ($diagnostic.Code -ceq 'short-input' -and $diagnostic.ReadBytes -eq $bytes.Length -and $null -eq $diagnostic.ActualSha256) }
+            'long' { Assert ($diagnostic.Code -ceq 'long-input' -and $diagnostic.ReadBytes -eq $wantBytes -and $null -eq $diagnostic.ActualSha256) }
+            'digest' { Assert ($diagnostic.Code -ceq 'digest-mismatch' -and $diagnostic.ReadBytes -eq $bytes.Length -and $diagnostic.WrittenBytes -eq $bytes.Length -and $diagnostic.ActualSha256 -ceq $expected) }
+            'cancel' { Assert ($diagnostic.Kind -ceq 'deadline' -and $diagnostic.ReadBytes -eq 0 -and $null -eq $diagnostic.ActualSha256) }
+            'write' { Assert ($diagnostic.Phase -ceq 'write' -and $diagnostic.WrittenBytes -eq 0 -and $null -eq $diagnostic.ActualSha256) }
+        }
+    }
+    Write-Output 'PASS fixture only: actual asynchronous Windows FileStream returned one exact receipt; short/long/digest/deadline/write errors report bounded safe facts.'
     # Isolated synthetic ZIP member safety fixture, never an accepted EXE.
     $zipDir=[IO.Directory]::CreateDirectory((Join-Path $scope 'work/artifact-zips')).FullName
     $zipPath=Join-Path $zipDir 'core.zip'

@@ -89,10 +89,22 @@ function Invoke-Build08RetainedZip {
         Assert-Build08SingleLinkHandle -Stream $output
         $stage='archive-copy'
         $facts=Copy-Build08ExactStream -InputStream $networkStream -OutputStream $output -ExpectedBytes $Pin.ArchiveBytes -ExpectedSha256 $Pin.ArchiveSha256 -CancellationToken $deadline.Token
+        $stage='archive-receipt'
+        if (@($facts).Count -ne 1 -or $facts -isnot [pscustomobject] -or $facts.Bytes -ne $Pin.ArchiveBytes -or $facts.Sha256 -cne $Pin.ArchiveSha256) { throw 'Invalid exact archive copy receipt.' }
+        $stage='archive-flush'
         $output.Flush($true)
         return [pscustomobject]@{Profile=$Pin.Profile;ArtifactId=$Pin.ArtifactId;RunId=$Pin.RunId;DispatchHead=$Pin.DispatchHead;TestedHead=$Pin.TestedHead;ExpiresAtUtc=$expiry.UtcDateTime.ToString('o');ArchiveBytes=$facts.Bytes;ArchiveSha256=$facts.Sha256}
     } catch {
-        # Never expose raw exception, token, signed URI, response, or paths.
+        # Fixed-label diagnostics only. Never expose original exception,
+        # token, signed URI, response body, paths or request headers.
+        $profileName=if ($Pin.Profile -cin @('stock','core','plus')) {$Pin.Profile} else {'unknown'}
+        $httpStatus=$null
+        if ($null -ne $response) { $httpStatus=[int]$response.StatusCode }
+        $fileBytes=$null
+        if ($null -ne $output) { try { $fileBytes=$output.Length } catch {} }
+        $copy=Get-Build08CopyDiagnostic -Exception $_.Exception
+        $diagnostic=[ordered]@{Profile=$profileName;Stage=$stage;Kind=(Get-Build08SafeExceptionClass -Exception $_.Exception);HttpStatus=$httpStatus;ExpectedBytes=$Pin.ArchiveBytes;ExpectedSha256=$Pin.ArchiveSha256;ObservedFileBytes=$fileBytes;Copy=$copy}
+        Write-Host ('BUILD-08 COPY DIAGNOSTIC: '+(ConvertTo-Json -InputObject $diagnostic -Depth 4 -Compress))
         throw "BLOCKED: retained artifact unavailable at $stage; no retry or rebuild."
     } finally {
         if ($null -ne $output) { $output.Dispose() }

@@ -1,0 +1,27 @@
+{
+  "id": "COM-09",
+  "issue": 39,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/COM-09.Tests.ps1",
+  "expected": "All assertions pass; process exits 0.",
+  "actual": "GitHub Actions Windows unit job: COM-09 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "pull_request": 271,
+  "source_head": "71ca86bf46dc8b42bbd4398cd57a9a6d0c11048d",
+  "tested_blob_shas": {
+    "scripts/components/com/COM-09.ps1": "325165a0fcfd280736dbc297957cd8c353bb6f5d",
+    "tests/unit/COM-09.Tests.ps1": "b779a089b221ac524aca236de57a8a326f2d2117"
+  },
+  "job": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52718780984/job/163159002755",
+  "artifact": {
+    "id": 18227652049,
+    "name": "windows-unit-evidence-52718780984-1",
+    "digest": "sha256:14184ae7413c0060c61b8fc26be2a976df4cb4097b785691781e47c5f52823b3"
+  },
+  "timestamp_utc": "2026-12-30T09:12:50.6873390Z",
+  "cases": [
+    "known fixture and deterministic digest",
+    "missing file and directory rejected"
+  ],
+  "scope": "Known local fixture and missing/directory cases only. This is not a source authenticity or signature check."
+}

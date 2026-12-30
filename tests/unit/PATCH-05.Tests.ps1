@@ -82,6 +82,8 @@ try {
 
     $isBatch=($env:GITHUB_HEAD_REF -cmatch '^batch/[0-9]{8}(?:-[0-9]{3})+\z' -and $env:GITHUB_HEAD_REF -match '-070(?:-|$)')
     if ($Live -or $isBatch) {
+        $liveTimer=[Diagnostics.Stopwatch]::StartNew()
+        $phaseTimer=[Diagnostics.Stopwatch]::StartNew()
         $saved=Save-UpstreamLockFile -WorkspaceRoot $workspace
         if ($saved.Status -cne 'PASS') { throw 'Accepted SRC-11 lock creation failed.' }
         $locked=$saved.Lock;$tag=$locked['tag'];$assetName=$locked['sourceArchive']
@@ -91,11 +93,36 @@ try {
         $url=Get-SourceDownloadUrl -Version $tag -MetadataPath $snapshot
         $download=Download-SourceArchive -Url $url -Path (Join-Path $workspace "upstream/downloads/$assetName") -MetadataPath $snapshot -TimeoutSeconds 25 -MaxAttempts 1
         if ($download.Status -cne 'PASS' -or $download.Length -ne $locked['sourceArchiveBytes']) { throw 'Locked source download failed.' }
+        Write-Output ("ACTUAL PATCH-05 DOWNLOAD CHECKS: status=PASS; bytes={0}; elapsedMs={1}" -f $download.Length,$phaseTimer.ElapsedMilliseconds)
+        $phaseTimer.Restart()
         $sourceRoot=Join-Path $workspace "upstream/$tag"
         $expanded=Expand-SourceArchive -Path $download.Path -Destination $sourceRoot -LabRoot $lab -ProtectedRoots @($protected) -VerificationTimeoutSeconds 10 -ExtractionTimeoutSeconds 40
         if ($expanded.Status -cne 'PASS' -or $expanded.AuthenticatedDigest -cne $locked['sha256']) { throw 'Official locked source extraction failed.' }
+        Write-Output ("ACTUAL PATCH-05 EXTRACTION CHECKS: status=PASS; files={0}; dirs={1}; bytes={2}; elapsedMs={3}" -f $expanded.Files,$expanded.Directories,$expanded.Bytes,$phaseTimer.ElapsedMilliseconds)
+        $phaseTimer.Restart()
         $copied=Copy-SourceToWorkDirectory -WorkspaceRoot $workspace -Profile core -LabRoot $lab -ProtectedRoots @($protected) -VerificationTimeoutSeconds 10 -HelperTimeoutSeconds 40
-        if ($copied.Status -cne 'PASS') { throw 'Accepted source copy did not pass.' }
+        # Output only strict allowlisted statuses/stages/known SRC-12 safe
+        # reasons; report count/elapsed and digest presence, never raw paths,
+        # exception data, credentials, or remote response bodies.
+        $copyStatus=if ($copied.Status -cin @('PASS','BLOCKED')) {$copied.Status} else {'UNKNOWN'}
+        $copyStage=if ($copied.Stage -cin @('isolation','lock','paths','proof','stage','reference','copy','publish','complete')) {$copied.Stage} else {'unknown'}
+        $copyReason=switch -CaseSensitive ($copied.Reason) {
+            'Source copy refused; see Stage. Existing source/work trees are not overwritten; do not build.' {'SRC12_REFUSED'}
+            'Owned source copy stage cleanup could not be safely confirmed.' {'SRC12_CLEANUP_REFUSED'}
+            default {if ($null -eq $copied.Reason -and $copyStatus -ceq 'PASS') {'NONE'} else {'UNKNOWN'}}
+        }
+        $copyCounts=[ordered]@{}
+        foreach ($countField in @('Files','Directories','Bytes')) {
+            $countValue=$copied.$countField
+            $copyCounts[$countField]=if ($countValue -is [ValueType] -and $countValue -isnot [bool] -and $countValue -ge 0 -and $countValue -le 1TB) {[long]$countValue} else {$null}
+        }
+        $copyDiagnostic=[ordered]@{Status=$copyStatus;Stage=$copyStage;Reason=$copyReason;Counts=$copyCounts;CopyElapsedMs=$phaseTimer.ElapsedMilliseconds;LiveElapsedMs=$liveTimer.ElapsedMilliseconds
+            HelperTimeoutSeconds=40;VerificationTimeoutSeconds=10;ArchiveProofPresent=($copied.AuthenticatedDigest -cmatch '\A[0-9a-f]{64}\z')
+            ReferenceContentHashPresent=($copied.ReferenceContentHash -cmatch '\A[0-9a-f]{64}\z')
+            SourceMetadataHashPresent=($copied.SourceBeforeMetadataHash -cmatch '\A[0-9a-f]{64}\z')
+            DestinationMetadataHashPresent=($copied.DestinationMetadataHash -cmatch '\A[0-9a-f]{64}\z')}
+        Write-Output ('ACTUAL PATCH-05 COPY CHECKS: '+(ConvertTo-Json -InputObject $copyDiagnostic -Depth 5 -Compress))
+        if ($copied.Status -cne 'PASS') { throw 'Accepted source copy did not pass; see bounded copy checks.' }
         $backendPath=Join-Path $copied.Destination 'backend/all/all.go';$cmdPath=Join-Path $copied.Destination 'cmd/all/all.go'
         $originalBackend=Join-Path $sourceRoot 'backend/all/all.go';$originalCmd=Join-Path $sourceRoot 'cmd/all/all.go'
         $before=@(foreach ($registryPath in @($backendPath,$cmdPath,$originalBackend,$originalCmd)) { Get-Sha256 -Path $registryPath })

@@ -1,0 +1,61 @@
+{
+  "id": "SRC-13",
+  "issue": 57,
+  "pull_request": 318,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/SRC-13.Tests.ps1 (owning issue-token actual Windows live)",
+  "expected": "Fresh authentic signed archive reference and genuine SRC12 receipt, independent before/after original exact content/mtime manifest, deliberately change only one work-tree fixture, reject source tamper and unsafe linked/missing evidence cases.",
+  "actual": "2026-12-30T14:22:32.9582556Z SRC-13 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "tested_head": "2562738e011f4279bd25be190bbcd3d92a45c3d0",
+  "task_commits": [
+    "348599eb4dcfdcf612e2a017c20ca79e13321489"
+  ],
+  "tested_blob_shas": {
+    "scripts/components/src/SRC-13.go": "a0eca136fbc64c39ddb8f9ec4c1ae27c77d5cc1b",
+    "scripts/components/src/SRC-13.ps1": "c1e11380cc8dc8d10cafafae11a1da2987f61bdc",
+    "tests/unit/SRC-13.Tests.ps1": "ab776208d5d8c6cf2928efa2fc4f4ae4d4fb2380"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52768631980",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52768631980/job/163327395612",
+  "artifact": {
+    "id": 18248752212,
+    "digest": "sha256:bde665cdf7b9be8e78f73259297479138f4a54c584dcc245c858e75ecb2d138b"
+  },
+  "observed": [
+    "2026-12-30T14:22:11.0044316Z FIXTURE SRC-13 PASS: relative work-only diff, independent source content/file+directory mtime, extra source, hardlink/junction/NFC alias and missing-lock rejection.",
+    "2026-12-30T14:22:31.3910587Z ACTUAL SRC-13 CHECKS: status=PASS; stage=complete; files=2850; dirs=562; bytes=41878722",
+    "2026-12-30T14:22:31.3945830Z ACTUAL SRC-13 PASS: {\"Id\":\"SRC-13\",\"Status\":\"PASS\",\"Stage\":\"complete\",\"Version\":\"v1.76.1\",\"Archive\":\"rclone-v1.76.1.tar.gz\",\"Commit\":\"90b51bb9bccc1df9ab0edb9524b30345315ab00b\",\"AuthenticatedDigest\":\"94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2\",\"Files\":2850,\"Directories\":562,\"Bytes\":41878722,\"OriginalUnchanged\":true,\"ReferenceContentHash\":\"4c2a9d9707691d6466e056f580c24e5eb200105c3e568743ff20973ebffd713f\",\"SourceBeforeContentHash\":\"4c2a9d9707691d6466e056f580c24e5eb200105c3e568743ff20973ebffd713f\",\"SourceAfterContentHash\":\"4c2a9d9707691d6466e056f580c24e5eb200105c3e568743ff20973ebffd713f\",\"SourceBeforeMetadataHash\":\"000c12bd0f7c501320917666d48f03b57c382923e2e680ec480edbc90739bb5a\",\"SourceAfterMetadataHash\":\"000c12bd0f7c501320917666d48f03b57c382923e2e680ec480edbc90739bb5a\",\"WorkContentHash\":\"889222f9a2ee11d47993018b67ab826d1ad62155f495447acbb29413733a96ca\",\"WorkMetadataHash\":\"1d91c3a23078642ff36854c15706244742696046adaef85eb1e204fce1cf2e01\",\"WorkContentChanged\":1,\"WorkAdded\":0,\"WorkRemoved\":0,\"WorkTypeChanged\":0,\"WorkMetadataOnly\":0,\"ChangedOfficialRegistry\":\"backend/all/all.go\",\"SourceRegistryUnchanged\":true,\"NoBuild\":true}",
+    "2026-12-30T14:22:32.9296723Z PASS SRC-13: independently verified original source and relative work-only diff",
+    "2026-12-30T14:22:32.9582556Z SRC-13 : PASS : Exit code 0"
+  ],
+  "actualVerifiedMetadata": {
+    "Id": "SRC-13",
+    "Status": "PASS",
+    "Stage": "complete",
+    "Version": "v1.76.1",
+    "Archive": "rclone-v1.76.1.tar.gz",
+    "Commit": "90b51bb9bccc1df9ab0edb9524b30345315ab00b",
+    "AuthenticatedDigest": "94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2",
+    "Files": 2850,
+    "Directories": 562,
+    "Bytes": 41878722,
+    "OriginalUnchanged": true,
+    "ReferenceContentHash": "4c2a9d9707691d6466e056f580c24e5eb200105c3e568743ff20973ebffd713f",
+    "SourceBeforeContentHash": "4c2a9d9707691d6466e056f580c24e5eb200105c3e568743ff20973ebffd713f",
+    "SourceAfterContentHash": "4c2a9d9707691d6466e056f580c24e5eb200105c3e568743ff20973ebffd713f",
+    "SourceBeforeMetadataHash": "000c12bd0f7c501320917666d48f03b57c382923e2e680ec480edbc90739bb5a",
+    "SourceAfterMetadataHash": "000c12bd0f7c501320917666d48f03b57c382923e2e680ec480edbc90739bb5a",
+    "WorkContentHash": "889222f9a2ee11d47993018b67ab826d1ad62155f495447acbb29413733a96ca",
+    "WorkMetadataHash": "1d91c3a23078642ff36854c15706244742696046adaef85eb1e204fce1cf2e01",
+    "WorkContentChanged": 1,
+    "WorkAdded": 0,
+    "WorkRemoved": 0,
+    "WorkTypeChanged": 0,
+    "WorkMetadataOnly": 0,
+    "ChangedOfficialRegistry": "backend/all/all.go",
+    "SourceRegistryUnchanged": true,
+    "NoBuild": true
+  },
+  "scope": "Actual signed source 2850 files,562 dirs,41878722 bytes, original reference/before/after identical content hash; original before/after metadata matches genuine local SRC12 snapshot; isolated work only one backend/all/all.go fixture content change, source registry unchanged. No production patch/build. No actual Google Drive or personal PC data."
+}

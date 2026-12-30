@@ -1,0 +1,50 @@
+{
+  "id": "PATCH-02",
+  "issue": 67,
+  "pull_request": 318,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/PATCH-02.Tests.ps1 (owning issue-token actual Windows live)",
+  "expected": "Locate exact cmd/all/all.go in actual fresh verified work tree, exact command registry hash plus mount and cmount static file pins, fail closed missing/alternate/case/link false receipt; no runtime/build.",
+  "actual": "2026-12-30T14:21:47.1601794Z PATCH-02 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "tested_head": "2562738e011f4279bd25be190bbcd3d92a45c3d0",
+  "task_commits": [
+    "2562738e011f4279bd25be190bbcd3d92a45c3d0"
+  ],
+  "tested_blob_shas": {
+    "scripts/components/patch/PATCH-02.ps1": "898a6c45cc29e4219eea20480517c54550f061d1",
+    "tests/unit/PATCH-02.Tests.ps1": "3332df424571c52cf0f2579c5f7f49e2c3e2a9a5"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52768631980",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52768631980/job/163327395612",
+  "artifact": {
+    "id": 18248752212,
+    "digest": "sha256:bde665cdf7b9be8e78f73259297479138f4a54c584dcc245c858e75ecb2d138b"
+  },
+  "observed": [
+    "2026-12-30T14:21:29.1556698Z FIXTURE PATCH-02 PASS: exact child scope and safe-read hash, missing/case/alternate/link and false copy receipt rejected.",
+    "2026-12-30T14:21:45.3202053Z ACTUAL PATCH-02 PASS: {\"Tag\":\"v1.76.1\",\"Profile\":\"core\",\"RelativePath\":\"cmd/all/all.go\",\"SHA256\":\"11e0282f2441fd9cde5dcc2944436a36ef23eee6ff1ea65deda4673f4652ebe5\",\"Bytes\":3372,\"UpstreamCommit\":\"90b51bb9bccc1df9ab0edb9524b30345315ab00b\",\"SignedArchiveSHA256\":\"94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2\",\"CopyContentManifestSHA256\":\"4c2a9d9707691d6466e056f580c24e5eb200105c3e568743ff20973ebffd713f\",\"MountBuild\":\"linux\",\"CmountBuild\":\"cmount && ((linux && cgo) || (darwin && cgo) || (freebsd && cgo) || (openbsd && cgo) || windows)\",\"MountSHA256\":\"78c92300cfedd22e0d8adbe1cd2e161ddeec5c69f11bb0e77712657a2faaf2df\",\"CmountSHA256\":\"0e3d83d65c545e38228a7746ccc656a5e82ec75dd3ed0a19b348658768ba140d\",\"WindowsPrimaryCommand\":\"mount\",\"WindowsAlias\":\"cmount\",\"RuntimeVerified\":false,\"SourceMutated\":false,\"BuildExecuted\":false}",
+    "2026-12-30T14:21:47.1271686Z PASS PATCH-02: bounded exact command registry locator; no edit/build.",
+    "2026-12-30T14:21:47.1601794Z PATCH-02 : PASS : Exit code 0"
+  ],
+  "actualVerifiedMetadata": {
+    "Tag": "v1.76.1",
+    "Profile": "core",
+    "RelativePath": "cmd/all/all.go",
+    "SHA256": "11e0282f2441fd9cde5dcc2944436a36ef23eee6ff1ea65deda4673f4652ebe5",
+    "Bytes": 3372,
+    "UpstreamCommit": "90b51bb9bccc1df9ab0edb9524b30345315ab00b",
+    "SignedArchiveSHA256": "94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2",
+    "CopyContentManifestSHA256": "4c2a9d9707691d6466e056f580c24e5eb200105c3e568743ff20973ebffd713f",
+    "MountBuild": "linux",
+    "CmountBuild": "cmount && ((linux && cgo) || (darwin && cgo) || (freebsd && cgo) || (openbsd && cgo) || windows)",
+    "MountSHA256": "78c92300cfedd22e0d8adbe1cd2e161ddeec5c69f11bb0e77712657a2faaf2df",
+    "CmountSHA256": "0e3d83d65c545e38228a7746ccc656a5e82ec75dd3ed0a19b348658768ba140d",
+    "WindowsPrimaryCommand": "mount",
+    "WindowsAlias": "cmount",
+    "RuntimeVerified": false,
+    "SourceMutated": false,
+    "BuildExecuted": false
+  },
+  "scope": "Actual command registry 3372 bytes and both mount/cmount exact official digests, static Windows mount/cmount alias metadata, source unchanged. No actual runtime mount or build/patch. No actual Google Drive or personal PC data."
+}

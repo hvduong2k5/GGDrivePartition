@@ -1,0 +1,48 @@
+{
+  "id": "PATCH-01",
+  "issue": 66,
+  "pull_request": 318,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/PATCH-01.Tests.ps1 (owning issue-token actual Windows live)",
+  "expected": "Locate exact backend/all/all.go in actual verified pristine work copy; match signed original and exact reviewed backend registry digest, reject missing/alias/extra/package/digest/hardlink/reparse; no actual patch.",
+  "actual": "2026-12-30T14:21:27.3765781Z PATCH-01 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "tested_head": "2562738e011f4279bd25be190bbcd3d92a45c3d0",
+  "task_commits": [
+    "f70e0d30e09c2e0470469a09da431561bd571e96"
+  ],
+  "tested_blob_shas": {
+    "scripts/components/patch/PATCH-01.ps1": "5ada8698efd9d415add6ccac51de34b1e60c5733",
+    "tests/unit/PATCH-01.Tests.ps1": "4246b53012387f30f4d01f349209fec699388b80"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52768631980",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52768631980/job/163327395612",
+  "artifact": {
+    "id": 18248752212,
+    "digest": "sha256:bde665cdf7b9be8e78f73259297479138f4a54c584dcc245c858e75ecb2d138b"
+  },
+  "observed": [
+    "2026-12-30T14:21:05.8874153Z PATCH-01 FIXTURES PASS: exact location; missing/renamed/case/extra/package/digest/directory/junction/hardlink/receipt rejected; protected data unchanged.",
+    "2026-12-30T14:21:26.0555560Z ACTUAL PATCH-01 PASS: {\"Id\":\"PATCH-01\",\"Status\":\"PASS\",\"Profile\":\"core\",\"Version\":\"v1.76.1\",\"RelativePath\":\"backend/all/all.go\",\"SourceCommit\":\"90b51bb9bccc1df9ab0edb9524b30345315ab00b\",\"AuthenticatedDigest\":\"94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2\",\"RegistrySha256\":\"e059ee8a99fb77e9a7f8dfbe48a3baf8e2f183c7c81df53877179193a93dfd35\",\"Bytes\":3309,\"PackageName\":\"all\",\"WorkContentHash\":\"4c2a9d9707691d6466e056f580c24e5eb200105c3e568743ff20973ebffd713f\",\"OriginalEqualsWork\":true,\"BeforeAfterUnchanged\":true,\"NoPatch\":true,\"NoBuild\":true}",
+    "2026-12-30T14:21:27.3481895Z PASS PATCH-01: exact read-only backend registry location; actual proof separate as required.",
+    "2026-12-30T14:21:27.3765781Z PATCH-01 : PASS : Exit code 0"
+  ],
+  "actualVerifiedMetadata": {
+    "Id": "PATCH-01",
+    "Status": "PASS",
+    "Profile": "core",
+    "Version": "v1.76.1",
+    "RelativePath": "backend/all/all.go",
+    "SourceCommit": "90b51bb9bccc1df9ab0edb9524b30345315ab00b",
+    "AuthenticatedDigest": "94a46df7e1d2ba67c0d7f55e00906f70da14010a449507df8c6b85d59a6fb6f2",
+    "RegistrySha256": "e059ee8a99fb77e9a7f8dfbe48a3baf8e2f183c7c81df53877179193a93dfd35",
+    "Bytes": 3309,
+    "PackageName": "all",
+    "WorkContentHash": "4c2a9d9707691d6466e056f580c24e5eb200105c3e568743ff20973ebffd713f",
+    "OriginalEqualsWork": true,
+    "BeforeAfterUnchanged": true,
+    "NoPatch": true,
+    "NoBuild": true
+  },
+  "scope": "Actual core work copy exact backend registry 3309 bytes, SHA matches accepted MOD06 official signed archive and original, before/after unchanged. No build/patch. No actual Google Drive or personal PC data."
+}

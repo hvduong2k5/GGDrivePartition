@@ -1,0 +1,34 @@
+{
+  "id": "UPD-02",
+  "issue": 212,
+  "status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/UPD-02.Tests.ps1 -Live (issue PR activates equivalent via GITHUB_HEAD_REF)",
+  "expected": "Official stable endpoint and all fixtures succeed; process exits 0.",
+  "actual": "GitHub Actions Windows unit job: UPD-02 : PASS : Exit code 0",
+  "runner": "GitHub-hosted windows-latest",
+  "pull_request": 295,
+  "source_head": "fb10cb56d7b5d461c085c3a9e8815e8ecc1f78ca",
+  "tested_blob_shas": {
+    "scripts/components/upd/UPD-02.ps1": "db5cf8f94a50485595d385321defe97fdc797b82",
+    "tests/unit/UPD-02.Tests.ps1": "4aa452143d7d42c7e06f542eb63a9c9849f293de"
+  },
+  "job": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52722098383/job/163170209703",
+  "artifact": {
+    "id": 18228402747,
+    "name": "windows-unit-evidence-52722098383-1",
+    "digest": "sha256:74538d981680f64f0c849a192441ca73103be1c91f604a9af0a1c546c6c1fd80"
+  },
+  "timestamp_utc": "2026-12-30T09:34:12.9434535Z",
+  "liveRelease": {
+    "tag_name": "v1.76.1",
+    "html_url": "https://github.com/rclone/rclone/releases/tag/v1.76.1",
+    "published_at": "2026-12-09T20:24:19.0000000+00:00",
+    "checked_at": "2026-12-30T09:34:12.7253301+00:00"
+  },
+  "cases": [
+    "exact public latest endpoint, stable tag and URL recorded",
+    "draft, prerelease, untrusted/mismatched URL and invalid fields refused",
+    "timeout and 403/429 return unknown without retries or stale overwrite"
+  ],
+  "scope": "Actual anonymous official latest-release HTTPS GET on issue PR plus mocked rejection/timeout/403/429 tests. Only disposable lab metadata was written. No download, update, install, or release publication."
+}

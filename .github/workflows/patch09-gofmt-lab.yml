@@ -1,0 +1,80 @@
+name: PATCH-09 approved disposable Go lab
+on:
+  workflow_dispatch:
+    inputs:
+      approve_disposable_go:
+        description: 'Explicitly approve portable Go 1.27.5 ZIP on a hosted Windows VM only'
+        required: true
+        type: boolean
+        default: false
+      batch_branch:
+        description: 'Reviewed batch/YYYYMMDD-...-074 task branch (no user data)'
+        required: true
+        type: string
+      reviewed_sha:
+        description: 'Exact reviewed 40-character task branch HEAD'
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: patch09-approved-disposable-go
+  cancel-in-progress: false
+jobs:
+  exact-portable-go:
+    if: github.repository == 'hvduong2k5/GGDrivePartition' && github.ref == 'refs/heads/main' && inputs.approve_disposable_go
+    runs-on: windows-2025
+    timeout-minutes: 18
+    env:
+      GGDP_GOFMT_LAB_APPROVED: 'true'
+      GGDP_GOFMT_LAB_BRANCH: ${{ inputs.batch_branch }}
+      GGDP_GOFMT_LAB_SHA: ${{ inputs.reviewed_sha }}
+    steps:
+      - name: Validate explicit task target
+        shell: pwsh
+        env:
+          GGDP_RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: |
+          $ErrorActionPreference='Stop'
+          if ($env:GITHUB_EVENT_NAME -cne 'workflow_dispatch' -or $env:GITHUB_REPOSITORY -cne 'hvduong2k5/GGDrivePartition' -or
+              $env:GITHUB_REF -cne 'refs/heads/main' -or $env:GGDP_RUNNER_ENVIRONMENT -cne 'github-hosted' -or
+              $env:GGDP_GOFMT_LAB_BRANCH -cnotmatch '\Abatch/[0-9]{8}(?:-[0-9]{3})+\z' -or
+              $env:GGDP_GOFMT_LAB_BRANCH -cnotmatch '-074(?:-|\z)' -or $env:GGDP_GOFMT_LAB_SHA -cnotmatch '\A[0-9a-f]{40}\z') {
+            throw 'Reject unapproved, malformed or non-PATCH-09 task target.'
+          }
+      - name: Check out reviewed batch branch only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: refs/heads/${{ inputs.batch_branch }}
+          persist-credentials: false
+          fetch-depth: 1
+          submodules: false
+          lfs: false
+      - name: Verify checkout exact reviewed SHA
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $actual=& git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or ([string]$actual).Trim() -cne $env:GGDP_GOFMT_LAB_SHA) {
+            throw 'Reviewed task branch HEAD changed; no task script executed.'
+          }
+          $actualBranch=& git symbolic-ref --short HEAD
+          if ($LASTEXITCODE -ne 0 -or ([string]$actualBranch).Trim() -cne $env:GGDP_GOFMT_LAB_BRANCH) {
+            throw 'Reviewed checkout branch changed; no task script executed.'
+          }
+      - name: Verify official ZIP and run exact local gofmt checks
+        id: go_lab
+        shell: pwsh
+        env:
+          GGDP_RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: |
+          $ErrorActionPreference='Stop'
+          & ./tests/runtime/PATCH-09.GoLab.ps1
+      - name: Retain only the bounded actual lab receipt
+        if: always() && steps.go_lab.outputs.evidence_path != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: patch09-lab-${{ inputs.reviewed_sha }}
+          path: ${{ steps.go_lab.outputs.evidence_path }}
+          if-no-files-found: error
+          retention-days: 7

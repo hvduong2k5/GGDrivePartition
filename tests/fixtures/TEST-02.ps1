@@ -29,6 +29,9 @@ function Get-Test02OwnedFilePath {
     param([object]$OwnedScope,[string]$Leaf)
     if(-not (Test-Test02OwningHost)){throw 'Only owning hosted fixture allowed.'}
     $root=Get-Test02CheckedScope -OwnedScope $OwnedScope -Leaf $Leaf
+    # Dependency must be visible in this function's scope; TEST-01's private
+    # dot-source does not export it. Preserve accepted strict path preflight.
+    . (Join-Path $PSScriptRoot '../../scripts/components/com/COM-13.ps1')
     $target=[IO.Path]::Combine($root,$Leaf)
     if($target.Length -gt 240 -or -not (Test-PathWithinWorkspace -Path $target -WorkspaceRoot $root)){throw 'Fixture path refused.'}
     # Bounded names-only inventory to reject existing leaf or case alias before CreateNew.

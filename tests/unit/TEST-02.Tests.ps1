@@ -14,6 +14,8 @@ if(-not (Test-Test02OwningHost) -or $env:GITHUB_HEAD_REF -cnotmatch '\Abatch/[0-
     Write-Host 'TEST-02 LIVE SKIP: non-owning hosted PR; no file created.'
     return
 }
+# Accepted independent native exact reader; load in owning unit scope.
+. (Join-Path $repo 'scripts/components/patch/PATCH-02.ps1')
 $owned=New-IsolatedTestDirectory -FixtureOnly -Task 118 -TimeoutSeconds 30
 $scope=$owned.OwnedScope
 try{

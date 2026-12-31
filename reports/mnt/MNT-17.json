@@ -1,0 +1,55 @@
+{
+  "id": "MNT-17",
+  "issue": 120,
+  "pull_request": 362,
+  "status": "BLOCKED",
+  "fixture_status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/MNT-17.Tests.ps1",
+  "expected": "Authenticated RC vfs/queue and vfs/stats on approved private Windows mount, with exact counters/unknown on failure; bounded synthetic parser only currently.",
+  "actual": "Actual ordinary Windows synthetic parser tests validated exact queue and transfer counts, negative expiry, independent cache error/full, and fail-closed malformed/duplicate/race/missing observation.",
+  "runner": "GitHub-hosted Windows ordinary pull_request CI",
+  "tested_head": "72aed49a5d9f1c6fc2f19659e37e0ffd8eca70ce",
+  "actual_checkout": "7c86d15f50b3275664533d9db49f96fed894bdad",
+  "tested_tree": "a5ce5c9a85047df75dc3191683be90ee43cbeb02",
+  "task_commit": "14dd093c541b7c6338c695c023412443d90f54a8",
+  "tested_blob_shas": {
+    "scripts/components/mnt/MNT-17.ps1": "6bc4bc1daa2221c11c8743ca71c53ae7024f7fc2",
+    "tests/unit/MNT-17.Tests.ps1": "e713e3b056344dada0bd9085e729f142fb775fe3",
+    "docs/MNT-17-synthetic-upload-observation.md": "117aed5442c414cba1adebfa17d1e6c1a1703829"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52916173248",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52916173248/job/163825133841",
+  "artifact": {
+    "id": 18310011339,
+    "digest": "sha256:127d93691523a09d414c8d3915e67ceeeb6453fc7b172076207cacde621d8e7c",
+    "bytes": 51108,
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52916173248/artifacts/18310011339"
+  },
+  "actualFixtureEvidence": {
+    "observedMarkers": [
+      "PASS MNT-17 SYNTHETIC FIXTURE ONLY: exact counts, negative expiry, independent error/full-cache, missing/RC error/malformed/type/duplicate/race/limit denials; durability and real RC BLOCKED."
+    ],
+    "exitCode": 0,
+    "syntheticOnly": true,
+    "NoExecutableRun": true,
+    "NoNetwork": true,
+    "NoFileWritesByComponent": true,
+    "NoProductionActivation": true,
+    "RealRCQueried": false,
+    "AuthenticatedRCVerified": false,
+    "ActualMountVerified": false,
+    "OpenWriteHandlesVerified": false,
+    "DurableUploadVerified": false,
+    "QueueEmptyIsDurableProof": false
+  },
+  "ordinaryCI": {
+    "total": 122,
+    "pass": 122,
+    "fail": 0,
+    "liveRcloneBuildAndRuntimeSkipped": true,
+    "noProhibitedRuntimeMarkers": true,
+    "finalExactHeadCIRequired": true
+  },
+  "blocker": "MNT-12 #119 open. No authenticated actual RC query, actual mount or durable remote-content verification.",
+  "scope": "Pure bounded synthetic observation and decision fixture only; no actual RC/http, mount, process query, wait/stop/restart, cache/config/data I/O, Rclone EXE retrieval, build or run, real credentials, deployment, release or production. Issue stays OPEN."
+}

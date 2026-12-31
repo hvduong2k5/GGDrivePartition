@@ -1,0 +1,84 @@
+{
+  "id": "TEST-02",
+  "issue": 118,
+  "pull_request": 371,
+  "status": "BLOCKED",
+  "fixture_status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/TEST-02.Tests.ps1",
+  "expected": "Actual bounded fixed known local deterministic file creation, no caller arbitrary path or bytes, exact two independent 65,537-byte fixtures from seed73, protected ACL/single-link/native same-handle path and hash readback; overwrite/unsafe/forged native misuse refused.",
+  "actual": "Actual owning Windows fixture created two exact known 65,537-byte private synthetic files with seed73; same deterministic expected raw bytes independently read and hashed, exact native CreateNew/identity, direct native misuse/unsafe paths/invalid size/forged scope/occupied path refused; prior file unchanged.",
+  "runner": "GitHub-hosted Windows ordinary pull_request CI",
+  "tested_head": "6f9799f0c7137c8ace30264911ec28cab06028d0",
+  "actual_checkout": "124a5d81b9619aadc8bdb3f8a6e291f31a5db585",
+  "tested_tree": "958d502c1e25c489c81ff935dcdb18b0e02532b2",
+  "task_commit": "5829d0de501245bbde32470b189d084262ceb370",
+  "tested_blob_shas": {
+    "tests/fixtures/TEST-02.ps1": "88f1786fdae3b2078bcfce7bcb9bcc04bc910b72",
+    "tests/unit/TEST-02.Tests.ps1": "1d8460503f41b3593c2984c5a9037357ea5d3ee2",
+    "docs/TEST-02-local-deterministic-files.md": "6354ab1e7b5a44b026f113d1bf314962fb4c0363"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/53000880220",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/53000880220/job/164106475201",
+  "artifact": {
+    "id": 18345800178,
+    "digest": "sha256:ee69171177f12c493265da7ddef05ef7f67fdaf5a65e0a127d0256cc23afbf90",
+    "bytes": 62207,
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/53000880220/artifacts/18345800178"
+  },
+  "actualFixtureEvidence": {
+    "exitCode": 0,
+    "syntheticOnly": true,
+    "NoProductionActivation": true,
+    "NoRealCredentialAccess": true,
+    "NoActualRcloneExecutableRun": true,
+    "Id": "TEST-02",
+    "Status": "BLOCKED",
+    "ActualAcceptance": "BLOCKED",
+    "FixtureGateTestStatus": "PASS",
+    "LocalFixtureCreated": true,
+    "Seed": 73,
+    "Generator": "(i*131+73)%251",
+    "Files": [
+      {
+        "RelativePath": "fixture-a.bin",
+        "Bytes": 65537,
+        "Sha256": "97c59afce0f9323e8ff9c3b84543369ff72f38ce8393bb8eca0c31bbf7360923",
+        "FileIdentityVerified": true,
+        "CreateNew": true
+      },
+      {
+        "RelativePath": "fixture-b.bin",
+        "Bytes": 65537,
+        "Sha256": "97c59afce0f9323e8ff9c3b84543369ff72f38ce8393bb8eca0c31bbf7360923",
+        "FileIdentityVerified": true,
+        "CreateNew": true
+      }
+    ],
+    "DeterministicBytesVerified": true,
+    "OverwriteRefused": true,
+    "InvalidSizeAndPathRefused": true,
+    "ForgedScopeRefused": true,
+    "DirectNativeMisuseRefused": true,
+    "NoArbitraryNativeWriter": true,
+    "NoRemote": true,
+    "NoUserData": true,
+    "NoExecutableRun": true,
+    "NoDelete": true
+  },
+  "ordinaryCI": {
+    "total": 149,
+    "pass": 149,
+    "fail": 0,
+    "liveRcloneBuildAndRuntimeSkipped": true,
+    "noProhibitedRuntimeMarkers": true,
+    "finalExactHeadCIRequired": true
+  },
+  "blocker": "#117 TEST-01 remains OPEN pending actual remote test namespace, no cloud/real test fixture; #118 stays OPEN.",
+  "scope": "Fresh reviewed private owned synthetic local fixtures only, exact known role/relative names. No caller arbitrary files/bytes, user data, credential/account, actual remote namespace or Drive, held EXE, mount, broad cleanup, installation, release or activation. Issue remains OPEN.",
+  "test_correction": {
+    "commit": "6f9799f0c7137c8ace30264911ec28cab06028d0",
+    "prior_failed_run": 52999352230,
+    "prior_failed_job": 164101357510,
+    "prior_failure": "Explicit accepted COM13/PATCH02 dependency scope load; native guards/test assertions unchanged."
+  }
+}

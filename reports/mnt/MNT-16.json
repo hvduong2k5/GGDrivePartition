@@ -1,0 +1,53 @@
+{
+  "id": "MNT-16",
+  "issue": 125,
+  "pull_request": 362,
+  "status": "BLOCKED",
+  "fixture_status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/MNT-16.Tests.ps1",
+  "expected": "Actual mounted/offline/stopped/error status with verified PID, remote/cache and timestamp, without secrets.",
+  "actual": "Actual ordinary Windows pure synthetic fixtures validated all four mock states, inconsistent/unknown and malformed data refusal, fixed synthetic-only sanitized PID/relative cache/alias and UTC timestamp schema.",
+  "runner": "GitHub-hosted Windows ordinary pull_request CI",
+  "tested_head": "72aed49a5d9f1c6fc2f19659e37e0ffd8eca70ce",
+  "actual_checkout": "7c86d15f50b3275664533d9db49f96fed894bdad",
+  "tested_tree": "a5ce5c9a85047df75dc3191683be90ee43cbeb02",
+  "task_commit": "72aed49a5d9f1c6fc2f19659e37e0ffd8eca70ce",
+  "tested_blob_shas": {
+    "scripts/components/mnt/MNT-16.ps1": "433bda2d110c1247effa618850d8fa4b9b4d80b6",
+    "tests/unit/MNT-16.Tests.ps1": "07b2a0ce6febb8928ac71c060d5467bd25107c0c",
+    "docs/MNT-16-synthetic-status.md": "b0e6c976cef2d66f3d00abf40974b8b0b45ba878"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52916173248",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52916173248/job/163825133841",
+  "artifact": {
+    "id": 18310011339,
+    "digest": "sha256:127d93691523a09d414c8d3915e67ceeeb6453fc7b172076207cacde621d8e7c",
+    "bytes": 51108,
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52916173248/artifacts/18310011339"
+  },
+  "actualFixtureEvidence": {
+    "observedMarkers": [
+      "MNT-16 PASS SYNTHETIC FIXTURE ONLY",
+      "MNT-16 ACTUAL ACCEPTANCE BLOCKED: No live process, drive or read probe"
+    ],
+    "exitCode": 0,
+    "syntheticOnly": true,
+    "NoExecutableRun": true,
+    "NoNetwork": true,
+    "NoFileWritesByComponent": true,
+    "NoProductionActivation": true,
+    "ActualMountStatusVerified": false,
+    "NoRuntimeProbe": true,
+    "RealProcessOrReadProbeObserved": false
+  },
+  "ordinaryCI": {
+    "total": 122,
+    "pass": 122,
+    "fail": 0,
+    "liveRcloneBuildAndRuntimeSkipped": true,
+    "noProhibitedRuntimeMarkers": true,
+    "finalExactHeadCIRequired": true
+  },
+  "blocker": "MNT-15 #122 open. No actual process, mounted drive, cache, remote or read-probe observation.",
+  "scope": "Pure bounded synthetic observation and decision fixture only; no actual RC/http, mount, process query, wait/stop/restart, cache/config/data I/O, Rclone EXE retrieval, build or run, real credentials, deployment, release or production. Issue stays OPEN."
+}

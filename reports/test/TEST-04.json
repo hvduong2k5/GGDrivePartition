@@ -1,0 +1,71 @@
+{
+  "id": "TEST-04",
+  "issue": 129,
+  "pull_request": 372,
+  "status": "BLOCKED",
+  "fixture_status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/TEST-04.Tests.ps1",
+  "expected": "Actual fixed local synthetic corpus of 1,000 small files in 20 folders, one 64 MiB large and one 32 MiB upload fixture; deterministic known bytes, native sealed capability and guarded no-overwrite, independent hashes.",
+  "actual": "Actual owning hosted Windows synthetic fixture created all 1,002 files totaling 100,916,090 bytes; expected deterministic SHA256 for large/upload and selected small bytes matched, zero ETS callbacks, protected sentinel unchanged. Local elapsed 7856 ms. Prior four actual markers unchanged.",
+  "runner": "GitHub-hosted Windows ordinary pull_request CI",
+  "tested_head": "9d0c0224fcdd8d04cd3d3ea76892df528376daeb",
+  "actual_checkout": "37f42ab00893ee95d4e0cec1738415b94911ffed",
+  "tested_tree": "d94320167f6bc61fe70f572cca10ac8c41ba99cd",
+  "task_commit": "45f99ab632ae1a03fd8766c2e77e3f22392a57c0",
+  "tested_blob_shas": {
+    "tests/fixtures/TEST-01.ps1": "179d4083eff7d1744c6855705d4544c846114766",
+    "tests/fixtures/TEST-04.ps1": "da35261106935ac5f34bcf21b30d5d2e4c1d4062",
+    "tests/unit/TEST-04.Tests.ps1": "ee0dc6722e33193667ff0d687e0d705e1962c4e1",
+    "docs/TEST-04-local-dataset-conditional.md": "1ed379109077a4f96f8791b359e2a05a78479539"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/53005224512",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/53005224512/job/164121098222",
+  "artifact": {
+    "id": 18347400234,
+    "digest": "sha256:737febdc6b050120c2ddc2d9d155a3ddcaa63121f38722e05a9958ad8174e8af",
+    "bytes": 62937,
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/53005224512/artifacts/18347400234"
+  },
+  "actualFixtureEvidence": {
+    "exitCode": 0,
+    "syntheticOnly": true,
+    "NoProductionActivation": true,
+    "NoRealCredentialAccess": true,
+    "NoActualRcloneExecutableRun": true,
+    "LocalPortion": "PASS",
+    "Status": "BLOCKED",
+    "ActualAcceptance": "BLOCKED",
+    "SmallCount": 1000,
+    "FileCount": 1002,
+    "TotalBytes": 100916090,
+    "LargeBytes": 67108864,
+    "UploadBytes": 33554432,
+    "LargeSha256": "2da490b407e66a74734e58d8601dc934a56124fefbcac4e5c93534bb5f221367",
+    "UploadSha256": "f7dfb9d5e99e815b071b2b3ff62f8180a724080702e9f39938178c0b89dc470e",
+    "DeterministicExpectationMatched": true,
+    "EtsCallbackCount": 0,
+    "Stage": "Complete",
+    "FailureCode": "None",
+    "ElapsedMilliseconds": 7856,
+    "ProtectedSentinelUnchanged": true,
+    "NoRemote": true,
+    "NoExecutableRun": true
+  },
+  "ordinaryCI": {
+    "total": 151,
+    "pass": 151,
+    "fail": 0,
+    "fourHistoricalActualMarkersUnchanged": true,
+    "liveRcloneBuildAndRuntimeSkipped": true,
+    "noProhibitedRuntimeMarkers": true,
+    "finalExactHeadCIRequired": true
+  },
+  "blocker": "Required #118 TEST-02 and #127 TEST-03 remain OPEN; no actual remote namespace, Drive or mounted fixture. #129 remains OPEN.",
+  "scope": "Owning hosted Windows private synthetic local fixed corpus only; no user data, credential/account, remote, Drive, mount, held EXE, arbitrary caller path or bytes, deletion, release or activation. Issue remains OPEN.",
+  "test_correction": {
+    "commit": "9d0c0224fcdd8d04cd3d3ea76892df528376daeb",
+    "prior_failed_run": 53003877539,
+    "prior_failed_job": 164116589093,
+    "prior_failure": "Capability wrapper reflection refused before dataset I/O. Replaced only two wrappers with established TEST-02 exact native BaseObject and zero-argument CLR GetType; tests, native guards and deadlines unchanged."
+  }
+}

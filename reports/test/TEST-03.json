@@ -1,0 +1,91 @@
+{
+  "id": "TEST-03",
+  "issue": 127,
+  "pull_request": 371,
+  "status": "BLOCKED",
+  "fixture_status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/TEST-03.Tests.ps1",
+  "expected": "Actual two fixed NFC Vietnamese filenames including spaces on private local NTFS and known deterministic bytes, strict UTF8 LF/no BOM name manifest mapped to exact file hashes; native ownership and no overwrite.",
+  "actual": "Actual owning Windows fixture created two fixed NFC Unicode Vietnamese names with known 64-byte and 128-byte data. Native internally generated exact relative name/hash manifest, independently read and parsed strict UTF8 LF/no BOM; duplicate/forged/misuse refused and manifest unchanged.",
+  "runner": "GitHub-hosted Windows ordinary pull_request CI",
+  "tested_head": "6f9799f0c7137c8ace30264911ec28cab06028d0",
+  "actual_checkout": "124a5d81b9619aadc8bdb3f8a6e291f31a5db585",
+  "tested_tree": "958d502c1e25c489c81ff935dcdb18b0e02532b2",
+  "task_commit": "b1b99bfe98ec366df5f26bdf0958972cc296a028",
+  "tested_blob_shas": {
+    "tests/fixtures/TEST-03.ps1": "411720cac438d4e82502d2e6f0ffb78cea40c439",
+    "tests/unit/TEST-03.Tests.ps1": "1293ab88fba7dd60145cbd4b1f4f02fb598d373e",
+    "docs/TEST-03-local-vietnamese-filenames.md": "b25cd49452322899c9885ef682505b4cecf0c964"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/53000880220",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/53000880220/job/164106475201",
+  "artifact": {
+    "id": 18345800178,
+    "digest": "sha256:ee69171177f12c493265da7ddef05ef7f67fdaf5a65e0a127d0256cc23afbf90",
+    "bytes": 62207,
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/53000880220/artifacts/18345800178"
+  },
+  "actualFixtureEvidence": {
+    "exitCode": 0,
+    "syntheticOnly": true,
+    "NoProductionActivation": true,
+    "NoRealCredentialAccess": true,
+    "NoActualRcloneExecutableRun": true,
+    "Id": "TEST-03",
+    "Status": "BLOCKED",
+    "ActualAcceptance": "BLOCKED",
+    "FixtureGateTestStatus": "PASS",
+    "LocalFixtureCreated": true,
+    "Files": [
+      {
+        "RelativePath": "Tệp-đỏ.bin",
+        "Bytes": 64,
+        "Sha256": "8ba7c1c5908cf55fda8a868123e012ed56b66b5a36dfb8af34cc2f87d0ad01b0",
+        "FileIdentityVerified": true,
+        "CreateNew": true
+      },
+      {
+        "RelativePath": "Tệp có dấu cách.bin",
+        "Bytes": 128,
+        "Sha256": "c38c3c0b632ec2bbf0d2f2f2adb74effbefaf26b40fb601e51f8503bc979f9c1",
+        "FileIdentityVerified": true,
+        "CreateNew": true
+      }
+    ],
+    "Manifest": {
+      "RelativePath": "fixture-names.json",
+      "Bytes": 434,
+      "Sha256": "4ab36ec4c821fca17ac84e3ff91fdce4b1012212cdc8261eacbc50a0884406f2",
+      "FileIdentityVerified": true,
+      "CreateNew": true
+    },
+    "NfcVerified": true,
+    "SpaceNameVerified": true,
+    "StrictUtf8NoBom": true,
+    "DuplicateRefused": true,
+    "ExistingManifestPreserved": true,
+    "ForgedScopeRefused": true,
+    "DirectNativeMisuseRefused": true,
+    "NoRemote": true,
+    "NoUserData": true,
+    "NoDelete": true,
+    "NoOverwrite": true,
+    "NoExecutableRun": true
+  },
+  "ordinaryCI": {
+    "total": 149,
+    "pass": 149,
+    "fail": 0,
+    "liveRcloneBuildAndRuntimeSkipped": true,
+    "noProhibitedRuntimeMarkers": true,
+    "finalExactHeadCIRequired": true
+  },
+  "blocker": "#117 TEST-01 remains OPEN; no selected Drive/remote name roundtrip or full fixture acceptance. #127 stays OPEN.",
+  "scope": "Fresh reviewed private owned synthetic local fixtures only, exact known role/relative names. No caller arbitrary files/bytes, user data, credential/account, actual remote namespace or Drive, held EXE, mount, broad cleanup, installation, release or activation. Issue remains OPEN.",
+  "test_correction": {
+    "commit": "6f9799f0c7137c8ace30264911ec28cab06028d0",
+    "prior_failed_run": 52999352230,
+    "prior_failed_job": 164101357510,
+    "prior_failure": "Explicit accepted COM13/PATCH02 dependency scope load; native guards/test assertions unchanged."
+  }
+}

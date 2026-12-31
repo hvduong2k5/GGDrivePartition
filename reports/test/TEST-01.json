@@ -1,0 +1,55 @@
+{
+  "id": "TEST-01",
+  "issue": 117,
+  "pull_request": 371,
+  "status": "BLOCKED",
+  "fixture_status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/TEST-01.Tests.ps1",
+  "expected": "Actual fresh independent private local NTFS UUID roots with protected owner/SYSTEM DACL, retained native exact ancestor/marker handles, no existing data overlap, empty data subroots and protected synthetic sentinel. Actual remote test namespace remains mandatory.",
+  "actual": "Actual owning Windows fixture created two independently generated exclusive private NTFS cases, empty data directories, exact native workspace marker and owner/SYSTEM ACL verified; protected fixture sentinels unchanged and no remote namespace or deletion.",
+  "runner": "GitHub-hosted Windows ordinary pull_request CI",
+  "tested_head": "6f9799f0c7137c8ace30264911ec28cab06028d0",
+  "actual_checkout": "124a5d81b9619aadc8bdb3f8a6e291f31a5db585",
+  "tested_tree": "958d502c1e25c489c81ff935dcdb18b0e02532b2",
+  "task_commit": "8117b131c3bbc68d5dd4e4ac8877aa2a6df00db4",
+  "tested_blob_shas": {
+    "tests/fixtures/TEST-01.ps1": "7e1f430cc691b11cca633e15c47fabe2aa828903",
+    "tests/unit/TEST-01.Tests.ps1": "1808fcd876e7f9bdd7e7f50cf048e718f1cdd6dd",
+    "docs/TEST-01-local-fixture.md": "adcdd2780b6e7e426056d25240e145420cf0d9f9"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/53000880220",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/53000880220/job/164106475201",
+  "artifact": {
+    "id": 18345800178,
+    "digest": "sha256:ee69171177f12c493265da7ddef05ef7f67fdaf5a65e0a127d0256cc23afbf90",
+    "bytes": 62207,
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/53000880220/artifacts/18345800178"
+  },
+  "actualFixtureEvidence": {
+    "exitCode": 0,
+    "syntheticOnly": true,
+    "NoProductionActivation": true,
+    "NoRealCredentialAccess": true,
+    "NoActualRcloneExecutableRun": true,
+    "Status": "BLOCKED",
+    "LocalPortion": "PASS",
+    "IndependentFreshRoots": 2,
+    "EmptyDataRoots": true,
+    "NativeMarkerVerified": true,
+    "PrivateAclVerified": true,
+    "ProtectedSentinelsUnchanged": true,
+    "RemoteNamespaceCreated": false,
+    "Auth05Accepted": false,
+    "NoDelete": true
+  },
+  "ordinaryCI": {
+    "total": 149,
+    "pass": 149,
+    "fail": 0,
+    "liveRcloneBuildAndRuntimeSkipped": true,
+    "noProhibitedRuntimeMarkers": true,
+    "finalExactHeadCIRequired": true
+  },
+  "blocker": "#105 AUTH-05 remains open, no actual selected Google test folder or remote test namespace; #117 stays OPEN.",
+  "scope": "Fresh reviewed private owned synthetic local fixtures only, exact known role/relative names. No caller arbitrary files/bytes, user data, credential/account, actual remote namespace or Drive, held EXE, mount, broad cleanup, installation, release or activation. Issue remains OPEN."
+}

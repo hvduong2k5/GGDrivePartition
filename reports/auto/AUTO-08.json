@@ -1,0 +1,53 @@
+{
+  "id": "AUTO-08",
+  "issue": 256,
+  "pull_request": 361,
+  "status": "BLOCKED",
+  "fixture_status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/AUTO-08.Tests.ps1",
+  "expected": "Validate exact stable release tag and typed retry request metadata, deny malformed/unsafe input and hold without gate or lease. Actual reviewed manual retry dispatch and evaluation required.",
+  "actual": "Actual ordinary Windows offline fixtures validated stable tag and request shape, negative inputs, rejected executable getters without invocation and fail-closed gate/lease hold.",
+  "runner": "GitHub-hosted Windows ordinary pull_request CI",
+  "tested_head": "af3217f44ecdf5c1f5f8de1374cd1b533d15d2b0",
+  "actual_checkout": "aa589d3876b8a34a4e47e4f481c7c002d311769c",
+  "tested_tree": "ed18ea6f72e26aba6449ba2c364012b78eb856db",
+  "task_commit": "af3217f44ecdf5c1f5f8de1374cd1b533d15d2b0",
+  "tested_blob_shas": {
+    "scripts/components/auto/AUTO-08.ps1": "6c5873d9b9b3ca05a66f13e2287bb99f8eb9a8c3",
+    "tests/unit/AUTO-08.Tests.ps1": "0ea187ec42735b2609a528f2d86fa2363935da4b",
+    "docs/AUTO-08-offline-plan.md": "95238d885b480f57b63d5ef7b074380638a55f21"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52913924640",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52913924640/job/163817693555",
+  "artifact": {
+    "id": 18308942173,
+    "digest": "sha256:9f908a365993e8367e23543b3d5094cf8094ebe415144c8e50137437fbef4765",
+    "bytes": 49286,
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52913924640/artifacts/18308942173"
+  },
+  "actualFixtureEvidence": {
+    "observedMarkers": [
+      "ACTUAL AUTO-08 OFFLINE PLAN: stable tag/metadata shape, typed retry request, negative inputs, executable getter rejected without invocation, and fail-closed gate/lease hold validated; no workflow dispatch or candidate authorization, actual manual retry BLOCKED."
+    ],
+    "exitCode": 0,
+    "syntheticOnly": true,
+    "NoExecutableRun": true,
+    "NoNetwork": true,
+    "NoProductionActivation": true,
+    "ManualWorkflowDispatch": false,
+    "ActualRetryExecuted": false,
+    "CandidateAuthorized": false,
+    "GateOrLeaseGranted": false,
+    "ExecutableGetterInvoked": false
+  },
+  "ordinaryCI": {
+    "total": 118,
+    "pass": 118,
+    "fail": 0,
+    "liveRcloneBuildAndRuntimeSkipped": true,
+    "noProhibitedRuntimeMarkers": true,
+    "finalExactHeadCIRequired": true
+  },
+  "blocker": "No actual reviewed manual retry dispatch, new candidate, qualified regression gate or exclusive lease is authorized or evidenced.",
+  "scope": "Offline pure planning and synthetic fixture metadata only; no live workflow registration, dispatch, schedule, candidate processing, state mutation, Rclone build/run, real user data, credentials, release or production. Issue stays OPEN."
+}

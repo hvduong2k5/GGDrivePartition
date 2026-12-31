@@ -12,6 +12,8 @@ using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Security.AccessControl;
 using System.Security.Principal;
+using System.Security.Cryptography;
+using System.Globalization;
 using Microsoft.Win32.SafeHandles;
 namespace Ggdp.Test01 {
  public sealed class OwnedScope : IDisposable {
@@ -324,6 +326,140 @@ namespace Ggdp.Test01 {
     }
     string json="{\"Id\":\"TEST-03\",\"SyntheticOnly\":true,\"Encoding\":\"UTF-8\",\"Normalization\":\"NFC\",\"Files\":["+String.Join(",",rows)+"]}\n";
     return WriteKnownFixture("fixture-names.json",new UTF8Encoding(false,true).GetBytes(json),clock,ms);
+   }
+  }
+
+
+  // TEST04/05 exact role-bound dataset, no caller path/bytes/seed/count.
+  public sealed class DatasetRow {
+   public string RelativePath {get;set;} public long Bytes {get;set;} public int Seed {get;set;}
+   public string Category {get;set;} public string Sha256 {get;set;}
+  }
+  public sealed class DatasetManifestReceipt {
+   public string Sha256 {get;set;} public long Bytes {get;set;} public long TotalBytes {get;set;} public int FileCount {get;set;}
+  }
+  private int DatasetRemaining(Stopwatch sw,int ms) {
+   int remaining=ms-(int)sw.ElapsedMilliseconds;if(remaining<1000)throw new TimeoutException("Dataset deadline.");
+   return Math.Min(5000,remaining);
+  }
+  private void DatasetGuard(string rel,Stopwatch sw,int ms){if(!CheckCandidate(rel,DatasetRemaining(sw,ms)))throw new IOException("Owned candidate refused.");}
+  private static Info DatasetInfo(SafeFileHandle h,string path,long expected){
+   var i=Check(h,path,false);Acl(h,false);
+   if((((ulong)i.SizeHigh<<32)|i.SizeLow)!=(ulong)expected)throw new IOException("Dataset length changed.");
+   return i;
+  }
+  private static void DatasetSameIdentity(Info before,Info after){
+   if(before.Volume!=after.Volume||before.IndexHigh!=after.IndexHigh||before.IndexLow!=after.IndexLow)throw new IOException("Dataset file identity changed.");
+  }
+  static string DatasetHash(Stream fs,DatasetRow row,Stopwatch sw,int ms){
+   byte[] buf=new byte[64256]; long pos=0;
+   using(var hash=IncrementalHash.CreateHash(HashAlgorithmName.SHA256)){
+    while(pos<row.Bytes){
+     Deadline(sw,ms);int want=(int)Math.Min(buf.Length,row.Bytes-pos),got=0;
+     while(got<want){int n=fs.Read(buf,got,want-got);if(n==0)throw new IOException("Truncated dataset.");got+=n;}
+     for(int i=0;i<want;i++)if(buf[i]!=(byte)(((pos+i)*131+73+row.Seed)%251))throw new IOException("Synthetic content changed.");
+     hash.AppendData(buf,0,want);pos+=want;
+    }
+    if(fs.ReadByte()!=-1)throw new IOException("Dataset grew.");
+    Deadline(sw,ms);return Convert.ToHexString(hash.GetHashAndReset()).ToLowerInvariant();
+   }
+  }
+  static List<DatasetRow> DatasetPlan(){
+   var rows=new List<DatasetRow>();
+   for(int i=0;i<1000;i++)rows.Add(new DatasetRow{RelativePath="set-"+(i/50).ToString("D2",CultureInfo.InvariantCulture)+"/small-"+i.ToString("D4",CultureInfo.InvariantCulture)+".bin",Bytes=128+i%257,Seed=i+1,Category="small"});
+   rows.Add(new DatasetRow{RelativePath="set-00/large-64m.bin",Bytes=64L*1024*1024,Seed=1001,Category="large"});
+   rows.Add(new DatasetRow{RelativePath="set-00/upload-32m.bin",Bytes=32L*1024*1024,Seed=1002,Category="upload"});
+   return rows;
+  }
+  void ExactDatasetTree(List<DatasetRow> rows,Stopwatch sw,int ms){
+   var expectedFolders=new HashSet<string>(StringComparer.Ordinal);
+   for(int i=0;i<20;i++)expectedFolders.Add("set-"+i.ToString("D2",CultureInfo.InvariantCulture));
+   var actualFolders=new HashSet<string>(StringComparer.Ordinal);
+   foreach(string dir in Directory.EnumerateFileSystemEntries(DataRoot)){
+    Deadline(sw,ms);string name=Path.GetFileName(dir);
+    if(!expectedFolders.Contains(name)||!actualFolders.Add(name))throw new IOException("Unknown dataset root entry.");
+   }
+   if(actualFolders.Count!=20)throw new IOException("Missing dataset directory.");
+   for(int i=0;i<20;i++){
+    string folder="set-"+i.ToString("D2",CultureInfo.InvariantCulture);
+    string first=folder+"\\small-"+(i*50).ToString("D4",CultureInfo.InvariantCulture)+".bin";DatasetGuard(first,sw,ms);
+    var expected=new HashSet<string>(StringComparer.Ordinal); var actual=new HashSet<string>(StringComparer.Ordinal);
+    foreach(var row in rows)if(row.RelativePath.StartsWith(folder+"/",StringComparison.Ordinal))expected.Add(row.RelativePath.Substring(folder.Length+1));
+    foreach(string item in Directory.EnumerateFileSystemEntries(Path.Combine(DataRoot,folder))){
+     Deadline(sw,ms);string name=Path.GetFileName(item);
+     if(!expected.Contains(name)||!actual.Add(name))throw new IOException("Unknown dataset file entry.");
+    }
+    if(actual.Count!=expected.Count)throw new IOException("Incomplete dataset folder.");
+   }
+  }
+
+  private DatasetRow[] RunDataset(bool create,Stopwatch sw,int ms){
+   if(disposed||!OwnHost(Task)||(Task!=129&&Task!=130)||(!create&&Task!=130))throw new IOException("Exact owned dataset role required.");
+   var rows=DatasetPlan();IntPtr sd=IntPtr.Zero;uint size;
+   try{
+    if(!Sddl("O:"+Sid()+"D:P(A;;FA;;;SY)(A;;FA;;;"+Sid()+")",1,out sd,out size)||sd==IntPtr.Zero)throw new IOException("Dataset ACL construction failed.");
+    var sa=new SA{Length=Marshal.SizeOf<SA>(),Descriptor=sd};
+    if(create)for(int i=0;i<20;i++)CreateDatasetDirectory("set-"+i.ToString("D2",CultureInfo.InvariantCulture),DatasetRemaining(sw,ms));
+    if(!create)ExactDatasetTree(rows,sw,ms);
+    foreach(var row in rows){
+     string rel=row.RelativePath.Replace('/','\\');DatasetGuard(rel,sw,ms);string path=Path.Combine(DataRoot,rel);
+     if(!RolePath(rel)||!path.StartsWith(DataRoot+"\\",StringComparison.Ordinal)||path.Length>240)throw new IOException("Dataset path escaped.");
+     if(create){
+      using(var h=Create(path,0xC0020000u,0u,ref sa,1u,0x00200000u,IntPtr.Zero)){
+       var before=DatasetInfo(h,path,0);
+       using(var fs=new FileStream(h,FileAccess.ReadWrite,65536,false)){
+        byte[] chunk=new byte[64256];for(int j=0;j<chunk.Length;j++)chunk[j]=(byte)((j*131+73+row.Seed)%251);
+        long left=row.Bytes;while(left>0){Deadline(sw,ms);int n=(int)Math.Min(chunk.Length,left);fs.Write(chunk,0,n);left-=n;}
+        fs.Flush(true);DatasetSameIdentity(before,DatasetInfo(h,path,row.Bytes));fs.Position=0;row.Sha256=DatasetHash(fs,row,sw,ms);DatasetSameIdentity(before,DatasetInfo(h,path,row.Bytes));
+       }
+      }
+     }else{
+      using(var h=Open(path,0x80020000u,1u,IntPtr.Zero,3u,0x00200000u,IntPtr.Zero)){
+       var before=DatasetInfo(h,path,row.Bytes);using(var fs=new FileStream(h,FileAccess.Read,65536,false)){row.Sha256=DatasetHash(fs,row,sw,ms);DatasetSameIdentity(before,DatasetInfo(h,path,row.Bytes));}
+      }
+     }
+     DatasetGuard(rel,sw,ms);
+    }
+    ExactDatasetTree(rows,sw,ms);Deadline(sw,ms);return rows.ToArray();
+   }finally{if(sd!=IntPtr.Zero)LocalFree(sd);}
+  }
+  public DatasetRow[] CreateDataset(int ms) {
+   lock(sync){if(ms<1000||ms>90000)throw new IOException("Dataset bound.");return RunDataset(true,Stopwatch.StartNew(),ms);}
+  }
+  public DatasetManifestReceipt WriteDatasetManifest(int ms) {
+   lock(sync){
+    if(disposed||!OwnHost(Task)||Task!=130||ms<1000||ms>90000)throw new IOException("Exact manifest role required.");
+    var sw=Stopwatch.StartNew();var rows=RunDataset(false,sw,ms);
+    Array.Sort(rows,(a,b)=>StringComparer.Ordinal.Compare(a.RelativePath,b.RelativePath));
+    long total=0;foreach(var r in rows)total+=r.Bytes;
+    var sb=new StringBuilder();
+    sb.Append("{\"schemaVersion\":1,\"syntheticOnly\":true,\"actualAcceptance\":\"BLOCKED\",\"dataset\":\"fixed-local-test04-v1\",\"fileCount\":1002,\"totalBytes\":").Append(total.ToString(CultureInfo.InvariantCulture)).Append(",\"files\":[");
+    for(int i=0;i<rows.Length;i++){
+     var r=rows[i];if(i>0)sb.Append(',');
+     sb.Append("{\"relativePath\":\"").Append(r.RelativePath).Append("\",\"bytes\":").Append(r.Bytes.ToString(CultureInfo.InvariantCulture))
+       .Append(",\"seed\":").Append(r.Seed.ToString(CultureInfo.InvariantCulture)).Append(",\"category\":\"").Append(r.Category)
+       .Append("\",\"sha256\":\"").Append(r.Sha256).Append("\"}");
+    }
+    sb.Append("]}\n");byte[] bytes=new UTF8Encoding(false,true).GetBytes(sb.ToString());
+    if(bytes.Length<1||bytes.Length>262144)throw new IOException("Manifest byte bound.");
+    CreateDatasetDirectory("tests",DatasetRemaining(sw,ms));string rel="tests\\manifest.json";DatasetGuard(rel,sw,ms);string path=Path.Combine(DataRoot,rel);
+    IntPtr sd=IntPtr.Zero;uint size;
+    try{
+     if(!Sddl("O:"+Sid()+"D:P(A;;FA;;;SY)(A;;FA;;;"+Sid()+")",1,out sd,out size)||sd==IntPtr.Zero)throw new IOException("Manifest ACL construction failed.");
+     var sa=new SA{Length=Marshal.SizeOf<SA>(),Descriptor=sd};
+     using(var h=Create(path,0xC0020000u,0u,ref sa,1u,0x00200000u,IntPtr.Zero)){
+      var before=DatasetInfo(h,path,0);
+      using(var fs=new FileStream(h,FileAccess.ReadWrite,65536,false)){
+       Deadline(sw,ms);fs.Write(bytes,0,bytes.Length);fs.Flush(true);DatasetSameIdentity(before,DatasetInfo(h,path,bytes.Length));fs.Position=0;
+       byte[] read=new byte[bytes.Length];int pos=0;
+       while(pos<read.Length){Deadline(sw,ms);int n=fs.Read(read,pos,read.Length-pos);if(n==0)throw new IOException("Manifest truncated.");pos+=n;}
+       if(fs.ReadByte()!=-1||!CryptographicOperations.FixedTimeEquals(read,bytes))throw new IOException("Manifest bytes changed.");
+       DatasetSameIdentity(before,DatasetInfo(h,path,bytes.Length));
+      }
+     }
+     DatasetGuard(rel,sw,ms);Deadline(sw,ms);
+     return new DatasetManifestReceipt{Sha256=Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant(),Bytes=bytes.Length,TotalBytes=total,FileCount=rows.Length};
+    }finally{if(sd!=IntPtr.Zero)LocalFree(sd);}
    }
   }
 

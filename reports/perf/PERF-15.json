@@ -1,0 +1,90 @@
+{
+  "id": "PERF-15",
+  "issue": 197,
+  "pull_request": 367,
+  "status": "BLOCKED",
+  "fixture_status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/PERF-15.Tests.ps1",
+  "expected": "Serialize reviewed bounded synthetic benchmark input into private JSON/CSV/Markdown files, preserve raw values/unknown, methods/limits, deterministic hashes and non-overwrite. Actual comparable real run data required.",
+  "actual": "Actual ordinary hosted Windows test wrote and independently read back three private bounded synthetic report files, eight scenario/cache rows and 24 comparisons, deterministic byte hashes, raw samples, unknown nulls, CSV/Markdown, invalid input no output and ETS callback noninvocation; prior outputs and protected fixture sentinel unchanged.",
+  "runner": "GitHub-hosted Windows ordinary pull_request CI",
+  "tested_head": "db3cf7c2a65a2364e5c4eb931068f2c39856fa6f",
+  "actual_checkout": "0e835fb050cbd0b4484f49fce69288ae683ce905",
+  "tested_tree": "c5cfb951c4167f89e586090ad5c17b163b3e9111",
+  "task_commit": "b1e0eb5dec4a4bccd2be5025f55976470d80534e",
+  "tested_blob_shas": {
+    "tests/performance/cases/PERF-15.ps1": "a119af2096e855c98887a2595cd1d4c368dd16c7",
+    "tests/unit/PERF-15.Tests.ps1": "1555dfd560acb40d9b11bd04e53e7d782ff2f63c",
+    "docs/PERF-15-synthetic-report.md": "36b336e8741d4d641125e932b04c4f0b500dd5ae"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52930161611",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52930161611/job/163870746422",
+  "artifact": {
+    "id": 18315342000,
+    "digest": "sha256:6c0596681fab372d5be6b53ff86e099548f81ddd69ed032aed8e11ae41c5796b",
+    "bytes": 58873,
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52930161611/artifacts/18315342000"
+  },
+  "actualFixtureEvidence": {
+    "exitCode": 0,
+    "syntheticOrStaticOnly": true,
+    "NoProductionActivation": true,
+    "NoRealCredentialAccess": true,
+    "NoActualRcloneExecutableRun": true,
+    "Id": "PERF-15",
+    "Status": "BLOCKED",
+    "FixtureGateTestStatus": "PASS",
+    "ActualAcceptance": "BLOCKED",
+    "ActualLocalReportsVerified": true,
+    "SyntheticAggregationValidated": true,
+    "OutputFiles": [
+      {
+        "RelativePath": "reports/performance/benchmark.json",
+        "Bytes": 10533,
+        "SHA256": "9e8e6a5d1adcc8a6e4f103016d127e137af05df117b7a4d8db3e101af56899cc",
+        "ReadbackVerified": true
+      },
+      {
+        "RelativePath": "reports/performance/benchmark.csv",
+        "Bytes": 6254,
+        "SHA256": "6f04400041058aeaf16848a2478a3eb57967e94dc9a0b92561386d101fdcaa49",
+        "ReadbackVerified": true
+      },
+      {
+        "RelativePath": "reports/performance/benchmark.md",
+        "Bytes": 7314,
+        "SHA256": "75b598a748223a5b50dea38fde68404880131f397d23c2668187a612dceaacb3",
+        "ReadbackVerified": true
+      }
+    ],
+    "Rows": 8,
+    "Comparisons": 24,
+    "RawSamplesPreserved": true,
+    "UnknownNullPreserved": true,
+    "CsvAndMarkdownVerified": true,
+    "Deterministic": true,
+    "InvalidInputNoOutput": true,
+    "JsonEtsCallbacksNotInvoked": true,
+    "PriorReportsUnchanged": true,
+    "ProtectedSentinelUnchanged": true,
+    "ActualBenchmarkMeasured": false,
+    "NoExecutableRun": true,
+    "NoRelease": true
+  },
+  "ordinaryCI": {
+    "total": 141,
+    "pass": 141,
+    "fail": 0,
+    "liveRcloneBuildAndRuntimeSkipped": true,
+    "noProhibitedRuntimeMarkers": true,
+    "finalExactHeadCIRequired": true
+  },
+  "blocker": "PERF-14 #195 remains open, no actual benchmark raw dataset, machine/Windows/WinFsp workload or runtime/real package evidence. Local output explicitly synthetic, not actual performance.",
+  "scope": "Only private owned synthetic fixtures or actual current hosted PowerShell self-process metrics, not Rclone. No actual user config/cache/account/credential, real package/update, Rclone EXE, installer/mount, restore, live benchmark, Drive, release or production. Issue stays OPEN.",
+  "test_correction": {
+    "commit": "db3cf7c2a65a2364e5c4eb931068f2c39856fa6f",
+    "prior_failed_run": 52928926130,
+    "prior_failed_job": 163866717315,
+    "prior_failure": "Bare string transient ETS wrapper metadata assertion; retained wrapper test-only correction with both actual callback metadata and zero-invocation assertions, no source changes."
+  }
+}

@@ -1,0 +1,1139 @@
+{
+  "id": "PERF-14",
+  "issue": 195,
+  "pull_request": 367,
+  "status": "BLOCKED",
+  "fixture_status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/PERF-14.Tests.ps1",
+  "expected": "Validate comparable raw synthetic scenario/cache rows; aggregate per-metric raw samples, median/peak, differences, unknown values and exact methods, reject malformed, mismatched provenance and callback execution.",
+  "actual": "Actual ordinary hosted Windows synthetic computational fixture verifies deterministic aggregation and comparison of twelve fictional rows, odd/even median and peak, unknown preservation, malformed/mismatch refusal, raw samples, and decorated caller string/custom object callback non-invocation. No measurements of real Stock/Core/Plus workloads.",
+  "runner": "GitHub-hosted Windows ordinary pull_request CI",
+  "tested_head": "db3cf7c2a65a2364e5c4eb931068f2c39856fa6f",
+  "actual_checkout": "0e835fb050cbd0b4484f49fce69288ae683ce905",
+  "tested_tree": "c5cfb951c4167f89e586090ad5c17b163b3e9111",
+  "task_commit": "f4c79e387c16142ba9a9dc71f0562680e0690e87",
+  "tested_blob_shas": {
+    "tests/performance/cases/PERF-14.ps1": "e96292e0227c105b6bed85aef116fd3d33b9e370",
+    "tests/unit/PERF-14.Tests.ps1": "4ceddfea2b1a74f31765f2dc50624f9a2c9f0362",
+    "docs/PERF-14-synthetic-benchmark-comparison.md": "e835988464ea1b8a00a3fb29733165280ba633ee"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52930161611",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52930161611/job/163870746422",
+  "artifact": {
+    "id": 18315342000,
+    "digest": "sha256:6c0596681fab372d5be6b53ff86e099548f81ddd69ed032aed8e11ae41c5796b",
+    "bytes": 58873,
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52930161611/artifacts/18315342000"
+  },
+  "actualFixtureEvidence": {
+    "exitCode": 0,
+    "syntheticOrStaticOnly": true,
+    "NoProductionActivation": true,
+    "NoRealCredentialAccess": true,
+    "NoActualRcloneExecutableRun": true,
+    "Id": "PERF-14",
+    "Status": "BLOCKED",
+    "FixtureGateTestStatus": "PASS",
+    "SyntheticOnly": true,
+    "ActualBenchmarkMeasured": false,
+    "ComputedTable": {
+      "Id": "PERF-14",
+      "Status": "BLOCKED",
+      "ActualAcceptance": "BLOCKED",
+      "SyntheticOnly": true,
+      "ActualBenchmarkMeasured": false,
+      "SchemaValidated": true,
+      "Reason": "Synthetic comparable arithmetic only; actual benchmark acceptance blocked",
+      "Provenance": {
+        "Dataset": "fixture-dataset-v1",
+        "Source": "fixture-source-v1",
+        "Toolchain": "fixture-toolchain-v1",
+        "Target": "windows-amd64-fixture",
+        "Machine": "fixture-machine-v1",
+        "BuildFlags": "fixture-build-flags-v1"
+      },
+      "Rows": [
+        {
+          "Scenario": "stock-default",
+          "Cache": "cold",
+          "TuneFlags": "fixture-default",
+          "Feature": "none",
+          "Metrics": [
+            {
+              "Metric": "PrivateBytes",
+              "Unit": "bytes",
+              "Method": "fixture-private-bytes",
+              "SampleCount": 3,
+              "RawSamples": [
+                60,
+                40,
+                50
+              ],
+              "Median": 50,
+              "Peak": 60
+            },
+            {
+              "Metric": "WorkingSetBytes",
+              "Unit": "bytes",
+              "Method": "fixture-working-set-bytes",
+              "SampleCount": 0,
+              "RawSamples": null,
+              "Median": null,
+              "Peak": null
+            },
+            {
+              "Metric": "ElapsedMilliseconds",
+              "Unit": "milliseconds",
+              "Method": "fixture-elapsed-ms",
+              "SampleCount": 2,
+              "RawSamples": [
+                2.25,
+                1
+              ],
+              "Median": 1.625,
+              "Peak": 2.25
+            },
+            {
+              "Metric": "AllocatedBytes",
+              "Unit": "bytes",
+              "Method": "fixture-allocated-bytes",
+              "SampleCount": 2,
+              "RawSamples": [
+                0,
+                4
+              ],
+              "Median": 2,
+              "Peak": 4
+            }
+          ]
+        },
+        {
+          "Scenario": "stock-default",
+          "Cache": "warm",
+          "TuneFlags": "fixture-default",
+          "Feature": "none",
+          "Metrics": [
+            {
+              "Metric": "PrivateBytes",
+              "Unit": "bytes",
+              "Method": "fixture-private-bytes",
+              "SampleCount": 3,
+              "RawSamples": [
+                160,
+                140,
+                150
+              ],
+              "Median": 150,
+              "Peak": 160
+            },
+            {
+              "Metric": "WorkingSetBytes",
+              "Unit": "bytes",
+              "Method": "fixture-working-set-bytes",
+              "SampleCount": 0,
+              "RawSamples": null,
+              "Median": null,
+              "Peak": null
+            },
+            {
+              "Metric": "ElapsedMilliseconds",
+              "Unit": "milliseconds",
+              "Method": "fixture-elapsed-ms",
+              "SampleCount": 2,
+              "RawSamples": [
+                2.25,
+                1
+              ],
+              "Median": 1.625,
+              "Peak": 2.25
+            },
+            {
+              "Metric": "AllocatedBytes",
+              "Unit": "bytes",
+              "Method": "fixture-allocated-bytes",
+              "SampleCount": 2,
+              "RawSamples": [
+                0,
+                4
+              ],
+              "Median": 2,
+              "Peak": 4
+            }
+          ]
+        },
+        {
+          "Scenario": "stock-tuned",
+          "Cache": "cold",
+          "TuneFlags": "fixture-tuned",
+          "Feature": "none",
+          "Metrics": [
+            {
+              "Metric": "PrivateBytes",
+              "Unit": "bytes",
+              "Method": "fixture-private-bytes",
+              "SampleCount": 3,
+              "RawSamples": [
+                50,
+                30,
+                40
+              ],
+              "Median": 40,
+              "Peak": 50
+            },
+            {
+              "Metric": "WorkingSetBytes",
+              "Unit": "bytes",
+              "Method": "fixture-working-set-bytes",
+              "SampleCount": 0,
+              "RawSamples": null,
+              "Median": null,
+              "Peak": null
+            },
+            {
+              "Metric": "ElapsedMilliseconds",
+              "Unit": "milliseconds",
+              "Method": "fixture-elapsed-ms",
+              "SampleCount": 2,
+              "RawSamples": [
+                2.25,
+                1
+              ],
+              "Median": 1.625,
+              "Peak": 2.25
+            },
+            {
+              "Metric": "AllocatedBytes",
+              "Unit": "bytes",
+              "Method": "fixture-allocated-bytes",
+              "SampleCount": 2,
+              "RawSamples": [
+                0,
+                4
+              ],
+              "Median": 2,
+              "Peak": 4
+            }
+          ]
+        },
+        {
+          "Scenario": "stock-tuned",
+          "Cache": "warm",
+          "TuneFlags": "fixture-tuned",
+          "Feature": "none",
+          "Metrics": [
+            {
+              "Metric": "PrivateBytes",
+              "Unit": "bytes",
+              "Method": "fixture-private-bytes",
+              "SampleCount": 3,
+              "RawSamples": [
+                150,
+                130,
+                140
+              ],
+              "Median": 140,
+              "Peak": 150
+            },
+            {
+              "Metric": "WorkingSetBytes",
+              "Unit": "bytes",
+              "Method": "fixture-working-set-bytes",
+              "SampleCount": 0,
+              "RawSamples": null,
+              "Median": null,
+              "Peak": null
+            },
+            {
+              "Metric": "ElapsedMilliseconds",
+              "Unit": "milliseconds",
+              "Method": "fixture-elapsed-ms",
+              "SampleCount": 2,
+              "RawSamples": [
+                2.25,
+                1
+              ],
+              "Median": 1.625,
+              "Peak": 2.25
+            },
+            {
+              "Metric": "AllocatedBytes",
+              "Unit": "bytes",
+              "Method": "fixture-allocated-bytes",
+              "SampleCount": 2,
+              "RawSamples": [
+                0,
+                4
+              ],
+              "Median": 2,
+              "Peak": 4
+            }
+          ]
+        },
+        {
+          "Scenario": "core-tuned",
+          "Cache": "cold",
+          "TuneFlags": "fixture-tuned",
+          "Feature": "none",
+          "Metrics": [
+            {
+              "Metric": "PrivateBytes",
+              "Unit": "bytes",
+              "Method": "fixture-private-bytes",
+              "SampleCount": 3,
+              "RawSamples": [
+                30,
+                10,
+                20
+              ],
+              "Median": 20,
+              "Peak": 30
+            },
+            {
+              "Metric": "WorkingSetBytes",
+              "Unit": "bytes",
+              "Method": "fixture-working-set-bytes",
+              "SampleCount": 0,
+              "RawSamples": null,
+              "Median": null,
+              "Peak": null
+            },
+            {
+              "Metric": "ElapsedMilliseconds",
+              "Unit": "milliseconds",
+              "Method": "fixture-elapsed-ms",
+              "SampleCount": 2,
+              "RawSamples": [
+                2.25,
+                1
+              ],
+              "Median": 1.625,
+              "Peak": 2.25
+            },
+            {
+              "Metric": "AllocatedBytes",
+              "Unit": "bytes",
+              "Method": "fixture-allocated-bytes",
+              "SampleCount": 2,
+              "RawSamples": [
+                0,
+                4
+              ],
+              "Median": 2,
+              "Peak": 4
+            }
+          ]
+        },
+        {
+          "Scenario": "core-tuned",
+          "Cache": "warm",
+          "TuneFlags": "fixture-tuned",
+          "Feature": "none",
+          "Metrics": [
+            {
+              "Metric": "PrivateBytes",
+              "Unit": "bytes",
+              "Method": "fixture-private-bytes",
+              "SampleCount": 3,
+              "RawSamples": [
+                130,
+                110,
+                120
+              ],
+              "Median": 120,
+              "Peak": 130
+            },
+            {
+              "Metric": "WorkingSetBytes",
+              "Unit": "bytes",
+              "Method": "fixture-working-set-bytes",
+              "SampleCount": 0,
+              "RawSamples": null,
+              "Median": null,
+              "Peak": null
+            },
+            {
+              "Metric": "ElapsedMilliseconds",
+              "Unit": "milliseconds",
+              "Method": "fixture-elapsed-ms",
+              "SampleCount": 2,
+              "RawSamples": [
+                2.25,
+                1
+              ],
+              "Median": 1.625,
+              "Peak": 2.25
+            },
+            {
+              "Metric": "AllocatedBytes",
+              "Unit": "bytes",
+              "Method": "fixture-allocated-bytes",
+              "SampleCount": 2,
+              "RawSamples": [
+                0,
+                4
+              ],
+              "Median": 2,
+              "Peak": 4
+            }
+          ]
+        },
+        {
+          "Scenario": "plus-tuned",
+          "Cache": "cold",
+          "TuneFlags": "fixture-tuned",
+          "Feature": "none",
+          "Metrics": [
+            {
+              "Metric": "PrivateBytes",
+              "Unit": "bytes",
+              "Method": "fixture-private-bytes",
+              "SampleCount": 3,
+              "RawSamples": [
+                40,
+                20,
+                30
+              ],
+              "Median": 30,
+              "Peak": 40
+            },
+            {
+              "Metric": "WorkingSetBytes",
+              "Unit": "bytes",
+              "Method": "fixture-working-set-bytes",
+              "SampleCount": 2,
+              "RawSamples": [
+                10,
+                12
+              ],
+              "Median": 11,
+              "Peak": 12
+            },
+            {
+              "Metric": "ElapsedMilliseconds",
+              "Unit": "milliseconds",
+              "Method": "fixture-elapsed-ms",
+              "SampleCount": 2,
+              "RawSamples": [
+                2.25,
+                1
+              ],
+              "Median": 1.625,
+              "Peak": 2.25
+            },
+            {
+              "Metric": "AllocatedBytes",
+              "Unit": "bytes",
+              "Method": "fixture-allocated-bytes",
+              "SampleCount": 2,
+              "RawSamples": [
+                0,
+                4
+              ],
+              "Median": 2,
+              "Peak": 4
+            }
+          ]
+        },
+        {
+          "Scenario": "plus-tuned",
+          "Cache": "warm",
+          "TuneFlags": "fixture-tuned",
+          "Feature": "none",
+          "Metrics": [
+            {
+              "Metric": "PrivateBytes",
+              "Unit": "bytes",
+              "Method": "fixture-private-bytes",
+              "SampleCount": 3,
+              "RawSamples": [
+                140,
+                120,
+                130
+              ],
+              "Median": 130,
+              "Peak": 140
+            },
+            {
+              "Metric": "WorkingSetBytes",
+              "Unit": "bytes",
+              "Method": "fixture-working-set-bytes",
+              "SampleCount": 2,
+              "RawSamples": [
+                10,
+                12
+              ],
+              "Median": 11,
+              "Peak": 12
+            },
+            {
+              "Metric": "ElapsedMilliseconds",
+              "Unit": "milliseconds",
+              "Method": "fixture-elapsed-ms",
+              "SampleCount": 2,
+              "RawSamples": [
+                2.25,
+                1
+              ],
+              "Median": 1.625,
+              "Peak": 2.25
+            },
+            {
+              "Metric": "AllocatedBytes",
+              "Unit": "bytes",
+              "Method": "fixture-allocated-bytes",
+              "SampleCount": 2,
+              "RawSamples": [
+                0,
+                4
+              ],
+              "Median": 2,
+              "Peak": 4
+            }
+          ]
+        },
+        {
+          "Scenario": "plus-crypt-active",
+          "Cache": "cold",
+          "TuneFlags": "fixture-tuned",
+          "Feature": "crypt",
+          "Metrics": [
+            {
+              "Metric": "PrivateBytes",
+              "Unit": "bytes",
+              "Method": "fixture-private-bytes",
+              "SampleCount": 3,
+              "RawSamples": [
+                45,
+                25,
+                35
+              ],
+              "Median": 35,
+              "Peak": 45
+            },
+            {
+              "Metric": "WorkingSetBytes",
+              "Unit": "bytes",
+              "Method": "fixture-working-set-bytes",
+              "SampleCount": 0,
+              "RawSamples": null,
+              "Median": null,
+              "Peak": null
+            },
+            {
+              "Metric": "ElapsedMilliseconds",
+              "Unit": "milliseconds",
+              "Method": "fixture-elapsed-ms",
+              "SampleCount": 2,
+              "RawSamples": [
+                2.25,
+                1
+              ],
+              "Median": 1.625,
+              "Peak": 2.25
+            },
+            {
+              "Metric": "AllocatedBytes",
+              "Unit": "bytes",
+              "Method": "fixture-allocated-bytes",
+              "SampleCount": 2,
+              "RawSamples": [
+                0,
+                4
+              ],
+              "Median": 2,
+              "Peak": 4
+            }
+          ]
+        },
+        {
+          "Scenario": "plus-crypt-active",
+          "Cache": "warm",
+          "TuneFlags": "fixture-tuned",
+          "Feature": "crypt",
+          "Metrics": [
+            {
+              "Metric": "PrivateBytes",
+              "Unit": "bytes",
+              "Method": "fixture-private-bytes",
+              "SampleCount": 3,
+              "RawSamples": [
+                145,
+                125,
+                135
+              ],
+              "Median": 135,
+              "Peak": 145
+            },
+            {
+              "Metric": "WorkingSetBytes",
+              "Unit": "bytes",
+              "Method": "fixture-working-set-bytes",
+              "SampleCount": 0,
+              "RawSamples": null,
+              "Median": null,
+              "Peak": null
+            },
+            {
+              "Metric": "ElapsedMilliseconds",
+              "Unit": "milliseconds",
+              "Method": "fixture-elapsed-ms",
+              "SampleCount": 2,
+              "RawSamples": [
+                2.25,
+                1
+              ],
+              "Median": 1.625,
+              "Peak": 2.25
+            },
+            {
+              "Metric": "AllocatedBytes",
+              "Unit": "bytes",
+              "Method": "fixture-allocated-bytes",
+              "SampleCount": 2,
+              "RawSamples": [
+                0,
+                4
+              ],
+              "Median": 2,
+              "Peak": 4
+            }
+          ]
+        },
+        {
+          "Scenario": "plus-union-active",
+          "Cache": "cold",
+          "TuneFlags": "fixture-tuned",
+          "Feature": "union",
+          "Metrics": [
+            {
+              "Metric": "PrivateBytes",
+              "Unit": "bytes",
+              "Method": "fixture-private-bytes",
+              "SampleCount": 3,
+              "RawSamples": [
+                55,
+                35,
+                45
+              ],
+              "Median": 45,
+              "Peak": 55
+            },
+            {
+              "Metric": "WorkingSetBytes",
+              "Unit": "bytes",
+              "Method": "fixture-working-set-bytes",
+              "SampleCount": 0,
+              "RawSamples": null,
+              "Median": null,
+              "Peak": null
+            },
+            {
+              "Metric": "ElapsedMilliseconds",
+              "Unit": "milliseconds",
+              "Method": "fixture-elapsed-ms",
+              "SampleCount": 2,
+              "RawSamples": [
+                2.25,
+                1
+              ],
+              "Median": 1.625,
+              "Peak": 2.25
+            },
+            {
+              "Metric": "AllocatedBytes",
+              "Unit": "bytes",
+              "Method": "fixture-allocated-bytes",
+              "SampleCount": 2,
+              "RawSamples": [
+                0,
+                4
+              ],
+              "Median": 2,
+              "Peak": 4
+            }
+          ]
+        },
+        {
+          "Scenario": "plus-union-active",
+          "Cache": "warm",
+          "TuneFlags": "fixture-tuned",
+          "Feature": "union",
+          "Metrics": [
+            {
+              "Metric": "PrivateBytes",
+              "Unit": "bytes",
+              "Method": "fixture-private-bytes",
+              "SampleCount": 3,
+              "RawSamples": [
+                155,
+                135,
+                145
+              ],
+              "Median": 145,
+              "Peak": 155
+            },
+            {
+              "Metric": "WorkingSetBytes",
+              "Unit": "bytes",
+              "Method": "fixture-working-set-bytes",
+              "SampleCount": 0,
+              "RawSamples": null,
+              "Median": null,
+              "Peak": null
+            },
+            {
+              "Metric": "ElapsedMilliseconds",
+              "Unit": "milliseconds",
+              "Method": "fixture-elapsed-ms",
+              "SampleCount": 2,
+              "RawSamples": [
+                2.25,
+                1
+              ],
+              "Median": 1.625,
+              "Peak": 2.25
+            },
+            {
+              "Metric": "AllocatedBytes",
+              "Unit": "bytes",
+              "Method": "fixture-allocated-bytes",
+              "SampleCount": 2,
+              "RawSamples": [
+                0,
+                4
+              ],
+              "Median": 2,
+              "Peak": 4
+            }
+          ]
+        }
+      ],
+      "Comparisons": [
+        {
+          "Scenario": "stock-tuned",
+          "BaselineScenario": "stock-default",
+          "Cache": "cold",
+          "Metric": "PrivateBytes",
+          "Unit": "bytes",
+          "Method": "fixture-private-bytes",
+          "MedianDelta": -10,
+          "PeakDelta": -10
+        },
+        {
+          "Scenario": "stock-tuned",
+          "BaselineScenario": "stock-default",
+          "Cache": "cold",
+          "Metric": "WorkingSetBytes",
+          "Unit": "bytes",
+          "Method": "fixture-working-set-bytes",
+          "MedianDelta": null,
+          "PeakDelta": null
+        },
+        {
+          "Scenario": "stock-tuned",
+          "BaselineScenario": "stock-default",
+          "Cache": "cold",
+          "Metric": "ElapsedMilliseconds",
+          "Unit": "milliseconds",
+          "Method": "fixture-elapsed-ms",
+          "MedianDelta": 0,
+          "PeakDelta": 0
+        },
+        {
+          "Scenario": "stock-tuned",
+          "BaselineScenario": "stock-default",
+          "Cache": "cold",
+          "Metric": "AllocatedBytes",
+          "Unit": "bytes",
+          "Method": "fixture-allocated-bytes",
+          "MedianDelta": 0,
+          "PeakDelta": 0
+        },
+        {
+          "Scenario": "stock-tuned",
+          "BaselineScenario": "stock-default",
+          "Cache": "warm",
+          "Metric": "PrivateBytes",
+          "Unit": "bytes",
+          "Method": "fixture-private-bytes",
+          "MedianDelta": -10,
+          "PeakDelta": -10
+        },
+        {
+          "Scenario": "stock-tuned",
+          "BaselineScenario": "stock-default",
+          "Cache": "warm",
+          "Metric": "WorkingSetBytes",
+          "Unit": "bytes",
+          "Method": "fixture-working-set-bytes",
+          "MedianDelta": null,
+          "PeakDelta": null
+        },
+        {
+          "Scenario": "stock-tuned",
+          "BaselineScenario": "stock-default",
+          "Cache": "warm",
+          "Metric": "ElapsedMilliseconds",
+          "Unit": "milliseconds",
+          "Method": "fixture-elapsed-ms",
+          "MedianDelta": 0,
+          "PeakDelta": 0
+        },
+        {
+          "Scenario": "stock-tuned",
+          "BaselineScenario": "stock-default",
+          "Cache": "warm",
+          "Metric": "AllocatedBytes",
+          "Unit": "bytes",
+          "Method": "fixture-allocated-bytes",
+          "MedianDelta": 0,
+          "PeakDelta": 0
+        },
+        {
+          "Scenario": "core-tuned",
+          "BaselineScenario": "stock-tuned",
+          "Cache": "cold",
+          "Metric": "PrivateBytes",
+          "Unit": "bytes",
+          "Method": "fixture-private-bytes",
+          "MedianDelta": -20,
+          "PeakDelta": -20
+        },
+        {
+          "Scenario": "core-tuned",
+          "BaselineScenario": "stock-tuned",
+          "Cache": "cold",
+          "Metric": "WorkingSetBytes",
+          "Unit": "bytes",
+          "Method": "fixture-working-set-bytes",
+          "MedianDelta": null,
+          "PeakDelta": null
+        },
+        {
+          "Scenario": "core-tuned",
+          "BaselineScenario": "stock-tuned",
+          "Cache": "cold",
+          "Metric": "ElapsedMilliseconds",
+          "Unit": "milliseconds",
+          "Method": "fixture-elapsed-ms",
+          "MedianDelta": 0,
+          "PeakDelta": 0
+        },
+        {
+          "Scenario": "core-tuned",
+          "BaselineScenario": "stock-tuned",
+          "Cache": "cold",
+          "Metric": "AllocatedBytes",
+          "Unit": "bytes",
+          "Method": "fixture-allocated-bytes",
+          "MedianDelta": 0,
+          "PeakDelta": 0
+        },
+        {
+          "Scenario": "core-tuned",
+          "BaselineScenario": "stock-tuned",
+          "Cache": "warm",
+          "Metric": "PrivateBytes",
+          "Unit": "bytes",
+          "Method": "fixture-private-bytes",
+          "MedianDelta": -20,
+          "PeakDelta": -20
+        },
+        {
+          "Scenario": "core-tuned",
+          "BaselineScenario": "stock-tuned",
+          "Cache": "warm",
+          "Metric": "WorkingSetBytes",
+          "Unit": "bytes",
+          "Method": "fixture-working-set-bytes",
+          "MedianDelta": null,
+          "PeakDelta": null
+        },
+        {
+          "Scenario": "core-tuned",
+          "BaselineScenario": "stock-tuned",
+          "Cache": "warm",
+          "Metric": "ElapsedMilliseconds",
+          "Unit": "milliseconds",
+          "Method": "fixture-elapsed-ms",
+          "MedianDelta": 0,
+          "PeakDelta": 0
+        },
+        {
+          "Scenario": "core-tuned",
+          "BaselineScenario": "stock-tuned",
+          "Cache": "warm",
+          "Metric": "AllocatedBytes",
+          "Unit": "bytes",
+          "Method": "fixture-allocated-bytes",
+          "MedianDelta": 0,
+          "PeakDelta": 0
+        },
+        {
+          "Scenario": "plus-tuned",
+          "BaselineScenario": "stock-tuned",
+          "Cache": "cold",
+          "Metric": "PrivateBytes",
+          "Unit": "bytes",
+          "Method": "fixture-private-bytes",
+          "MedianDelta": -10,
+          "PeakDelta": -10
+        },
+        {
+          "Scenario": "plus-tuned",
+          "BaselineScenario": "stock-tuned",
+          "Cache": "cold",
+          "Metric": "WorkingSetBytes",
+          "Unit": "bytes",
+          "Method": "fixture-working-set-bytes",
+          "MedianDelta": null,
+          "PeakDelta": null
+        },
+        {
+          "Scenario": "plus-tuned",
+          "BaselineScenario": "stock-tuned",
+          "Cache": "cold",
+          "Metric": "ElapsedMilliseconds",
+          "Unit": "milliseconds",
+          "Method": "fixture-elapsed-ms",
+          "MedianDelta": 0,
+          "PeakDelta": 0
+        },
+        {
+          "Scenario": "plus-tuned",
+          "BaselineScenario": "stock-tuned",
+          "Cache": "cold",
+          "Metric": "AllocatedBytes",
+          "Unit": "bytes",
+          "Method": "fixture-allocated-bytes",
+          "MedianDelta": 0,
+          "PeakDelta": 0
+        },
+        {
+          "Scenario": "plus-tuned",
+          "BaselineScenario": "stock-tuned",
+          "Cache": "warm",
+          "Metric": "PrivateBytes",
+          "Unit": "bytes",
+          "Method": "fixture-private-bytes",
+          "MedianDelta": -10,
+          "PeakDelta": -10
+        },
+        {
+          "Scenario": "plus-tuned",
+          "BaselineScenario": "stock-tuned",
+          "Cache": "warm",
+          "Metric": "WorkingSetBytes",
+          "Unit": "bytes",
+          "Method": "fixture-working-set-bytes",
+          "MedianDelta": null,
+          "PeakDelta": null
+        },
+        {
+          "Scenario": "plus-tuned",
+          "BaselineScenario": "stock-tuned",
+          "Cache": "warm",
+          "Metric": "ElapsedMilliseconds",
+          "Unit": "milliseconds",
+          "Method": "fixture-elapsed-ms",
+          "MedianDelta": 0,
+          "PeakDelta": 0
+        },
+        {
+          "Scenario": "plus-tuned",
+          "BaselineScenario": "stock-tuned",
+          "Cache": "warm",
+          "Metric": "AllocatedBytes",
+          "Unit": "bytes",
+          "Method": "fixture-allocated-bytes",
+          "MedianDelta": 0,
+          "PeakDelta": 0
+        },
+        {
+          "Scenario": "plus-crypt-active",
+          "BaselineScenario": "plus-tuned",
+          "Cache": "cold",
+          "Metric": "PrivateBytes",
+          "Unit": "bytes",
+          "Method": "fixture-private-bytes",
+          "MedianDelta": 5,
+          "PeakDelta": 5
+        },
+        {
+          "Scenario": "plus-crypt-active",
+          "BaselineScenario": "plus-tuned",
+          "Cache": "cold",
+          "Metric": "WorkingSetBytes",
+          "Unit": "bytes",
+          "Method": "fixture-working-set-bytes",
+          "MedianDelta": null,
+          "PeakDelta": null
+        },
+        {
+          "Scenario": "plus-crypt-active",
+          "BaselineScenario": "plus-tuned",
+          "Cache": "cold",
+          "Metric": "ElapsedMilliseconds",
+          "Unit": "milliseconds",
+          "Method": "fixture-elapsed-ms",
+          "MedianDelta": 0,
+          "PeakDelta": 0
+        },
+        {
+          "Scenario": "plus-crypt-active",
+          "BaselineScenario": "plus-tuned",
+          "Cache": "cold",
+          "Metric": "AllocatedBytes",
+          "Unit": "bytes",
+          "Method": "fixture-allocated-bytes",
+          "MedianDelta": 0,
+          "PeakDelta": 0
+        },
+        {
+          "Scenario": "plus-crypt-active",
+          "BaselineScenario": "plus-tuned",
+          "Cache": "warm",
+          "Metric": "PrivateBytes",
+          "Unit": "bytes",
+          "Method": "fixture-private-bytes",
+          "MedianDelta": 5,
+          "PeakDelta": 5
+        },
+        {
+          "Scenario": "plus-crypt-active",
+          "BaselineScenario": "plus-tuned",
+          "Cache": "warm",
+          "Metric": "WorkingSetBytes",
+          "Unit": "bytes",
+          "Method": "fixture-working-set-bytes",
+          "MedianDelta": null,
+          "PeakDelta": null
+        },
+        {
+          "Scenario": "plus-crypt-active",
+          "BaselineScenario": "plus-tuned",
+          "Cache": "warm",
+          "Metric": "ElapsedMilliseconds",
+          "Unit": "milliseconds",
+          "Method": "fixture-elapsed-ms",
+          "MedianDelta": 0,
+          "PeakDelta": 0
+        },
+        {
+          "Scenario": "plus-crypt-active",
+          "BaselineScenario": "plus-tuned",
+          "Cache": "warm",
+          "Metric": "AllocatedBytes",
+          "Unit": "bytes",
+          "Method": "fixture-allocated-bytes",
+          "MedianDelta": 0,
+          "PeakDelta": 0
+        },
+        {
+          "Scenario": "plus-union-active",
+          "BaselineScenario": "plus-tuned",
+          "Cache": "cold",
+          "Metric": "PrivateBytes",
+          "Unit": "bytes",
+          "Method": "fixture-private-bytes",
+          "MedianDelta": 15,
+          "PeakDelta": 15
+        },
+        {
+          "Scenario": "plus-union-active",
+          "BaselineScenario": "plus-tuned",
+          "Cache": "cold",
+          "Metric": "WorkingSetBytes",
+          "Unit": "bytes",
+          "Method": "fixture-working-set-bytes",
+          "MedianDelta": null,
+          "PeakDelta": null
+        },
+        {
+          "Scenario": "plus-union-active",
+          "BaselineScenario": "plus-tuned",
+          "Cache": "cold",
+          "Metric": "ElapsedMilliseconds",
+          "Unit": "milliseconds",
+          "Method": "fixture-elapsed-ms",
+          "MedianDelta": 0,
+          "PeakDelta": 0
+        },
+        {
+          "Scenario": "plus-union-active",
+          "BaselineScenario": "plus-tuned",
+          "Cache": "cold",
+          "Metric": "AllocatedBytes",
+          "Unit": "bytes",
+          "Method": "fixture-allocated-bytes",
+          "MedianDelta": 0,
+          "PeakDelta": 0
+        },
+        {
+          "Scenario": "plus-union-active",
+          "BaselineScenario": "plus-tuned",
+          "Cache": "warm",
+          "Metric": "PrivateBytes",
+          "Unit": "bytes",
+          "Method": "fixture-private-bytes",
+          "MedianDelta": 15,
+          "PeakDelta": 15
+        },
+        {
+          "Scenario": "plus-union-active",
+          "BaselineScenario": "plus-tuned",
+          "Cache": "warm",
+          "Metric": "WorkingSetBytes",
+          "Unit": "bytes",
+          "Method": "fixture-working-set-bytes",
+          "MedianDelta": null,
+          "PeakDelta": null
+        },
+        {
+          "Scenario": "plus-union-active",
+          "BaselineScenario": "plus-tuned",
+          "Cache": "warm",
+          "Metric": "ElapsedMilliseconds",
+          "Unit": "milliseconds",
+          "Method": "fixture-elapsed-ms",
+          "MedianDelta": 0,
+          "PeakDelta": 0
+        },
+        {
+          "Scenario": "plus-union-active",
+          "BaselineScenario": "plus-tuned",
+          "Cache": "warm",
+          "Metric": "AllocatedBytes",
+          "Unit": "bytes",
+          "Method": "fixture-allocated-bytes",
+          "MedianDelta": 0,
+          "PeakDelta": 0
+        }
+      ]
+    },
+    "OddEvenMedianVerified": true,
+    "PeakVerified": true,
+    "UnknownPreserved": true,
+    "MalformedAndMismatchRefused": true,
+    "RawSamplesPreserved": true,
+    "DeterministicOrder": true,
+    "DecoratedStringAndCustomObjectGetterNotInvoked": true,
+    "NoExternalActions": true
+  },
+  "ordinaryCI": {
+    "total": 141,
+    "pass": 141,
+    "fail": 0,
+    "liveRcloneBuildAndRuntimeSkipped": true,
+    "noProhibitedRuntimeMarkers": true,
+    "finalExactHeadCIRequired": true
+  },
+  "blocker": "PERF-01 #174 accepted historical executable-size only. #176/#178/#180/#182/#184/#187/#189/#186/#188/#191/#190/#193 still open; actual comparable Windows runtime benchmark data absent. Synthetic rows are not real measurements.",
+  "scope": "Only private owned synthetic fixtures or actual current hosted PowerShell self-process metrics, not Rclone. No actual user config/cache/account/credential, real package/update, Rclone EXE, installer/mount, restore, live benchmark, Drive, release or production. Issue stays OPEN.",
+  "test_correction": {
+    "commit": "db3cf7c2a65a2364e5c4eb931068f2c39856fa6f",
+    "prior_failed_run": 52928926130,
+    "prior_failed_job": 163866717315,
+    "prior_failure": "Bare string transient ETS wrapper metadata assertion; retained wrapper test-only correction with both actual callback metadata and zero-invocation assertions, no source changes."
+  }
+}

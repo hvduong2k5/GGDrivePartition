@@ -1,0 +1,61 @@
+{
+  "id": "REST-06",
+  "issue": 172,
+  "pull_request": 366,
+  "status": "BLOCKED",
+  "fixture_status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/REST-06.Tests.ps1",
+  "expected": "Create new unique empty physical local NTFS cache, protect old cache; genuine restore lab and TEST-01 acceptance required.",
+  "actual": "Actual hosted Windows created two distinct fresh empty NTFS synthetic directories and independently checked emptiness/identity; old synthetic cache hash/count unchanged, invalid/occupied/reparse paths refused. Non-NTFS actual volume not tested; no real cache.",
+  "runner": "GitHub-hosted Windows ordinary pull_request CI",
+  "tested_head": "9d6fbd7bb08f7ce4b01957aa083bbd6f529fada6",
+  "actual_checkout": "97ae6f7012e73976fcd9e178ba0a6d61099bb7c2",
+  "tested_tree": "5216ba6489b38bef6cf912b47bd1f74dc47d45b9",
+  "task_commit": "c2515dba7f48a0142093f62915f8c17ff417e6c4",
+  "tested_blob_shas": {
+    "scripts/components/rest/REST-06.ps1": "88a59e395ebc30ca4d450da6d9395fdec9e391e8",
+    "tests/unit/REST-06.Tests.ps1": "f5b6a1462faa176277d84eb3b06103021340d26c",
+    "docs/REST-06-local-cache.md": "e4eecd784963a1cc56548e56fb4310852a1821d7"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52926280161",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52926280161/job/163858055645",
+  "artifact": {
+    "id": 18313757694,
+    "digest": "sha256:57ffa6cbbb447acf46357af2238010510515d3c2d1b9fd156fa05f29233a37d9",
+    "bytes": 57647,
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52926280161/artifacts/18313757694"
+  },
+  "actualFixtureEvidence": {
+    "observedMarkers": [
+      "ACTUAL REST-06 LOCAL RESULT {\"LocalPortion\":\"PASS\",\"Acceptance\":\"BLOCKED\",\"Test01Accepted\":false,\"DistinctEmptyCaches\":2,\"PhysicalLocalNtfs\":true,\"OldSyntheticCacheUnchanged\":true,\"InvalidPathRefused\":true,\"OccupiedRefused\":true,\"ReparseRefused\":true,\"NonNtfsRefusalActual\":false,\"RuntimeVerified\":false,\"RealRestoreVerified\":false,\"NoDelete\":true}"
+    ],
+    "exitCode": 0,
+    "syntheticOrStaticOnly": true,
+    "NoProductionActivation": true,
+    "NoRealCredentialAccess": true,
+    "NoActualRcloneExecutableRun": true,
+    "LocalPortion": "PASS",
+    "Acceptance": "BLOCKED",
+    "Test01Accepted": false,
+    "DistinctEmptyCaches": 2,
+    "PhysicalLocalNtfs": true,
+    "OldSyntheticCacheUnchanged": true,
+    "InvalidPathRefused": true,
+    "OccupiedRefused": true,
+    "ReparseRefused": true,
+    "NonNtfsRefusalActual": false,
+    "RuntimeVerified": false,
+    "RealRestoreVerified": false,
+    "NoDelete": true
+  },
+  "ordinaryCI": {
+    "total": 138,
+    "pass": 138,
+    "fail": 0,
+    "liveRcloneBuildAndRuntimeSkipped": true,
+    "noProhibitedRuntimeMarkers": true,
+    "finalExactHeadCIRequired": true
+  },
+  "blocker": "TEST-01 #117 open and no actual restore/cache runtime; do not use fresh fixture as actual user's cache proof.",
+  "scope": "Only private owned synthetic local functionality or static tracked nonsecret documentation verification. No actual user config/cache/account/credential, real package/update, Rclone EXE, installer/mount, restore, live benchmark, Drive, release or production. Issue stays OPEN."
+}

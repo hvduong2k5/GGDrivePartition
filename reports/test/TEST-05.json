@@ -1,0 +1,73 @@
+{
+  "id": "TEST-05",
+  "issue": 130,
+  "pull_request": 372,
+  "status": "BLOCKED",
+  "fixture_status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/TEST-05.Tests.ps1",
+  "expected": "Actual independent same-handle read and SHA256 of all 1,002 fixed local synthetic corpus files, canonical relative LF JSON manifest including sizes, seeds and hashes, independently read back; protected sentinel and existing manifest preserved.",
+  "actual": "Actual owning hosted Windows synthetic fixture independently created all 1,002 files, verified canonical manifest of 159,377 bytes matching independent deterministic SHA256; every relative row size, seed, category and SHA256 verified; native readback true, zero ETS callbacks, protected sentinel unchanged. Dataset elapsed 7864 ms, manifest 1215 ms. Prior four actual markers unchanged.",
+  "runner": "GitHub-hosted Windows ordinary pull_request CI",
+  "tested_head": "9d0c0224fcdd8d04cd3d3ea76892df528376daeb",
+  "actual_checkout": "37f42ab00893ee95d4e0cec1738415b94911ffed",
+  "tested_tree": "d94320167f6bc61fe70f572cca10ac8c41ba99cd",
+  "task_commit": "44799511ce35e65f94a070c1fd896b7abe49f93e",
+  "tested_blob_shas": {
+    "tests/fixtures/TEST-01.ps1": "179d4083eff7d1744c6855705d4544c846114766",
+    "tests/fixtures/TEST-04.ps1": "da35261106935ac5f34bcf21b30d5d2e4c1d4062",
+    "tests/fixtures/TEST-05.ps1": "0a45be97368dc17f26b324b084e17e15f9e538be",
+    "tests/unit/TEST-05.Tests.ps1": "e50afc4ac7758bb1281dc36e0288ad2c73679f1a",
+    "docs/TEST-05-local-dataset-conditional.md": "f8a48e5d1173c986cc7f1d4f215e4939408fa8b9"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/53005224512",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/53005224512/job/164121098222",
+  "artifact": {
+    "id": 18347400234,
+    "digest": "sha256:737febdc6b050120c2ddc2d9d155a3ddcaa63121f38722e05a9958ad8174e8af",
+    "bytes": 62937,
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/53005224512/artifacts/18347400234"
+  },
+  "actualFixtureEvidence": {
+    "exitCode": 0,
+    "syntheticOnly": true,
+    "NoProductionActivation": true,
+    "NoRealCredentialAccess": true,
+    "NoActualRcloneExecutableRun": true,
+    "Status": "BLOCKED",
+    "ActualAcceptance": "BLOCKED",
+    "LocalPortion": "PASS",
+    "FileCount": 1002,
+    "TotalBytes": 100916090,
+    "ManifestBytes": 159377,
+    "ManifestSha256": "496297a2e0991efb8ce658fc20c0eaaeea6803b02a87425e5c810d28ab078f10",
+    "LargeSha256": "2da490b407e66a74734e58d8601dc934a56124fefbcac4e5c93534bb5f221367",
+    "UploadSha256": "f7dfb9d5e99e815b071b2b3ff62f8180a724080702e9f39938178c0b89dc470e",
+    "DeterministicExpectationMatched": true,
+    "EtsCallbackCount": 0,
+    "Stage": "Complete",
+    "FailureCode": "None",
+    "ElapsedMilliseconds": 1215,
+    "DatasetElapsedMilliseconds": 7864,
+    "NativeReadbackVerified": true,
+    "ProtectedSentinelUnchanged": true,
+    "NoRemote": true,
+    "NoExecutableRun": true
+  },
+  "ordinaryCI": {
+    "total": 151,
+    "pass": 151,
+    "fail": 0,
+    "fourHistoricalActualMarkersUnchanged": true,
+    "liveRcloneBuildAndRuntimeSkipped": true,
+    "noProhibitedRuntimeMarkers": true,
+    "finalExactHeadCIRequired": true
+  },
+  "blocker": "Required #129 TEST-04 remains OPEN; #39 COM-09 is closed. No actual remote namespace, Drive or mounted fixture. #130 remains OPEN.",
+  "scope": "Owning hosted Windows private synthetic local fixed corpus only; no user data, credential/account, remote, Drive, mount, held EXE, arbitrary caller path or bytes, deletion, release or activation. Issue remains OPEN.",
+  "test_correction": {
+    "commit": "9d0c0224fcdd8d04cd3d3ea76892df528376daeb",
+    "prior_failed_run": 53003877539,
+    "prior_failed_job": 164116589093,
+    "prior_failure": "Capability wrapper reflection refused before dataset I/O. Replaced only two wrappers with established TEST-02 exact native BaseObject and zero-argument CLR GetType; tests, native guards and deadlines unchanged."
+  }
+}

@@ -78,7 +78,11 @@ Assert-Perf14Test ((ConvertTo-Perf14TestJson $inputData) -ceq $json) 'Input unch
 # Decorated native string must be interpreted via intrinsic base and reflected
 # native Length, not a caller ScriptProperty or a conversion callback.
 $script:Perf14EtsGetterCalls=0
-$decorated=[string]::new($json.ToCharArray())
+# String instance ETS metadata needs a retained PSObject, not a transient
+# wrapper from repeatedly accessing PSObject on a plain native string.
+# Add-Member -PassThru creates the documented retained string wrapper.
+$nativeFixtureString=[string]::new($json.ToCharArray())
+[psobject]$decorated=Add-Member -InputObject $nativeFixtureString -MemberType NoteProperty -Name Perf14FixtureWrapper -Value $true -PassThru
 $decorated.PSObject.Members.Add([System.Management.Automation.PSScriptProperty]::new('Length',{
     $script:Perf14EtsGetterCalls++
     throw 'Attached getter must not run'
@@ -87,7 +91,8 @@ $decorated.PSObject.Members.Add([System.Management.Automation.PSScriptMethod]::n
     $script:Perf14EtsGetterCalls++
     throw 'Attached converter must not run'
 }))
-Assert-Perf14Test ($decorated.PSObject.Members['Length'] -is [System.Management.Automation.PSScriptProperty] -and
+Assert-Perf14Test ($decorated.PSObject.Members['Perf14FixtureWrapper'] -is [System.Management.Automation.PSNoteProperty] -and
+    $decorated.PSObject.Members['Length'] -is [System.Management.Automation.PSScriptProperty] -and
     $decorated.PSObject.Members['ToString'] -is [System.Management.Automation.PSScriptMethod]) 'Decorated string callback metadata installed.'
 $decoratedResult=Compare-BenchmarkResults -Json $decorated
 Assert-Perf14Test ($decoratedResult.SchemaValidated -and (ConvertTo-Perf14TestJson $decoratedResult) -ceq (ConvertTo-Perf14TestJson $r) -and $script:Perf14EtsGetterCalls -eq 0) 'Decorated native string parsed without attached getter.'

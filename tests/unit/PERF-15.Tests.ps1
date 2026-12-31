@@ -50,10 +50,13 @@ Assert-Perf15Test (@(Compare-Object -ReferenceObject $before -DifferenceObject $
 # A caller's ETS-decorated string must not run a Length getter or method.
 # Use the existing positive report run, not an extra output case.
 $script:Perf15JsonEtsCalls=0
-$decoratedRaw=[Text.UTF8Encoding]::new($false,$true).GetString([Text.UTF8Encoding]::new($false,$true).GetBytes($raw))
+# Retain the documented Add-Member -PassThru PSObject wrapper for a string.
+$nativeFixtureString=[Text.UTF8Encoding]::new($false,$true).GetString([Text.UTF8Encoding]::new($false,$true).GetBytes($raw))
+[psobject]$decoratedRaw=Add-Member -InputObject $nativeFixtureString -MemberType NoteProperty -Name Perf15FixtureWrapper -Value $true -PassThru
 $decoratedRaw.PSObject.Members.Add([System.Management.Automation.PSScriptProperty]::new('Length',{$script:Perf15JsonEtsCalls++;throw 'Caller JSON Length invoked.'}))
 $decoratedRaw.PSObject.Members.Add([System.Management.Automation.PSScriptMethod]::new('ToString',{$script:Perf15JsonEtsCalls++;throw 'Caller JSON ToString invoked.'}))
-Assert-Perf15Test ($decoratedRaw.PSObject.Members['Length'] -is [System.Management.Automation.PSScriptProperty] -and
+Assert-Perf15Test ($decoratedRaw.PSObject.Members['Perf15FixtureWrapper'] -is [System.Management.Automation.PSNoteProperty] -and
+    $decoratedRaw.PSObject.Members['Length'] -is [System.Management.Automation.PSScriptProperty] -and
     $decoratedRaw.PSObject.Members['ToString'] -is [System.Management.Automation.PSScriptMethod]) 'caller string ETS callbacks attached'
 $first=Write-BenchmarkReport -SyntheticFixture -Json $decoratedRaw -TimeoutSeconds 60
 Assert-Perf15Test ($script:Perf15JsonEtsCalls -eq 0) 'caller JSON callbacks not invoked'

@@ -1,0 +1,57 @@
+{
+  "id": "MNT-18",
+  "issue": 124,
+  "pull_request": 362,
+  "status": "BLOCKED",
+  "fixture_status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/MNT-18.Tests.ps1",
+  "expected": "Actual bounded polling plus verified no new writers, zero actual write handles, no upload errors, and independent durable-content proof. Never infer safety from zero queue alone.",
+  "actual": "Actual ordinary Windows synthetic timeline tests validated bounded monotonic timeout, queue/stats reparse, simulated writer exclusion/handle-zero/durability conditions and rejection of unknown/error/reversal. SafeToStop remains false.",
+  "runner": "GitHub-hosted Windows ordinary pull_request CI",
+  "tested_head": "72aed49a5d9f1c6fc2f19659e37e0ffd8eca70ce",
+  "actual_checkout": "7c86d15f50b3275664533d9db49f96fed894bdad",
+  "tested_tree": "a5ce5c9a85047df75dc3191683be90ee43cbeb02",
+  "task_commit": "2816958cb15a30dc219172db8e65a3cbb4896758",
+  "tested_blob_shas": {
+    "scripts/components/mnt/MNT-18.ps1": "b36e3ce15b76a2c51fe297e573f9f663f1021de7",
+    "tests/unit/MNT-18.Tests.ps1": "0ecda68ec9c5821bb4a10660046fee0bf877a62b",
+    "docs/MNT-18-synthetic-safe-stop.md": "3e605f0ad38b3e72a7f49fa7c771007d07c4acba"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52916173248",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52916173248/job/163825133841",
+  "artifact": {
+    "id": 18310011339,
+    "digest": "sha256:127d93691523a09d414c8d3915e67ceeeb6453fc7b172076207cacde621d8e7c",
+    "bytes": 51108,
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52916173248/artifacts/18310011339"
+  },
+  "actualFixtureEvidence": {
+    "observedMarkers": [
+      "PASS MNT-18 SYNTHETIC FIXTURE ONLY: bounded clock, queue/stat reparse, write-exclusion/handle-zero/durability gates, timeout/unknown/error and later state reversal refused. Actual safe stop remains BLOCKED."
+    ],
+    "exitCode": 0,
+    "syntheticOnly": true,
+    "NoExecutableRun": true,
+    "NoNetwork": true,
+    "NoFileWritesByComponent": true,
+    "NoProductionActivation": true,
+    "SafeToStop": false,
+    "RealRCQueried": false,
+    "ActualNewWritesBlocked": false,
+    "ActualOpenWriteHandlesVerified": false,
+    "ActualDurabilityVerified": false,
+    "ActualUnmountPerformed": false,
+    "ProcessStopped": false,
+    "CacheTouched": false
+  },
+  "ordinaryCI": {
+    "total": 122,
+    "pass": 122,
+    "fail": 0,
+    "liveRcloneBuildAndRuntimeSkipped": true,
+    "noProhibitedRuntimeMarkers": true,
+    "finalExactHeadCIRequired": true
+  },
+  "blocker": "MNT-17 #120 open. No actual poll, writer admission restriction, handle observation, durable proof, unmount or process stop.",
+  "scope": "Pure bounded synthetic observation and decision fixture only; no actual RC/http, mount, process query, wait/stop/restart, cache/config/data I/O, Rclone EXE retrieval, build or run, real credentials, deployment, release or production. Issue stays OPEN."
+}

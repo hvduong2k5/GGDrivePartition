@@ -1,0 +1,54 @@
+{
+  "id": "AUTH-06",
+  "issue": 102,
+  "pull_request": 360,
+  "status": "BLOCKED",
+  "fixture_status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/AUTH-06.Tests.ps1",
+  "expected": "Guarded separate human synthetic reconnect plan and refusal fixtures. Actual separately approved reconnect and known prior synthetic data read required for acceptance.",
+  "actual": "Actual ordinary Windows synthetic fixtures passed; no reconnect, human OAuth or prior synthetic-data cloud read performed.",
+  "runner": "GitHub-hosted Windows ordinary pull_request CI",
+  "tested_head": "21ad41c1ff989e5c3e9492591fa198a3f118be9e",
+  "task_commit": "21ad41c1ff989e5c3e9492591fa198a3f118be9e",
+  "tested_blob_shas": {
+    "scripts/components/auth/AUTH-06.ps1": "121b16cb96b7bc9dbfbdf043b6090e210ccf2996",
+    "tests/unit/AUTH-06.Tests.ps1": "9569e9d20a693bb2c5e4f6d18f289ad2fb373214",
+    "docs/AUTH-06-human-reconnect.md": "5df4a86600263baf119334b7cd423d78418e65ac"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52911997658",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52911997658/job/163811419124",
+  "artifact": {
+    "id": 18308650373,
+    "digest": "sha256:98cc6f0c18775058483519fc5a51dd9850fd0b1334bdf1c7f14a4f357d676fbf",
+    "bytes": 48439,
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52911997658/artifacts/18308650373"
+  },
+  "actualFixtureEvidence": {
+    "observedMarkers": [
+      "FIXTURE AUTH-06 PASS: default no-op, explicit consent/private-human terminal gate, safe fresh layout, exact typed data-only interactive config handoff, no inherited credentials, unsafe/existing paths refused. No EXE/OAuth/user login.",
+      "LIVE BLOCKED AUTH-06: actual separate personal sandbox reconnect and prior test-data read not performed. Fixture PASS is not OAuth proof.",
+      "PASS AUTH-06 FIXTURES ONLY: no human login, actual reconnect acceptance BLOCKED."
+    ],
+    "exitCode": 0,
+    "syntheticOnly": true,
+    "NoExecutableRun": true,
+    "NoOAuth": true,
+    "NoRealDriveRead": true,
+    "LocalRemoteAliasVerified": false,
+    "GoogleDriveReadVerified": false,
+    "PriorGrantRevocationVerified": false,
+    "HumanUserLoginVerified": false,
+    "ReconnectVerified": false,
+    "PriorSyntheticDataReadVerified": false
+  },
+  "ordinaryCI": {
+    "total": 116,
+    "pass": 116,
+    "fail": 0,
+    "liveRcloneBuildAndRuntimeSkipped": true,
+    "noProhibitedRuntimeMarkers": true,
+    "finalExactHeadCIRequired": true
+  },
+  "blocker": "Separate authorization, independent artifact security clearance, actual personal sandbox reconnect and permitted prior synthetic data read are not verified.",
+  "scope": "Data-only guarded planning and synthetic fixture metadata, no launch, executable retrieval/build/run, real user configuration contents, secrets, OAuth, remote/cloud read, mount, install, release, schedule or production. Issue stays OPEN."
+}

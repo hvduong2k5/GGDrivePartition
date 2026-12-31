@@ -1,0 +1,53 @@
+{
+  "id": "AUTH-03",
+  "issue": 101,
+  "pull_request": 360,
+  "status": "BLOCKED",
+  "fixture_status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/AUTH-03.Tests.ps1",
+  "expected": "Guarded private human read-only OAuth plan and synthetic refusal fixtures. Actual personally authorized human test account OAuth and lab folder selection needed for acceptance.",
+  "actual": "Actual ordinary Windows synthetic fixtures passed; no human OAuth/login, no lab folder selection or real Drive read performed.",
+  "runner": "GitHub-hosted Windows ordinary pull_request CI",
+  "tested_head": "21ad41c1ff989e5c3e9492591fa198a3f118be9e",
+  "task_commit": "fe0af11e6848c8b8586b139924475676cdb4c8e0",
+  "tested_blob_shas": {
+    "scripts/components/auth/AUTH-03.ps1": "f790b648d99488557873ec9bac0734b59f03e7aa",
+    "tests/unit/AUTH-03.Tests.ps1": "92baac84252081e2a9d56c0c4ccaac884cade2a4",
+    "docs/AUTH-03-human-login.md": "38d8f3f11e1be67175a3c6a6bbd631c54c48f2f6"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52911997658",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52911997658/job/163811419124",
+  "artifact": {
+    "id": 18308650373,
+    "digest": "sha256:98cc6f0c18775058483519fc5a51dd9850fd0b1334bdf1c7f14a4f357d676fbf",
+    "bytes": 48439,
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52911997658/artifacts/18308650373"
+  },
+  "actualFixtureEvidence": {
+    "observedMarkers": [
+      "FIXTURE AUTH-03 PASS: default no-op, explicit consent/private-human terminal gate, safe fresh layout, exact typed data-only interactive config handoff, no inherited credentials, unsafe/existing paths refused. No EXE/OAuth/user login.",
+      "LIVE BLOCKED AUTH-03: actual personal private test Google login and lab-folder selection not performed. Fixture PASS is not OAuth proof.",
+      "PASS AUTH-03 FIXTURES ONLY: no human login, actual acceptance BLOCKED."
+    ],
+    "exitCode": 0,
+    "syntheticOnly": true,
+    "NoExecutableRun": true,
+    "NoOAuth": true,
+    "NoRealDriveRead": true,
+    "LocalRemoteAliasVerified": false,
+    "GoogleDriveReadVerified": false,
+    "PriorGrantRevocationVerified": false,
+    "HumanUserLoginVerified": false,
+    "SelectedLabFolderVerified": false
+  },
+  "ordinaryCI": {
+    "total": 116,
+    "pass": 116,
+    "fail": 0,
+    "liveRcloneBuildAndRuntimeSkipped": true,
+    "noProhibitedRuntimeMarkers": true,
+    "finalExactHeadCIRequired": true
+  },
+  "blocker": "Independent artifact security clearance and separately authorized personal OAuth on an isolated read-only test account with a selected lab folder are not verified. No reuse of potentially exposed grant.",
+  "scope": "Data-only guarded planning and synthetic fixture metadata, no launch, executable retrieval/build/run, real user configuration contents, secrets, OAuth, remote/cloud read, mount, install, release, schedule or production. Issue stays OPEN."
+}

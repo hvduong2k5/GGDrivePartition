@@ -1,0 +1,54 @@
+{
+  "id": "MNT-13",
+  "issue": 121,
+  "pull_request": 362,
+  "status": "BLOCKED",
+  "fixture_status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/MNT-13.Tests.ps1",
+  "expected": "Actual bounded Windows drive-letter and exact mount process-health observation before considering mount available.",
+  "actual": "Actual ordinary Windows unit tests processed synthetic monotonic observations, distinguishing matching running and visible, exited/wrong identity, timeout, unknown, malformed and incomplete traces.",
+  "runner": "GitHub-hosted Windows ordinary pull_request CI",
+  "tested_head": "72aed49a5d9f1c6fc2f19659e37e0ffd8eca70ce",
+  "actual_checkout": "7c86d15f50b3275664533d9db49f96fed894bdad",
+  "tested_tree": "a5ce5c9a85047df75dc3191683be90ee43cbeb02",
+  "task_commit": "fb7a4d3443c52780e2d05662d99a3a2146cf016d",
+  "tested_blob_shas": {
+    "scripts/components/mnt/MNT-13.ps1": "36f740a35cf6d87ead6ddaf6b538e99dc02808c4",
+    "tests/unit/MNT-13.Tests.ps1": "88012e94ef5482062ae7a980f5896b17081279bd",
+    "docs/MNT-13-synthetic-availability.md": "4585cf40b30a29ee6350aa2d15283d9c662efaca"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52916173248",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52916173248/job/163825133841",
+  "artifact": {
+    "id": 18310011339,
+    "digest": "sha256:127d93691523a09d414c8d3915e67ceeeb6453fc7b172076207cacde621d8e7c",
+    "bytes": 51108,
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52916173248/artifacts/18310011339"
+  },
+  "actualFixtureEvidence": {
+    "observedMarkers": [
+      "MNT-13 PASS SYNTHETIC FIXTURE ONLY",
+      "MNT-13 ACTUAL ACCEPTANCE BLOCKED: No live process, Explorer, or drive observation"
+    ],
+    "exitCode": 0,
+    "syntheticOnly": true,
+    "NoExecutableRun": true,
+    "NoNetwork": true,
+    "NoFileWritesByComponent": true,
+    "NoProductionActivation": true,
+    "ActualMountAvailable": false,
+    "ExplorerVerified": false,
+    "NoRuntimeProbe": true,
+    "ActualProcessHealthObserved": false
+  },
+  "ordinaryCI": {
+    "total": 122,
+    "pass": 122,
+    "fail": 0,
+    "liveRcloneBuildAndRuntimeSkipped": true,
+    "noProhibitedRuntimeMarkers": true,
+    "finalExactHeadCIRequired": true
+  },
+  "blocker": "MNT-12 #119 open. No actual drive or Explorer visibility and no actual process identity or health observation.",
+  "scope": "Pure bounded synthetic observation and decision fixture only; no actual RC/http, mount, process query, wait/stop/restart, cache/config/data I/O, Rclone EXE retrieval, build or run, real credentials, deployment, release or production. Issue stays OPEN."
+}

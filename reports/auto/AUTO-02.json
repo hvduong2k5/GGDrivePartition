@@ -1,0 +1,52 @@
+{
+  "id": "AUTO-02",
+  "issue": 248,
+  "pull_request": 361,
+  "status": "BLOCKED",
+  "fixture_status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/AUTO-02.Tests.ps1",
+  "expected": "Pinned inert workflow remains unchanged; validate a deterministic UTC four-times-daily schedule plan offline. Actual registered schedule and live trigger acceptance required.",
+  "actual": "Actual ordinary Windows offline fixtures validated exact cron UTC and four non-overlapping times against unchanged inert AUTO-01; no schedule registration or activation.",
+  "runner": "GitHub-hosted Windows ordinary pull_request CI",
+  "tested_head": "af3217f44ecdf5c1f5f8de1374cd1b533d15d2b0",
+  "actual_checkout": "aa589d3876b8a34a4e47e4f481c7c002d311769c",
+  "tested_tree": "ed18ea6f72e26aba6449ba2c364012b78eb856db",
+  "task_commit": "0321834c0123d4ad20da801902b4c6c66929e277",
+  "tested_blob_shas": {
+    "scripts/components/auto/AUTO-02.ps1": "e52c6dc115fa521bd15488ee35a1c23dc285f25c",
+    "tests/unit/AUTO-02.Tests.ps1": "40eb2a7a96eaece95bccaea072ce8911fbff7082",
+    "docs/AUTO-02-offline-plan.md": "6df4d40c2bde35f567a7ca27273ec0f0838e136f"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52913924640",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52913924640/job/163817693555",
+  "artifact": {
+    "id": 18308942173,
+    "digest": "sha256:9f908a365993e8367e23543b3d5094cf8094ebe415144c8e50137437fbef4765",
+    "bytes": 49286,
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52913924640/artifacts/18308942173"
+  },
+  "actualFixtureEvidence": {
+    "observedMarkers": [
+      "ACTUAL AUTO-02 OFFLINE PLAN: exact cron UTC and four non-overlapping times validated against unchanged accepted inert AUTO-01 workflow; no registration, no activation, live trigger BLOCKED."
+    ],
+    "exitCode": 0,
+    "syntheticOnly": true,
+    "NoExecutableRun": true,
+    "NoNetwork": true,
+    "NoProductionActivation": true,
+    "ScheduleRegistered": false,
+    "AutomationActivated": false,
+    "ActualScheduledTriggerObserved": false,
+    "InertWorkflowUnchanged": true
+  },
+  "ordinaryCI": {
+    "total": 118,
+    "pass": 118,
+    "fail": 0,
+    "liveRcloneBuildAndRuntimeSkipped": true,
+    "noProhibitedRuntimeMarkers": true,
+    "finalExactHeadCIRequired": true
+  },
+  "blocker": "Actual schedule registration and scheduled-trigger acceptance remain explicitly unauthorized and unverified.",
+  "scope": "Offline pure planning and synthetic fixture metadata only; no live workflow registration, dispatch, schedule, candidate processing, state mutation, Rclone build/run, real user data, credentials, release or production. Issue stays OPEN."
+}

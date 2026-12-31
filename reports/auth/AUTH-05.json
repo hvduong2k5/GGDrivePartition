@@ -1,0 +1,59 @@
+{
+  "id": "AUTH-05",
+  "issue": 105,
+  "pull_request": 365,
+  "status": "BLOCKED",
+  "fixture_status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/AUTH-05.Tests.ps1",
+  "expected": "User selects exact separate lab folder, read-only genuine listing and safe profile metadata without secrets.",
+  "actual": "Actual Windows synthetic exact label/folder selection only, independent credential-fixture evaluation, missing/ambiguous/unauthorized/timeout/unknown and unsafe input refused; no actual profile write.",
+  "runner": "GitHub-hosted Windows ordinary pull_request CI",
+  "tested_head": "5b3a3ae97f35e4fb07d3ed80b03155b21f030b43",
+  "actual_checkout": "e9e20d26f1380ef75bcdf6d04d2041940bf1bd09",
+  "tested_tree": "4f295383f8474aa0a111ed564e62c34a28b1218b",
+  "task_commit": "d450c451ad802cd1c51296a6739d3fbbf3251174",
+  "tested_blob_shas": {
+    "scripts/components/auth/AUTH-05.ps1": "93eb1da2911afac61feab5a3326c3fa12ba204d8",
+    "tests/unit/AUTH-05.Tests.ps1": "b07fd927e2f1f0a2545f3cc0b0f2a2101e5d8d13",
+    "docs/AUTH-05-synthetic-folder-selection.md": "64fc53b0f19ef1f9bd86a42e88a86c51fce2bfa4"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52922900326",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52922900326/job/163847033970",
+  "artifact": {
+    "id": 18312662253,
+    "digest": "sha256:45d8f32c870003db1f701fe9a9fdbed5695095decd3f3a769f0a20f97eae1baa",
+    "bytes": 55917,
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52922900326/artifacts/18312662253"
+  },
+  "actualFixtureEvidence": {
+    "observedMarkers": [
+      "AUTH-05 PASS SYNTHETIC FIXTURE ONLY",
+      "AUTH-05 ACTUAL ACCEPTANCE BLOCKED: No genuine folder, cloud listing or profile written"
+    ],
+    "exitCode": 0,
+    "syntheticOnly": true,
+    "NoExecutableRun": true,
+    "NoNetwork": true,
+    "NoActualOAuth": true,
+    "NoWritesByComponent": true,
+    "NoRealCredentialAccess": true,
+    "NoOldGrantReuse": true,
+    "NoRealDriveRead": true,
+    "NoProductionActivation": true,
+    "ActualFolderVerified": false,
+    "ActualOAuthVerified": false,
+    "ActualRemoteReadVerified": false,
+    "ActualProfileWritten": false,
+    "ActualPriorGrantRevocationVerified": false
+  },
+  "ordinaryCI": {
+    "total": 134,
+    "pass": 134,
+    "fail": 0,
+    "liveRcloneBuildAndRuntimeSkipped": true,
+    "noProhibitedRuntimeMarkers": true,
+    "finalExactHeadCIRequired": true
+  },
+  "blocker": "AUTH-04 #103 open; no actual selected Google folder, remote listing or profile output.",
+  "scope": "Pure fixed invented selectors and synthetic canaries only, no real log/config/user data/credential, no account/OAuth/remote/cloud read, mount authorization, EXE/build/run, network, production or release. Issue stays OPEN."
+}

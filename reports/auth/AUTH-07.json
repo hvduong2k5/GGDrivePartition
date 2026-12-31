@@ -1,0 +1,60 @@
+{
+  "id": "AUTH-07",
+  "issue": 104,
+  "pull_request": 365,
+  "status": "BLOCKED",
+  "fixture_status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/AUTH-07.Tests.ps1",
+  "expected": "Verify actual authorized runtime handles sensitive config/log content without exposing credentials; no real credentials in evidence.",
+  "actual": "Actual Windows internally generated fictional canaries only (raw/JSON/URI/Base64 across invented stdout/log/JSON), exact redacted shapes, strict ordinal and malformed/unknown/oversize fail-closed; no actual files, account logs or config inspected.",
+  "runner": "GitHub-hosted Windows ordinary pull_request CI",
+  "tested_head": "5b3a3ae97f35e4fb07d3ed80b03155b21f030b43",
+  "actual_checkout": "e9e20d26f1380ef75bcdf6d04d2041940bf1bd09",
+  "tested_tree": "4f295383f8474aa0a111ed564e62c34a28b1218b",
+  "task_commit": "fc3b00591b71ceb9b824f9b1ab21c00635055bc6",
+  "tested_blob_shas": {
+    "scripts/components/auth/AUTH-07.ps1": "161ad98b5b7f17453841be941c1caa87aa52f6d7",
+    "tests/unit/AUTH-07.Tests.ps1": "f2dd4e79af474332c296e73e1a5361a11f62c7f9",
+    "docs/AUTH-07-synthetic-redaction.md": "09a4758bce6642f59e049ef45285e7cf1f171b2b"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52922900326",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52922900326/job/163847033970",
+  "artifact": {
+    "id": 18312662253,
+    "digest": "sha256:45d8f32c870003db1f701fe9a9fdbed5695095decd3f3a769f0a20f97eae1baa",
+    "bytes": 55917,
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52922900326/artifacts/18312662253"
+  },
+  "actualFixtureEvidence": {
+    "observedMarkers": [
+      "AUTH-07 PASS SYNTHETIC FIXTURE ONLY",
+      "AUTH-07 ACTUAL ACCEPTANCE BLOCKED: No real OAuth log or config safety, local alias or cloud read proof"
+    ],
+    "exitCode": 0,
+    "syntheticOnly": true,
+    "NoExecutableRun": true,
+    "NoNetwork": true,
+    "NoActualOAuth": true,
+    "NoWritesByComponent": true,
+    "NoRealCredentialAccess": true,
+    "NoOldGrantReuse": true,
+    "NoRealDriveRead": true,
+    "NoProductionActivation": true,
+    "RealUserLogsInspected": false,
+    "RealConfigInspected": false,
+    "ActualOAuthLogSafetyVerified": false,
+    "LocalRemoteAliasVerified": false,
+    "ActualRemoteReadVerified": false,
+    "NoContentReturned": true
+  },
+  "ordinaryCI": {
+    "total": 134,
+    "pass": 134,
+    "fail": 0,
+    "liveRcloneBuildAndRuntimeSkipped": true,
+    "noProhibitedRuntimeMarkers": true,
+    "finalExactHeadCIRequired": true
+  },
+  "blocker": "AUTH-03 #101 and AUTH-04 #103 open. Actual runtime/real OAuth log safety and prior grant remediation not verified.",
+  "scope": "Pure fixed invented selectors and synthetic canaries only, no real log/config/user data/credential, no account/OAuth/remote/cloud read, mount authorization, EXE/build/run, network, production or release. Issue stays OPEN."
+}

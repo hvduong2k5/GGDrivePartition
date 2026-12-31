@@ -1,0 +1,59 @@
+{
+  "id": "MNT-10",
+  "issue": 114,
+  "pull_request": 365,
+  "status": "BLOCKED",
+  "fixture_status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/MNT-10.Tests.ps1",
+  "expected": "Actual selected-folder read-only probe with explicit permission and bounded timeout before authorizing mount.",
+  "actual": "Actual Windows fixed synthetic credential and folder selector plus independent metadata fixture, cumulative mock timeout, failure/unknown differentiation, no actual cloud permission or mount authorization.",
+  "runner": "GitHub-hosted Windows ordinary pull_request CI",
+  "tested_head": "5b3a3ae97f35e4fb07d3ed80b03155b21f030b43",
+  "actual_checkout": "e9e20d26f1380ef75bcdf6d04d2041940bf1bd09",
+  "tested_tree": "4f295383f8474aa0a111ed564e62c34a28b1218b",
+  "task_commit": "5b3a3ae97f35e4fb07d3ed80b03155b21f030b43",
+  "tested_blob_shas": {
+    "scripts/components/mnt/MNT-10.ps1": "fea512de33e4b94ec22c93edfff3175be5496390",
+    "tests/unit/MNT-10.Tests.ps1": "f4aa17ad588f19c5c572d17742d8be649bff377e",
+    "docs/MNT-10-synthetic-selected-folder-access.md": "c586be7a982f11cb4989299748db2298a495f79c"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52922900326",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52922900326/job/163847033970",
+  "artifact": {
+    "id": 18312662253,
+    "digest": "sha256:45d8f32c870003db1f701fe9a9fdbed5695095decd3f3a769f0a20f97eae1baa",
+    "bytes": 55917,
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52922900326/artifacts/18312662253"
+  },
+  "actualFixtureEvidence": {
+    "observedMarkers": [
+      "MNT-10 PASS SYNTHETIC FIXTURE ONLY",
+      "MNT-10 ACTUAL ACCEPTANCE BLOCKED: No actual selected-folder read or mount authorization"
+    ],
+    "exitCode": 0,
+    "syntheticOnly": true,
+    "NoExecutableRun": true,
+    "NoNetwork": true,
+    "NoActualOAuth": true,
+    "NoWritesByComponent": true,
+    "NoRealCredentialAccess": true,
+    "NoOldGrantReuse": true,
+    "NoRealDriveRead": true,
+    "NoProductionActivation": true,
+    "ActualFolderPermissionVerified": false,
+    "ActualRemoteReadVerified": false,
+    "ActualOAuthVerified": false,
+    "ActualPriorGrantRevocationVerified": false,
+    "MountAuthorized": false
+  },
+  "ordinaryCI": {
+    "total": 134,
+    "pass": 134,
+    "fail": 0,
+    "liveRcloneBuildAndRuntimeSkipped": true,
+    "noProhibitedRuntimeMarkers": true,
+    "finalExactHeadCIRequired": true
+  },
+  "blocker": "AUTH-05 #105 open and no actual approved selected-folder read proof.",
+  "scope": "Pure fixed invented selectors and synthetic canaries only, no real log/config/user data/credential, no account/OAuth/remote/cloud read, mount authorization, EXE/build/run, network, production or release. Issue stays OPEN."
+}

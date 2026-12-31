@@ -1,0 +1,93 @@
+{
+  "id": "FS-20",
+  "issue": 152,
+  "pull_request": 368,
+  "status": "BLOCKED",
+  "fixture_status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/FS-20.Tests.ps1",
+  "expected": "Four independent concurrent native read-only handles on the same owned deterministic 16-byte fixture; open barrier, anchored file identity, SHA256 and exact 4-byte seek/range, joined workers; no remote or mount claim.",
+  "actual": "Actual owning hosted Windows private NTFS fixture: four native read-only handles opened concurrently before read; independent exact 16-byte full hash and disjoint 4-byte range results, same anchored file identity, all workers joined, source/protected sentinel unchanged and no deletion. No mounted file or Drive data.",
+  "runner": "GitHub-hosted Windows ordinary pull_request CI",
+  "tested_head": "88f61671cf82f0198ed87d4352054a7000640257",
+  "actual_checkout": "9296df50ddcb8b81a5c51738db9e5a0cd1caf14e",
+  "tested_tree": "56ae5896b5b5b8820e1a1ee6c7ebcf68ed57d605",
+  "task_commit": "88f61671cf82f0198ed87d4352054a7000640257",
+  "tested_blob_shas": {
+    "tests/integration/cases/FS-20.ps1": "f06a6147d745703506aa0787fcdb8d5431d971ee",
+    "tests/unit/FS-20.Tests.ps1": "b874ac0559b30ae61808dac8c02b466724e9c785",
+    "docs/FS-20-local-readers.md": "e3b9e5b4a01090d5e2268bb5ef56c4bb75adda82"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52932715507",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52932715507/job/163879207502",
+  "artifact": {
+    "id": 18317276473,
+    "digest": "sha256:b3218f4ac3c0426e083f1379d9a4689e3dc38f51436c6074f60db13651096cf7",
+    "bytes": 59715,
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52932715507/artifacts/18317276473"
+  },
+  "actualFixtureEvidence": {
+    "exitCode": 0,
+    "syntheticOnly": true,
+    "NoProductionActivation": true,
+    "NoRealCredentialAccess": true,
+    "NoActualRcloneExecutableRun": true,
+    "Id": "FS-20",
+    "Status": "BLOCKED",
+    "LocalPortion": "PASS",
+    "Scope": "SyntheticLocalNTFSOnly",
+    "ReaderCount": 4,
+    "AllFourHandlesOpenConcurrently": true,
+    "WorkersJoined": true,
+    "SeparateReadResults": true,
+    "BytesPerReader": 16,
+    "ExpectedSHA256": "4a3723bd34dbdcf2357046ec7960c3abb5cb95721d554c3fa612de92f2d39078",
+    "Readers": [
+      {
+        "Reader": 0,
+        "Bytes": 16,
+        "Offset": 0,
+        "SHA256": "4a3723bd34dbdcf2357046ec7960c3abb5cb95721d554c3fa612de92f2d39078",
+        "RangeHex": "3c5e81b4"
+      },
+      {
+        "Reader": 1,
+        "Bytes": 16,
+        "Offset": 4,
+        "SHA256": "4a3723bd34dbdcf2357046ec7960c3abb5cb95721d554c3fa612de92f2d39078",
+        "RangeHex": "0c5ec68e"
+      },
+      {
+        "Reader": 2,
+        "Bytes": 16,
+        "Offset": 8,
+        "SHA256": "4a3723bd34dbdcf2357046ec7960c3abb5cb95721d554c3fa612de92f2d39078",
+        "RangeHex": "04a3406c"
+      },
+      {
+        "Reader": 3,
+        "Bytes": 16,
+        "Offset": 12,
+        "SHA256": "4a3723bd34dbdcf2357046ec7960c3abb5cb95721d554c3fa612de92f2d39078",
+        "RangeHex": "97d63cfb"
+      }
+    ],
+    "SameFileIdentity": true,
+    "SourceUnchanged": true,
+    "ProtectedSentinelUnchanged": true,
+    "NoDelete": true,
+    "MountRuntimeVerified": false,
+    "RemoteUploadVerified": false,
+    "IndependentRemoteReadbackVerified": false,
+    "RuntimeVerified": false
+  },
+  "ordinaryCI": {
+    "total": 143,
+    "pass": 143,
+    "fail": 0,
+    "liveRcloneBuildAndRuntimeSkipped": true,
+    "noProhibitedRuntimeMarkers": true,
+    "finalExactHeadCIRequired": true
+  },
+  "blocker": "#118/#133/#123 remain OPEN, #131 closed; actual upload and independent direct remote verification and mount runtime are absent. This is not cloud concurrency acceptance.",
+  "scope": "Only private owned synthetic local fixtures. No user configuration/data/credentials, arbitrary paths, external archive, executable run, mount/Drive, actual package/update, release or activation. Issue stays OPEN."
+}

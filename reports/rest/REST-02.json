@@ -1,0 +1,58 @@
+{
+  "id": "REST-02",
+  "issue": 170,
+  "pull_request": 366,
+  "status": "BLOCKED",
+  "fixture_status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/REST-02.Tests.ps1",
+  "expected": "Document non-secret restore instructions for accepted profile, selected folder and safe config/cache and Stock fallback.",
+  "actual": "Actual static hosted Windows test verified exact pinned canonical tracked Vietnamese RESTORE-template.md, exact known nonsecret JSON profile, conditional safety topics and changed/mixed-checkout refusal. No account, actual profile selection, restore or runtime.",
+  "runner": "GitHub-hosted Windows ordinary pull_request CI",
+  "tested_head": "9d6fbd7bb08f7ce4b01957aa083bbd6f529fada6",
+  "actual_checkout": "97ae6f7012e73976fcd9e178ba0a6d61099bb7c2",
+  "tested_tree": "5216ba6489b38bef6cf912b47bd1f74dc47d45b9",
+  "task_commit": "079704f8b52e60b0e010aac45443e532149834d1",
+  "tested_blob_shas": {
+    "docs/RESTORE-template.md": "49f80e49d5e3988dbc7f41a7c5b198195b2bfee9",
+    "tests/unit/REST-02.Tests.ps1": "1fcc059880f020b4c0e5d0b3b1b19afa38f20205"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52926280161",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52926280161/job/163858055645",
+  "artifact": {
+    "id": 18313757694,
+    "digest": "sha256:57ffa6cbbb447acf46357af2238010510515d3c2d1b9fd156fa05f29233a37d9",
+    "bytes": 57647,
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52926280161/artifacts/18313757694"
+  },
+  "actualFixtureEvidence": {
+    "observedMarkers": [
+      "ACTUAL REST-02 STATIC DOC FIXTURE: pinned canonical tracked RESTORE-template.md bytes/SHA, exact nonsecret JSON profile, conditional safety/restore topics and in-memory changed/mixed-checkout refusals. No actual restoration, OAuth, config/account/cache inspection, EXE or runtime. Overall BLOCKED pending AUTH-05."
+    ],
+    "exitCode": 0,
+    "syntheticOrStaticOnly": true,
+    "NoProductionActivation": true,
+    "NoRealCredentialAccess": true,
+    "NoActualRcloneExecutableRun": true,
+    "Id": "REST-02",
+    "Status": "BLOCKED",
+    "FixtureGateTestStatus": "PASS",
+    "DraftDocumentGitBlob": "49f80e49d5e3988dbc7f41a7c5b198195b2bfee9",
+    "DraftDocumentSHA256": "1a90871462672a571ace5a156ebc384b88f020cd1925ea7ff0e6a637d7fd87bb",
+    "DraftDocumentBytes": 9177,
+    "ExactNonsecretJsonVerified": true,
+    "RequiredSafetyTopicsVerified": true,
+    "ActualRestorationVerified": false,
+    "ActualOAuthVerified": false,
+    "ActualConfigOrAccountInspected": false
+  },
+  "ordinaryCI": {
+    "total": 138,
+    "pass": 138,
+    "fail": 0,
+    "liveRcloneBuildAndRuntimeSkipped": true,
+    "noProhibitedRuntimeMarkers": true,
+    "finalExactHeadCIRequired": true
+  },
+  "blocker": "AUTH-05 #105 open; no actual selected remote folder or true recovery evidence.",
+  "scope": "Only private owned synthetic local functionality or static tracked nonsecret documentation verification. No actual user config/cache/account/credential, real package/update, Rclone EXE, installer/mount, restore, live benchmark, Drive, release or production. Issue stays OPEN."
+}

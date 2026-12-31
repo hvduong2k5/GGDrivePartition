@@ -1,0 +1,59 @@
+{
+  "id": "AUTH-04",
+  "issue": 103,
+  "pull_request": 365,
+  "status": "BLOCKED",
+  "fixture_status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/AUTH-04.Tests.ps1",
+  "expected": "Actual bounded read-only lsd/lsf on approved separate test account/selected lab folder and evidence distinguishing actual errors; no secret logs.",
+  "actual": "Actual ordinary Windows synthetic invented outcomes only: success metadata, local alias-only separate, explicit network/401/403/quota/timeout/unknown, bounded mock deadlines and invalid input refusal.",
+  "runner": "GitHub-hosted Windows ordinary pull_request CI",
+  "tested_head": "5b3a3ae97f35e4fb07d3ed80b03155b21f030b43",
+  "actual_checkout": "e9e20d26f1380ef75bcdf6d04d2041940bf1bd09",
+  "tested_tree": "4f295383f8474aa0a111ed564e62c34a28b1218b",
+  "task_commit": "8d3916215e936f6fba3a99e893c843529da6cd75",
+  "tested_blob_shas": {
+    "scripts/components/auth/AUTH-04.ps1": "727e191c5a848038612dc2fa334a972aacf0475f",
+    "tests/unit/AUTH-04.Tests.ps1": "0c0b7452cb8ff9f2397c99abb7b3c32ba1f6e51e",
+    "docs/AUTH-04-synthetic-remote-credentials.md": "5a66b5a2144b076435742fbd3900b75011d56e1c"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52922900326",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52922900326/job/163847033970",
+  "artifact": {
+    "id": 18312662253,
+    "digest": "sha256:45d8f32c870003db1f701fe9a9fdbed5695095decd3f3a769f0a20f97eae1baa",
+    "bytes": 55917,
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52922900326/artifacts/18312662253"
+  },
+  "actualFixtureEvidence": {
+    "observedMarkers": [
+      "AUTH-04 PASS SYNTHETIC FIXTURE ONLY",
+      "AUTH-04 ACTUAL ACCEPTANCE BLOCKED: No actual OAuth, local alias or cloud metadata proof"
+    ],
+    "exitCode": 0,
+    "syntheticOnly": true,
+    "NoExecutableRun": true,
+    "NoNetwork": true,
+    "NoActualOAuth": true,
+    "NoWritesByComponent": true,
+    "NoRealCredentialAccess": true,
+    "NoOldGrantReuse": true,
+    "NoRealDriveRead": true,
+    "NoProductionActivation": true,
+    "LocalRemoteAliasVerified": false,
+    "ActualOAuthVerified": false,
+    "ActualRemoteReadVerified": false,
+    "ActualPriorGrantRevocationVerified": false,
+    "ActualFolderScopeVerified": false
+  },
+  "ordinaryCI": {
+    "total": 134,
+    "pass": 134,
+    "fail": 0,
+    "liveRcloneBuildAndRuntimeSkipped": true,
+    "noProhibitedRuntimeMarkers": true,
+    "finalExactHeadCIRequired": true
+  },
+  "blocker": "AUTH-03 #101 open; old-grant revocation, safe OAuth and actual authorized cloud metadata read unverified.",
+  "scope": "Pure fixed invented selectors and synthetic canaries only, no real log/config/user data/credential, no account/OAuth/remote/cloud read, mount authorization, EXE/build/run, network, production or release. Issue stays OPEN."
+}

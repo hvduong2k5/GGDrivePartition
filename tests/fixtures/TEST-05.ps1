@@ -8,14 +8,14 @@ function New-TestHashManifest {
     $r=[ordered]@{Id='TEST-05';Status='BLOCKED';ActualAcceptance='BLOCKED';LocalPortion='BLOCKED';RelativeManifest=$null;ManifestSha256=$null;FileCount=0;TotalBytes=0;NoRemote=$true;NoExecutableRun=$true;NoDelete=$true;NoOverwrite=$true;ManifestReadbackVerified=$false;PartialFixtureMayRemain=$false;Stage='Capability';FailureCode='CapabilityRefused';ElapsedMilliseconds=[long]0}
     if(-not $SyntheticFixtureOnly -or $null -eq $OwnedScope -or -not ('Ggdp.Test01.OwnedScope' -as [type])){$r.ElapsedMilliseconds=$elapsed.ElapsedMilliseconds;return [pscustomobject]$r}
     try{
-        $nativeScope=[System.Management.Automation.PSObject].GetProperty('BaseObject').GetValue([System.Management.Automation.PSObject]::AsPSObject($OwnedScope))
-        if([object].GetMethod('GetType').Invoke($nativeScope,[object[]]@()) -ne [Ggdp.Test01.OwnedScope]){throw 'Unexpected capability.'}
+        $nativeScope=$OwnedScope.PSObject.BaseObject
+        if($null -eq $nativeScope -or [object].GetMethod('GetType',[type[]]@()).Invoke($nativeScope,[object[]]@()) -ne [Ggdp.Test01.OwnedScope]){throw 'Unexpected capability.'}
         $method=[Ggdp.Test01.OwnedScope].GetMethod('WriteDatasetManifest',[type[]]@([int]))
         if($null -eq $method -or $method.ReturnType -ne [Ggdp.Test01.OwnedScope+DatasetManifestReceipt]){throw 'Native manifest method mismatch.'}
         $r.Stage='NativeInvoke';$r.FailureCode='NativeGuardOrIoRefused';$r.PartialFixtureMayRemain=$true
         $receipt=$method.Invoke($nativeScope,[object[]]@([int]($TimeoutSeconds*1000)))
         $r.Stage='Receipt';$r.FailureCode='ReceiptMismatch'
-        if($null -eq $receipt -or [object].GetMethod('GetType').Invoke($receipt,[object[]]@()) -ne $method.ReturnType){throw 'Native manifest result mismatch.'}
+        if($null -eq $receipt -or [object].GetMethod('GetType',[type[]]@()).Invoke($receipt,[object[]]@()) -ne $method.ReturnType){throw 'Native manifest result mismatch.'}
         $plan=@(Get-Test04DatasetPlan)
         [long]$expected=0;foreach($row in $plan){$expected+=$row.Bytes}
         if($receipt.FileCount -ne 1002 -or $receipt.TotalBytes -ne $expected -or $receipt.Bytes -lt 1 -or $receipt.Bytes -gt 262144 -or $receipt.Sha256 -cnotmatch '\A[0-9a-f]{64}\z'){throw 'Manifest native identity mismatch.'}

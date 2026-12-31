@@ -23,14 +23,14 @@ function New-TestFileSet {
         $r.Stage='Plan';$r.FailureCode='InvalidPlan'
         $plan=@(Get-Test04DatasetPlan -Count $Count)
         $r.Stage='Capability';$r.FailureCode='CapabilityRefused'
-        $nativeScope=[System.Management.Automation.PSObject].GetProperty('BaseObject').GetValue([System.Management.Automation.PSObject]::AsPSObject($OwnedScope))
-        if([object].GetMethod('GetType').Invoke($nativeScope,[object[]]@()) -ne [Ggdp.Test01.OwnedScope]){throw 'Unexpected capability.'}
+        $nativeScope=$OwnedScope.PSObject.BaseObject
+        if($null -eq $nativeScope -or [object].GetMethod('GetType',[type[]]@()).Invoke($nativeScope,[object[]]@()) -ne [Ggdp.Test01.OwnedScope]){throw 'Unexpected capability.'}
         $method=[Ggdp.Test01.OwnedScope].GetMethod('CreateDataset',[type[]]@([int]))
         if($null -eq $method -or $method.ReturnType -ne [Ggdp.Test01.OwnedScope+DatasetRow[]]){throw 'Native dataset method mismatch.'}
         $r.Stage='NativeInvoke';$r.FailureCode='NativeGuardOrIoRefused';$r.PartialFixtureMayRemain=$true
         $rows=$method.Invoke($nativeScope,[object[]]@([int]($TimeoutSeconds*1000)))
         $r.Stage='Receipt';$r.FailureCode='ReceiptMismatch'
-        if($null -eq $rows -or [object].GetMethod('GetType').Invoke($rows,[object[]]@()) -ne $method.ReturnType){throw 'Native dataset result mismatch.'}
+        if($null -eq $rows -or [object].GetMethod('GetType',[type[]]@()).Invoke($rows,[object[]]@()) -ne $method.ReturnType){throw 'Native dataset result mismatch.'}
         if($rows.Count -ne $plan.Count){throw 'Incomplete native dataset.'}
         for($i=0;$i -lt $plan.Count;$i++){
             if(-not [string]::Equals($rows[$i].RelativePath,$plan[$i].RelativePath,[StringComparison]::Ordinal) -or $rows[$i].Bytes -ne $plan[$i].Bytes -or

@@ -1,0 +1,5 @@
+# AUTO-02 offline schedule plan (BLOCKED)
+
+Planned cron: `17 */6 * * *`, UTC, 00:17 / 06:17 / 12:17 / 18:17 every day. Current accepted .github/workflows/upstream.yml remains unchanged, manual-only and inert; the plan function checks the exact accepted canonical bytes and returns BLOCKED. No executable YAML is included here. No actual scheduling, registration, network, activation or deployment.
+
+GitHub's [official schedule documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) states that scheduled runs use the latest default-branch commit, are UTC by default, may be delayed or dropped under high load (especially minute zero), and may automatically disable after 60 days of public-repo inactivity. Fixed concurrency must preserve the accepted no-cancel group and durable candidate lease; no guarantee all scheduled times run exactly. Actual activation and live default-branch test must be separately approved after operational gates; #248 stays open/BLOCKED.

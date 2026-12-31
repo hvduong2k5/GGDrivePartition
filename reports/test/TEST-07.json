@@ -1,0 +1,56 @@
+{
+  "id": "TEST-07",
+  "issue": 133,
+  "pull_request": 371,
+  "status": "BLOCKED",
+  "fixture_status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/TEST-07.Tests.ps1",
+  "expected": "Actual private native local sandbox candidate preflight with canonical root and marker, no-reparse/single-link/current owner ACL, exact relative role paths; refuse traversal/case alias/hardlink/junction/forged/disposed scope. No generic mutation authorization.",
+  "actual": "Actual owning Windows test verified native local prospective and existing exact relative fixture paths, refused forged/disposed scope, traversal/aliases, hardlink and multlink file, own synthetic junction, preserved original synthetic bytes and protected sentinel; no deletion.",
+  "runner": "GitHub-hosted Windows ordinary pull_request CI",
+  "tested_head": "6f9799f0c7137c8ace30264911ec28cab06028d0",
+  "actual_checkout": "124a5d81b9619aadc8bdb3f8a6e291f31a5db585",
+  "tested_tree": "958d502c1e25c489c81ff935dcdb18b0e02532b2",
+  "task_commit": "38ce963053b4942724f5e4e1e936f5e11bb9ad88",
+  "tested_blob_shas": {
+    "tests/fixtures/TEST-07.ps1": "f1ae3c02319f95fb44bb8ecdaf8e3c29c829c248",
+    "tests/unit/TEST-07.Tests.ps1": "9b84cec0398293f1d76d858412c3e2312767f913",
+    "docs/TEST-07-local-sandbox.md": "a64e8b35ef82e8d1d0f76a09e2d3a1147a271440"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/53000880220",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/53000880220/job/164106475201",
+  "artifact": {
+    "id": 18345800178,
+    "digest": "sha256:ee69171177f12c493265da7ddef05ef7f67fdaf5a65e0a127d0256cc23afbf90",
+    "bytes": 62207,
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/53000880220/artifacts/18345800178"
+  },
+  "actualFixtureEvidence": {
+    "exitCode": 0,
+    "syntheticOnly": true,
+    "NoProductionActivation": true,
+    "NoRealCredentialAccess": true,
+    "NoActualRcloneExecutableRun": true,
+    "Status": "BLOCKED",
+    "LocalPortion": "PASS",
+    "RelativePreflight": true,
+    "ForgedDisposedScopeRefused": true,
+    "TraversalAndAliasRefused": true,
+    "HardlinkAndJunctionRefused": true,
+    "ProtectedSentinelUnchanged": true,
+    "SourceUnchanged": true,
+    "NoDelete": true,
+    "RemoteSandboxVerified": false,
+    "Test01FullAccepted": false
+  },
+  "ordinaryCI": {
+    "total": 149,
+    "pass": 149,
+    "fail": 0,
+    "liveRcloneBuildAndRuntimeSkipped": true,
+    "noProhibitedRuntimeMarkers": true,
+    "finalExactHeadCIRequired": true
+  },
+  "blocker": "#117 TEST-01 remains OPEN, actual remote sandbox and real mount mutation gate unverified; #133 stays OPEN.",
+  "scope": "Fresh reviewed private owned synthetic local fixtures only, exact known role/relative names. No caller arbitrary files/bytes, user data, credential/account, actual remote namespace or Drive, held EXE, mount, broad cleanup, installation, release or activation. Issue remains OPEN."
+}

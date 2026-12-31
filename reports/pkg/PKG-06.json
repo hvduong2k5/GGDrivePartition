@@ -1,0 +1,56 @@
+{
+  "id": "PKG-06",
+  "issue": 209,
+  "pull_request": 364,
+  "status": "BLOCKED",
+  "fixture_status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/PKG-06.Tests.ps1",
+  "expected": "Document protected backup, pending upload safety, restoration of profile and fresh cache, Stock fallback, optional Crypt key; actual restore evidence still required.",
+  "actual": "Actual Windows static tracked doc fixture verified exact canonical Vietnamese RESTORE.md bytes/SHA and required safety topics, including Windows PowerShell 5.1 vs pwsh, no token exposure, clean-cache and Stock fallback. Literal read-only hash/signature and sanitized-result examples only; no execution.",
+  "runner": "GitHub-hosted Windows ordinary pull_request CI",
+  "tested_head": "a7221e6719dffcfca57fb4a046899642dc591fad",
+  "actual_checkout": "41f6c5efcabeee8a18acc8ec46115867c7c015e8",
+  "tested_tree": "1a30f2cd6da82eee63a8ece597a5924c3cbecedb",
+  "task_commit": "601fb94fb0351dc913a033498fbc6bf0932281d0",
+  "tested_blob_shas": {
+    "docs/RESTORE.md": "82f8c29be04b280f048d8b7025113bdf32864b53",
+    "tests/unit/PKG-06.Tests.ps1": "c15eecc2d05f7f4801e4b0828b5ddecb9c78e88c"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52920456014",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52920456014/job/163839021844",
+  "artifact": {
+    "id": 18311966442,
+    "digest": "sha256:d4089dabb74eb5fcc2ca3c89f34e16ec810f192cff1643c4007235ea24ece7a0",
+    "bytes": 54120,
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52920456014/artifacts/18311966442"
+  },
+  "actualFixtureEvidence": {
+    "observedMarkers": [
+      "ACTUAL PKG-06 STATIC DOC FIXTURE: exact canonical Vietnamese RESTORE.md bytes/SHA, required conditional safety topics, exactly read-only hash/signature and sanitized result examples verified. No actual restore, clean-cache recovery, Stock runtime, EXE, installation, account or network. Overall BLOCKED pending REST-10."
+    ],
+    "exitCode": 0,
+    "syntheticOrStaticOnly": true,
+    "NoExecutableRun": true,
+    "NoRealCredentialAccess": true,
+    "NoRuntimeAction": true,
+    "NoProductionActivation": true,
+    "DraftDocumentGitBlob": "82f8c29be04b280f048d8b7025113bdf32864b53",
+    "DraftDocumentSHA256": "f0a0980220ac9d0fd73494f48ace7c19e5cd85e7f5fa7db81b7b56f2101740a2",
+    "DraftDocumentBytes": 14216,
+    "RequiredSafetyTopicsVerified": true,
+    "InertExamplesVerified": true,
+    "ActualRestoreVerified": false,
+    "ActualCleanCacheRecoveryVerified": false,
+    "ActualStockRuntimeVerified": false
+  },
+  "ordinaryCI": {
+    "total": 130,
+    "pass": 130,
+    "fail": 0,
+    "liveRcloneBuildAndRuntimeSkipped": true,
+    "noProhibitedRuntimeMarkers": true,
+    "finalExactHeadCIRequired": true
+  },
+  "blocker": "REST-10 #185 open; no actual reinstall, approved restore, clean-cache cloud read/hash or Stock runtime evidence.",
+  "scope": "Conditional data-only preparation, read-only tracked historical repository metadata or static document verification, no actual package copy, EXE, install/mount, real credentials, user data, network, release or production action. Issue stays OPEN."
+}

@@ -1,0 +1,57 @@
+{
+  "id": "PKG-13",
+  "issue": 211,
+  "pull_request": 364,
+  "status": "BLOCKED",
+  "fixture_status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/PKG-13.Tests.ps1",
+  "expected": "Generate release notes from actual accepted package, tuning, restore and performance evidence, accurately distinguish observed measurements from unknown.",
+  "actual": "Actual Windows bounded read-only pinned historical BUILD13, PERF01 and BUILD16 metadata and deterministic data-only draft; prior raw EXE size and local read-only WinFsp synthetic evidence kept separate from current security, RAM/cloud/runtime, no real artifact read or release.",
+  "runner": "GitHub-hosted Windows ordinary pull_request CI",
+  "tested_head": "a7221e6719dffcfca57fb4a046899642dc591fad",
+  "actual_checkout": "41f6c5efcabeee8a18acc8ec46115867c7c015e8",
+  "tested_tree": "1a30f2cd6da82eee63a8ece597a5924c3cbecedb",
+  "task_commit": "a7221e6719dffcfca57fb4a046899642dc591fad",
+  "tested_blob_shas": {
+    "scripts/components/pkg/PKG-13.ps1": "ddc80aea26b9c1eadb1ac29296d5c36250f4d231",
+    "tests/unit/PKG-13.Tests.ps1": "6f35f348c86915e7ca898150438f2c3d2830a92e",
+    "docs/PKG-13-release-notes-draft.md": "8765ee6425f68ccd206fec640d82a86bf8693ad6"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52920456014",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52920456014/job/163839021844",
+  "artifact": {
+    "id": 18311966442,
+    "digest": "sha256:d4089dabb74eb5fcc2ca3c89f34e16ec810f192cff1643c4007235ea24ece7a0",
+    "bytes": 54120,
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52920456014/artifacts/18311966442"
+  },
+  "actualFixtureEvidence": {
+    "observedMarkers": [
+      "PKG-13 ACTUAL BLOCKED FIXTURE GATE: pinned historical manifest and reports, deterministic data-only draft; tune/restore/performance/security gates remain blocked; no package or release."
+    ],
+    "exitCode": 0,
+    "syntheticOrStaticOnly": true,
+    "NoExecutableRun": true,
+    "NoRealCredentialAccess": true,
+    "NoRuntimeAction": true,
+    "NoProductionActivation": true,
+    "PinnedHistoricalEvidenceRead": true,
+    "HistoricalLocalReadOnlyMount": "PASS",
+    "CloudDrive": "BLOCKED",
+    "ProductionWindows": "BLOCKED",
+    "RamMeasured": false,
+    "NoFreshRuntime": true,
+    "RealPackageVerified": false,
+    "ReleasePublished": false
+  },
+  "ordinaryCI": {
+    "total": 130,
+    "pass": 130,
+    "fail": 0,
+    "liveRcloneBuildAndRuntimeSkipped": true,
+    "noProhibitedRuntimeMarkers": true,
+    "finalExactHeadCIRequired": true
+  },
+  "blocker": "TUNE-08 #207, REST-10 #185 and PERF-15 #197 open, actual package/release/security qualification absent.",
+  "scope": "Conditional data-only preparation, read-only tracked historical repository metadata or static document verification, no actual package copy, EXE, install/mount, real credentials, user data, network, release or production action. Issue stays OPEN."
+}

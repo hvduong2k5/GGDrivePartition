@@ -1,0 +1,54 @@
+{
+  "id": "PKG-03",
+  "issue": 196,
+  "pull_request": 364,
+  "status": "BLOCKED",
+  "fixture_status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/PKG-03.Tests.ps1",
+  "expected": "Copy only actual accepted minimal runtime wrappers and needed helpers into fresh staging without actual config data; full dependency closure and package acceptance required.",
+  "actual": "Actual Windows pure fixtures verified pinned historical 24 runtime review anchors and strict complete path allowlist, rejected forbidden paths. None copy-eligible, no script copied or invoked.",
+  "runner": "GitHub-hosted Windows ordinary pull_request CI",
+  "tested_head": "a7221e6719dffcfca57fb4a046899642dc591fad",
+  "actual_checkout": "41f6c5efcabeee8a18acc8ec46115867c7c015e8",
+  "tested_tree": "1a30f2cd6da82eee63a8ece597a5924c3cbecedb",
+  "task_commit": "6f72ed948cea18078951fb62c768024f59540c1f",
+  "tested_blob_shas": {
+    "scripts/components/pkg/PKG-03.ps1": "2543ec986ae05eee3c732acc7fff67d2ac57aa08",
+    "tests/unit/PKG-03.Tests.ps1": "d64cc268956fb99b4817389725c4999dcc7b7e73",
+    "docs/PKG-03-runtime-review-draft.md": "6fbb71a7c7d344f7d1201b16697035fecf2bc198"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52920456014",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52920456014/job/163839021844",
+  "artifact": {
+    "id": 18311966442,
+    "digest": "sha256:d4089dabb74eb5fcc2ca3c89f34e16ec810f192cff1643c4007235ea24ece7a0",
+    "bytes": 54120,
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52920456014/artifacts/18311966442"
+  },
+  "actualFixtureEvidence": {
+    "observedMarkers": [
+      "PKG-03 ACTUAL BLOCKED FIXTURE GATE: pure historical runtime review anchors, exact list validation and forbidden-path refusal; no script copied or run, no real package."
+    ],
+    "exitCode": 0,
+    "syntheticOrStaticOnly": true,
+    "NoExecutableRun": true,
+    "NoRealCredentialAccess": true,
+    "NoRuntimeAction": true,
+    "NoProductionActivation": true,
+    "CopiedCount": 0,
+    "FinalCopyManifestReady": false,
+    "UserEntryPointsVerified": false,
+    "RealPackagePrepared": false,
+    "NoRuntimeScriptInvocation": true
+  },
+  "ordinaryCI": {
+    "total": 130,
+    "pass": 130,
+    "fail": 0,
+    "liveRcloneBuildAndRuntimeSkipped": true,
+    "noProhibitedRuntimeMarkers": true,
+    "finalExactHeadCIRequired": true
+  },
+  "blocker": "MNT-16 #125, MNT-19 #126, REST-05 #177 open; actual runtime entrypoints and minimal dependency closure not accepted.",
+  "scope": "Conditional data-only preparation, read-only tracked historical repository metadata or static document verification, no actual package copy, EXE, install/mount, real credentials, user data, network, release or production action. Issue stays OPEN."
+}

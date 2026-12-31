@@ -1,0 +1,54 @@
+{
+  "id": "PKG-04",
+  "issue": 206,
+  "pull_request": 364,
+  "status": "BLOCKED",
+  "fixture_status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/PKG-04.Tests.ps1",
+  "expected": "Generate selected tuned example mount profile using accepted schema and copy to package without secrets.",
+  "actual": "Actual Windows deterministic pure nonoperational profile placeholder/schema fixtures for Core and Plus, exact MNT-01 historical schema source verified, unsafe and custom-data callback inputs refused; no selected tuned values, no copied file.",
+  "runner": "GitHub-hosted Windows ordinary pull_request CI",
+  "tested_head": "a7221e6719dffcfca57fb4a046899642dc591fad",
+  "actual_checkout": "41f6c5efcabeee8a18acc8ec46115867c7c015e8",
+  "tested_tree": "1a30f2cd6da82eee63a8ece597a5924c3cbecedb",
+  "task_commit": "ed6046469ea17f95fb5ad61d62fc3421858351f2",
+  "tested_blob_shas": {
+    "scripts/components/pkg/PKG-04.ps1": "adb0908f0644cf3bfa45273550a7ebf100669181",
+    "tests/unit/PKG-04.Tests.ps1": "c818ec8e30a92085874ec0a2e3642f2d3ddc87ff",
+    "docs/PKG-04-example-draft.md": "36be4243b12c6d124e6230926d9ddc8c4b4a3e1f"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52920456014",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52920456014/job/163839021844",
+  "artifact": {
+    "id": 18311966442,
+    "digest": "sha256:d4089dabb74eb5fcc2ca3c89f34e16ec810f192cff1643c4007235ea24ece7a0",
+    "bytes": 54120,
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52920456014/artifacts/18311966442"
+  },
+  "actualFixtureEvidence": {
+    "observedMarkers": [
+      "PKG-04 ACTUAL BLOCKED FIXTURE GATE: deterministic placeholder schema; no selected tune, no file copied, no actual mount/package."
+    ],
+    "exitCode": 0,
+    "syntheticOrStaticOnly": true,
+    "NoExecutableRun": true,
+    "NoRealCredentialAccess": true,
+    "NoRuntimeAction": true,
+    "NoProductionActivation": true,
+    "PlaceholderSchemaVerified": true,
+    "TunedProfileSelected": false,
+    "MountReady": false,
+    "FileCopied": false,
+    "RealPackageVerified": false
+  },
+  "ordinaryCI": {
+    "total": 130,
+    "pass": 130,
+    "fail": 0,
+    "liveRcloneBuildAndRuntimeSkipped": true,
+    "noProhibitedRuntimeMarkers": true,
+    "finalExactHeadCIRequired": true
+  },
+  "blocker": "TUNE-07 #205 open. No actual tuned profile selection or package staging/copy.",
+  "scope": "Conditional data-only preparation, read-only tracked historical repository metadata or static document verification, no actual package copy, EXE, install/mount, real credentials, user data, network, release or production action. Issue stays OPEN."
+}

@@ -1,0 +1,68 @@
+{
+  "id": "PERF-11",
+  "issue": 191,
+  "pull_request": 366,
+  "status": "BLOCKED",
+  "fixture_status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/PERF-11.Tests.ps1",
+  "expected": "Measure actual mount cache logical vs allocated disk consumption on Windows NTFS, including sparse extents; separate metric from file logical size.",
+  "actual": "Actual owning hosted Windows local synthetic sparse file, native FileStandardInfo logical 8,388,608 bytes vs allocation 65,536 bytes, FSCTL_QUERY_ALLOCATED_RANGES total 65,536 bytes (one range); wrong identity/hardlink refused, exact known file bytes and protected sentinel unchanged. No mount or real cache measurement.",
+  "runner": "GitHub-hosted Windows ordinary pull_request CI",
+  "tested_head": "9d6fbd7bb08f7ce4b01957aa083bbd6f529fada6",
+  "actual_checkout": "97ae6f7012e73976fcd9e178ba0a6d61099bb7c2",
+  "tested_tree": "5216ba6489b38bef6cf912b47bd1f74dc47d45b9",
+  "task_commit": "9d6fbd7bb08f7ce4b01957aa083bbd6f529fada6",
+  "tested_blob_shas": {
+    "tests/performance/cases/PERF-11.ps1": "35a889058195a099bb7c70e21932acdf505d3b23",
+    "tests/unit/PERF-11.Tests.ps1": "b70a7333992c5c45fa0b681355a539f73113a29d",
+    "docs/PERF-11-local-sparse-allocation.md": "9ea221501c165d313daa2a103e472dd1669e29e4"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52926280161",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52926280161/job/163858055645",
+  "artifact": {
+    "id": 18313757694,
+    "digest": "sha256:57ffa6cbbb447acf46357af2238010510515d3c2d1b9fd156fa05f29233a37d9",
+    "bytes": 57647,
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52926280161/artifacts/18313757694"
+  },
+  "actualFixtureEvidence": {
+    "observedMarkers": [
+      "PERF-11 ACTUAL LOCAL FIXTURE GATE: {\"Id\":\"PERF-11\",\"Status\":\"BLOCKED\",\"FixtureGateTestStatus\":\"PASS\",\"LocalFixtureMeasured\":true,\"LogicalBytes\":8388608,\"AllocatedBytes\":65536,\"AllocatedRangeBytes\":65536,\"AllocatedRangeCount\":1,\"Method\":\"GetFileInformationByHandleEx(FileStandardInfo) with FSCTL_QUERY_ALLOCATED_RANGES\",\"SparseAttributeObserved\":true,\"WrongIdentityRefused\":true,\"HardlinkRefused\":true,\"SourceUnchanged\":true,\"ProtectedSentinelUnchanged\":true,\"ActualCacheMeasured\":false,\"ActualRuntimeVerified\":false,\"NoRcloneExecutableRun\":true,\"NoRealCacheScan\":true,\"NoMount\":true,\"NoNetwork\":true}"
+    ],
+    "exitCode": 0,
+    "syntheticOrStaticOnly": true,
+    "NoProductionActivation": true,
+    "NoRealCredentialAccess": true,
+    "NoActualRcloneExecutableRun": true,
+    "Id": "PERF-11",
+    "Status": "BLOCKED",
+    "FixtureGateTestStatus": "PASS",
+    "LocalFixtureMeasured": true,
+    "LogicalBytes": 8388608,
+    "AllocatedBytes": 65536,
+    "AllocatedRangeBytes": 65536,
+    "AllocatedRangeCount": 1,
+    "Method": "GetFileInformationByHandleEx(FileStandardInfo) with FSCTL_QUERY_ALLOCATED_RANGES",
+    "SparseAttributeObserved": true,
+    "WrongIdentityRefused": true,
+    "HardlinkRefused": true,
+    "SourceUnchanged": true,
+    "ProtectedSentinelUnchanged": true,
+    "ActualCacheMeasured": false,
+    "ActualRuntimeVerified": false,
+    "NoRcloneExecutableRun": true,
+    "NoRealCacheScan": true,
+    "NoMount": true,
+    "NoNetwork": true
+  },
+  "ordinaryCI": {
+    "total": 138,
+    "pass": 138,
+    "fail": 0,
+    "liveRcloneBuildAndRuntimeSkipped": true,
+    "noProhibitedRuntimeMarkers": true,
+    "finalExactHeadCIRequired": true
+  },
+  "blocker": "MNT-16 #125 open, no real mount/cache and actual workload; this numeric observation is only controlled local synthetic file, not Rclone cache capacity/performance.",
+  "scope": "Only private owned synthetic local functionality or static tracked nonsecret documentation verification. No actual user config/cache/account/credential, real package/update, Rclone EXE, installer/mount, restore, live benchmark, Drive, release or production. Issue stays OPEN."
+}

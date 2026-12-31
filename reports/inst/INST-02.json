@@ -1,0 +1,71 @@
+{
+  "id": "INST-02",
+  "issue": 226,
+  "pull_request": 366,
+  "status": "BLOCKED",
+  "fixture_status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/INST-02.Tests.ps1",
+  "expected": "Verify actual approved update package checksum/signature status against trusted expected source and all files, refuse mismatch before update.",
+  "actual": "Actual owned synthetic package fixture native bounded verification of two known benign file hashes and independent canonical checksum manifest; wrong expected pin, wrong/self-issued content, malformed/missing/extra/hardlink refused; mismatch payload and prior clean fixture preserved, no signature claim.",
+  "runner": "GitHub-hosted Windows ordinary pull_request CI",
+  "tested_head": "9d6fbd7bb08f7ce4b01957aa083bbd6f529fada6",
+  "actual_checkout": "97ae6f7012e73976fcd9e178ba0a6d61099bb7c2",
+  "tested_tree": "5216ba6489b38bef6cf912b47bd1f74dc47d45b9",
+  "task_commit": "9533a4b7fa8eec9a7944d77180a014571be98745",
+  "tested_blob_shas": {
+    "scripts/components/inst/INST-02.ps1": "e33e47b8dbba1d42cd544224651b0de5e6a37f5b",
+    "tests/unit/INST-02.Tests.ps1": "aebf2a5bab819ddf6ff8c653569ab82751bd8d36",
+    "docs/INST-02-synthetic-checksum.md": "407ebe65adff085b179b7c0e3eb1fb5b7ccb8fe6"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52926280161",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52926280161/job/163858055645",
+  "artifact": {
+    "id": 18313757694,
+    "digest": "sha256:57ffa6cbbb447acf46357af2238010510515d3c2d1b9fd156fa05f29233a37d9",
+    "bytes": 57647,
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52926280161/artifacts/18313757694"
+  },
+  "actualFixtureEvidence": {
+    "observedMarkers": [
+      "INST-02 ACTUAL BLOCKED FIXTURE GATE {\"Id\":\"INST-02\",\"Status\":\"BLOCKED\",\"FixtureGateTestStatus\":\"PASS\",\"ActualAcceptance\":\"BLOCKED\",\"LocalFixtureChecksumVerified\":true,\"ManifestSha256\":\"5bf6d605679f7c6120589907572545b7771cf76585b311695d61e92eda60a724\",\"VerifiedFileCount\":2,\"HistoricalFixturePinsVerified\":true,\"WrongExpectedPinRefused\":true,\"WrongContentRefused\":true,\"SelfIssuedManifestRefused\":true,\"MalformedManifestRefused\":true,\"MissingOrExtraRefused\":true,\"UnsafeHardlinkRefused\":true,\"MismatchPayloadPreserved\":true,\"PriorCleanFixturePreserved\":true,\"ProtectedSentinelUnchanged\":true,\"SignatureStatus\":\"NotVerified\",\"RealPackageVerified\":false,\"UpdateAuthorized\":false,\"UpdateExecuted\":false,\"NoExecutableRun\":true,\"NoRelease\":true}"
+    ],
+    "exitCode": 0,
+    "syntheticOrStaticOnly": true,
+    "NoProductionActivation": true,
+    "NoRealCredentialAccess": true,
+    "NoActualRcloneExecutableRun": true,
+    "Id": "INST-02",
+    "Status": "BLOCKED",
+    "FixtureGateTestStatus": "PASS",
+    "ActualAcceptance": "BLOCKED",
+    "LocalFixtureChecksumVerified": true,
+    "ManifestSha256": "5bf6d605679f7c6120589907572545b7771cf76585b311695d61e92eda60a724",
+    "VerifiedFileCount": 2,
+    "HistoricalFixturePinsVerified": true,
+    "WrongExpectedPinRefused": true,
+    "WrongContentRefused": true,
+    "SelfIssuedManifestRefused": true,
+    "MalformedManifestRefused": true,
+    "MissingOrExtraRefused": true,
+    "UnsafeHardlinkRefused": true,
+    "MismatchPayloadPreserved": true,
+    "PriorCleanFixturePreserved": true,
+    "ProtectedSentinelUnchanged": true,
+    "SignatureStatus": "NotVerified",
+    "RealPackageVerified": false,
+    "UpdateAuthorized": false,
+    "UpdateExecuted": false,
+    "NoExecutableRun": true,
+    "NoRelease": true
+  },
+  "ordinaryCI": {
+    "total": 138,
+    "pass": 138,
+    "fail": 0,
+    "liveRcloneBuildAndRuntimeSkipped": true,
+    "noProhibitedRuntimeMarkers": true,
+    "finalExactHeadCIRequired": true
+  },
+  "blocker": "INST-01 #224 open. No actual approved release or artifact/signature; update never authorized/executed.",
+  "scope": "Only private owned synthetic local functionality or static tracked nonsecret documentation verification. No actual user config/cache/account/credential, real package/update, Rclone EXE, installer/mount, restore, live benchmark, Drive, release or production. Issue stays OPEN."
+}

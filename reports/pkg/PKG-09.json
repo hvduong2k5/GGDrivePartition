@@ -1,0 +1,67 @@
+{
+  "id": "PKG-09",
+  "issue": 215,
+  "pull_request": 363,
+  "status": "BLOCKED",
+  "fixture_status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/PKG-09.Tests.ps1",
+  "expected": "Generate and verify relative checksum manifest for accepted real package.",
+  "actual": "Actual Windows clean known synthetic stage only: two relative filenames canonical LF checksum, independently verified COM09, no overwrite and deterministic, unclean/refusal fixtures; ETS callbacks not invoked.",
+  "runner": "GitHub-hosted Windows ordinary pull_request CI",
+  "tested_head": "ed462e7b6c30cb91762d0302b35d1d71185852fc",
+  "actual_checkout": "6c0c51deb861a4938033b25b0ad14011101a3bae",
+  "tested_tree": "d4560ccfdd5eba2b0748d8057821b4a84d6908e9",
+  "task_commit": "6c9b958e003f3cfdaf33eee1e10b112441b840f9",
+  "tested_blob_shas": {
+    "scripts/components/pkg/PKG-09.ps1": "083a7a00bade1a01d077b61d763e4fc6cd9e07d3",
+    "tests/unit/PKG-09.Tests.ps1": "2071e9e5eac4c8ff156de68402cc38444d52e4b7",
+    "docs/PKG-09-synthetic-blocked.md": "4d2714023bf9779ad5e32cee4e449cd5aecb92cb"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52918318242",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52918318242/job/163832122171",
+  "artifact": {
+    "id": 18310434537,
+    "digest": "sha256:a9469c849b87ae6a97f50034d0ea5c788d48ce80a5d00f34fd37dc233455b03f",
+    "bytes": 52495,
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52918318242/artifacts/18310434537"
+  },
+  "actualFixtureEvidence": {
+    "observedMarkers": [
+      "PKG-09 ACTUAL BLOCKED FIXTURE GATE {\"Id\":\"PKG-09\",\"Status\":\"BLOCKED\",\"FixtureGateTestStatus\":\"PASS\",\"PackageAcceptance\":\"BLOCKED\",\"FileCount\":2,\"ManifestSha256\":\"5bf6d605679f7c6120589907572545b7771cf76585b311695d61e92eda60a724\",\"ExactRelativeSortedMap\":true,\"OrdinalAliasesAndNonbuiltinMapsRefused\":true,\"EtsCallbacksNotInvoked\":true,\"CanonicalLF\":true,\"PerFileCOM09Verified\":true,\"ManifestReadbackVerified\":true,\"NoOverwrite\":true,\"Deterministic\":true,\"UncleanFixturesRefused\":true,\"ProtectedSentinelUnchanged\":true,\"RealPackageScanned\":false,\"NoExecutableRun\":true,\"NoRelease\":true}"
+    ],
+    "exitCode": 0,
+    "syntheticOnly": true,
+    "NoRealCredentialAccess": true,
+    "NoRealPackage": true,
+    "NoProductionActivation": true,
+    "Id": "PKG-09",
+    "Status": "BLOCKED",
+    "FixtureGateTestStatus": "PASS",
+    "PackageAcceptance": "BLOCKED",
+    "FileCount": 2,
+    "ManifestSha256": "5bf6d605679f7c6120589907572545b7771cf76585b311695d61e92eda60a724",
+    "ExactRelativeSortedMap": true,
+    "OrdinalAliasesAndNonbuiltinMapsRefused": true,
+    "EtsCallbacksNotInvoked": true,
+    "CanonicalLF": true,
+    "PerFileCOM09Verified": true,
+    "ManifestReadbackVerified": true,
+    "NoOverwrite": true,
+    "Deterministic": true,
+    "UncleanFixturesRefused": true,
+    "ProtectedSentinelUnchanged": true,
+    "RealPackageScanned": false,
+    "NoExecutableRun": true,
+    "NoRelease": true
+  },
+  "ordinaryCI": {
+    "total": 126,
+    "pass": 126,
+    "fail": 0,
+    "liveRcloneBuildAndRuntimeSkipped": true,
+    "noProhibitedRuntimeMarkers": true,
+    "finalExactHeadCIRequired": true
+  },
+  "blocker": "PKG-08 #213 open; no accepted actual real package input or full real package checksum.",
+  "scope": "Only bounded owned known synthetic fixture and pure data-only clean-install plan; no actual package/artifact/archive retrieval, untrusted archive extraction, Rclone EXE, installer, user config/cache/credential, real data, Drive, mount, release or production. Issue stays OPEN."
+}

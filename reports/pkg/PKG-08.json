@@ -1,0 +1,105 @@
+{
+  "id": "PKG-08",
+  "issue": 213,
+  "pull_request": 363,
+  "status": "BLOCKED",
+  "fixture_status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/PKG-08.Tests.ps1",
+  "expected": "Reject secret-bearing or unsafe package content from actual reviewed package, after required packaging/auth dependencies. Synthetic known-stage fixture only currently.",
+  "actual": "Actual Windows private synthetic stage: exact known clean files, known synthetic canary detection, unknown content/name and forbidden config/cache/log name refusal, hardlink/junction refusal, ordinal alias rejection and protected sentinel unchanged.",
+  "runner": "GitHub-hosted Windows ordinary pull_request CI",
+  "tested_head": "ed462e7b6c30cb91762d0302b35d1d71185852fc",
+  "actual_checkout": "6c0c51deb861a4938033b25b0ad14011101a3bae",
+  "tested_tree": "d4560ccfdd5eba2b0748d8057821b4a84d6908e9",
+  "task_commit": "efc9269c6f13c87c47fda568f9d683ea074bfa62",
+  "tested_blob_shas": {
+    "scripts/components/pkg/PKG-08.ps1": "b5215b1a45341a568fa660a16074149bb0ef5fda",
+    "tests/unit/PKG-08.Tests.ps1": "db3d3063bf3767b9d121dc2d2a5d52c7789ad331",
+    "docs/PKG-08-synthetic-blocked.md": "2c16532e5aca171419b2e3806178c25e6279d808"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52918318242",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52918318242/job/163832122171",
+  "artifact": {
+    "id": 18310434537,
+    "digest": "sha256:a9469c849b87ae6a97f50034d0ea5c788d48ce80a5d00f34fd37dc233455b03f",
+    "bytes": 52495,
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52918318242/artifacts/18310434537"
+  },
+  "actualFixtureEvidence": {
+    "observedMarkers": [
+      "PKG-08 ACTUAL BLOCKED FIXTURE GATE {\"Id\":\"PKG-08\",\"Status\":\"BLOCKED\",\"FixtureGateTestStatus\":\"PASS\",\"PackageAcceptance\":\"BLOCKED\",\"Cases\":[{\"Scenario\":\"clean\",\"FixtureScanStatus\":\"PASS\",\"ContentReads\":2,\"Reason\":\"KnownSyntheticContentOnly\"},{\"Scenario\":\"canary\",\"FixtureScanStatus\":\"FAIL\",\"ContentReads\":1,\"Reason\":\"SyntheticCanaryDetected\"},{\"Scenario\":\"unknown-content\",\"FixtureScanStatus\":\"BLOCKED\",\"ContentReads\":1,\"Reason\":\"UnrecognizedSyntheticContent\"},{\"Scenario\":\"forbidden-config\",\"FixtureScanStatus\":\"FAIL\",\"ContentReads\":0,\"Reason\":\"ForbiddenSyntheticName\"},{\"Scenario\":\"forbidden-cache\",\"FixtureScanStatus\":\"FAIL\",\"ContentReads\":0,\"Reason\":\"ForbiddenSyntheticName\"},{\"Scenario\":\"forbidden-log\",\"FixtureScanStatus\":\"FAIL\",\"ContentReads\":0,\"Reason\":\"ForbiddenSyntheticName\"},{\"Scenario\":\"unknown-name\",\"FixtureScanStatus\":\"BLOCKED\",\"ContentReads\":0,\"Reason\":\"UnknownOrIncompleteSyntheticShape\"}],\"HardlinkRefused\":true,\"JunctionRefused\":true,\"FixtureLinksRemovedOnly\":true,\"OrdinalNameAliasesRefused\":true,\"ProtectedSentinelUnchanged\":true,\"RealPackageScanned\":false,\"NoSecretOutput\":true,\"NoExecutableRun\":true,\"NoRelease\":true}"
+    ],
+    "exitCode": 0,
+    "syntheticOnly": true,
+    "NoRealCredentialAccess": true,
+    "NoRealPackage": true,
+    "NoProductionActivation": true,
+    "Id": "PKG-08",
+    "Status": "BLOCKED",
+    "FixtureGateTestStatus": "PASS",
+    "PackageAcceptance": "BLOCKED",
+    "Cases": [
+      {
+        "Scenario": "clean",
+        "FixtureScanStatus": "PASS",
+        "ContentReads": 2,
+        "Reason": "KnownSyntheticContentOnly"
+      },
+      {
+        "Scenario": "canary",
+        "FixtureScanStatus": "FAIL",
+        "ContentReads": 1,
+        "Reason": "SyntheticCanaryDetected"
+      },
+      {
+        "Scenario": "unknown-content",
+        "FixtureScanStatus": "BLOCKED",
+        "ContentReads": 1,
+        "Reason": "UnrecognizedSyntheticContent"
+      },
+      {
+        "Scenario": "forbidden-config",
+        "FixtureScanStatus": "FAIL",
+        "ContentReads": 0,
+        "Reason": "ForbiddenSyntheticName"
+      },
+      {
+        "Scenario": "forbidden-cache",
+        "FixtureScanStatus": "FAIL",
+        "ContentReads": 0,
+        "Reason": "ForbiddenSyntheticName"
+      },
+      {
+        "Scenario": "forbidden-log",
+        "FixtureScanStatus": "FAIL",
+        "ContentReads": 0,
+        "Reason": "ForbiddenSyntheticName"
+      },
+      {
+        "Scenario": "unknown-name",
+        "FixtureScanStatus": "BLOCKED",
+        "ContentReads": 0,
+        "Reason": "UnknownOrIncompleteSyntheticShape"
+      }
+    ],
+    "HardlinkRefused": true,
+    "JunctionRefused": true,
+    "FixtureLinksRemovedOnly": true,
+    "OrdinalNameAliasesRefused": true,
+    "ProtectedSentinelUnchanged": true,
+    "RealPackageScanned": false,
+    "NoSecretOutput": true,
+    "NoExecutableRun": true,
+    "NoRelease": true
+  },
+  "ordinaryCI": {
+    "total": 126,
+    "pass": 126,
+    "fail": 0,
+    "liveRcloneBuildAndRuntimeSkipped": true,
+    "noProhibitedRuntimeMarkers": true,
+    "finalExactHeadCIRequired": true
+  },
+  "blocker": "Required actual package contents and AUTH-07/package dependencies remain open; no real package or credential scan performed.",
+  "scope": "Only bounded owned known synthetic fixture and pure data-only clean-install plan; no actual package/artifact/archive retrieval, untrusted archive extraction, Rclone EXE, installer, user config/cache/credential, real data, Drive, mount, release or production. Issue stays OPEN."
+}

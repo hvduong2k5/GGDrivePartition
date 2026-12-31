@@ -1,0 +1,62 @@
+{
+  "id": "PKG-11",
+  "issue": 219,
+  "pull_request": 363,
+  "status": "BLOCKED",
+  "fixture_status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/PKG-11.Tests.ps1",
+  "expected": "Verify actual clean Windows installation from accepted release ZIP, separate WinFsp, no Git/Go dependency, synthetic mount/read/write under approval.",
+  "actual": "Actual ordinary Windows pure data-only Core/Plus layout and synthetic expected/observed metadata comparison; invalid path/member/profile/hash, alias/custom-map/getter refusal. No actual ZIP verification, extraction, install or runtime.",
+  "runner": "GitHub-hosted Windows ordinary pull_request CI",
+  "tested_head": "ed462e7b6c30cb91762d0302b35d1d71185852fc",
+  "actual_checkout": "6c0c51deb861a4938033b25b0ad14011101a3bae",
+  "tested_tree": "d4560ccfdd5eba2b0748d8057821b4a84d6908e9",
+  "task_commit": "ed462e7b6c30cb91762d0302b35d1d71185852fc",
+  "tested_blob_shas": {
+    "scripts/components/pkg/PKG-11.ps1": "5335d967ae8e240af96df8d1af3c0900cf5a89ed",
+    "tests/unit/PKG-11.Tests.ps1": "2b9a1a854089030081786ffe7f87956b02b61bd4",
+    "docs/PKG-11-clean-install-preflight.md": "33c5e86d272c8b2bbbe44fce3f30330a0e367ce8"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52918318242",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52918318242/job/163832122171",
+  "artifact": {
+    "id": 18310434537,
+    "digest": "sha256:a9469c849b87ae6a97f50034d0ea5c788d48ce80a5d00f34fd37dc233455b03f",
+    "bytes": 52495,
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52918318242/artifacts/18310434537"
+  },
+  "actualFixtureEvidence": {
+    "observedMarkers": [
+      "ACTUAL PKG-11 OFFLINE PREFLIGHT: core/plus synthetic layout and expected/observed metadata agreement, invalid profile/path/member/hash and getter/custom-map/alias rejection. No actual ZIP, mount, Git/Go independence, WinFsp installation, OAuth or Drive read/write proof. Runtime acceptance BLOCKED."
+    ],
+    "exitCode": 0,
+    "syntheticOnly": true,
+    "NoRealCredentialAccess": true,
+    "NoRealPackage": true,
+    "NoProductionActivation": true,
+    "Status": "BLOCKED",
+    "FixtureGateTestStatus": "PASS",
+    "PackageAcceptance": "BLOCKED",
+    "NoExecutableRun": true,
+    "NoFileAccess": true,
+    "NoInstall": true,
+    "ActualZipVerified": false,
+    "ActualMountXVerified": false,
+    "ActualSyntheticReadWriteVerified": false,
+    "ActualCleanInstallNoGitGoVerified": false,
+    "LocalAliasSavedVerified": false,
+    "RealDriveReadVerified": false,
+    "RealDriveWriteVerified": false,
+    "SecurityClearanceVerified": false
+  },
+  "ordinaryCI": {
+    "total": 126,
+    "pass": 126,
+    "fail": 0,
+    "liveRcloneBuildAndRuntimeSkipped": true,
+    "noProhibitedRuntimeMarkers": true,
+    "finalExactHeadCIRequired": true
+  },
+  "blocker": "PKG-10 #217 open. No actual release ZIP, security clearance, newly verified WinFsp, clean environment or mount/read/write test.",
+  "scope": "Only bounded owned known synthetic fixture and pure data-only clean-install plan; no actual package/artifact/archive retrieval, untrusted archive extraction, Rclone EXE, installer, user config/cache/credential, real data, Drive, mount, release or production. Issue stays OPEN."
+}

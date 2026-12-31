@@ -1,0 +1,71 @@
+{
+  "id": "PKG-10",
+  "issue": 217,
+  "pull_request": 363,
+  "status": "BLOCKED",
+  "fixture_status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/PKG-10.Tests.ps1",
+  "expected": "Create and verify Win64 release ZIP from accepted package without replacing existing output.",
+  "actual": "Actual Windows known own synthetic 546-byte ZIP only, three fixed safe members; exact member names and content hashes verified on separate fresh temp roundtrip; independently deterministic; untrusted/altered ZIP and traversal refused; no real EXE or package.",
+  "runner": "GitHub-hosted Windows ordinary pull_request CI",
+  "tested_head": "ed462e7b6c30cb91762d0302b35d1d71185852fc",
+  "actual_checkout": "6c0c51deb861a4938033b25b0ad14011101a3bae",
+  "tested_tree": "d4560ccfdd5eba2b0748d8057821b4a84d6908e9",
+  "task_commit": "fc6231753c566d30c3479924bd9b2031d6ff6373",
+  "tested_blob_shas": {
+    "scripts/components/pkg/PKG-10.ps1": "fb4ed2c04669084f8d2bdf103c5e17368e3a51d0",
+    "tests/unit/PKG-10.Tests.ps1": "b9ec5401aac864c176e223c84728076b43d545cb",
+    "docs/PKG-10-synthetic-blocked.md": "1eac0bde88419c0849d6141c6e10e0ab397b8c13"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52918318242",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52918318242/job/163832122171",
+  "artifact": {
+    "id": 18310434537,
+    "digest": "sha256:a9469c849b87ae6a97f50034d0ea5c788d48ce80a5d00f34fd37dc233455b03f",
+    "bytes": 52495,
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52918318242/artifacts/18310434537"
+  },
+  "actualFixtureEvidence": {
+    "observedMarkers": [
+      "PKG-10 ACTUAL BLOCKED FIXTURE GATE {\"Id\":\"PKG-10\",\"Status\":\"BLOCKED\",\"FixtureGateTestStatus\":\"PASS\",\"PackageAcceptance\":\"BLOCKED\",\"OwnZipSha256\":\"94e6dbdf1cbe091c862a0a0417b9e5d9d35d1587a0a8433a72db3200bea7e13c\",\"OwnZipBytes\":546,\"MemberCount\":3,\"ExactMemberList\":true,\"AllMemberHashesVerified\":true,\"ExtractedToFreshFixture\":true,\"SourceUnchanged\":true,\"Deterministic\":true,\"NoOverwrite\":true,\"MissingChecksumRefused\":true,\"TamperedChecksumRefused\":true,\"TraversalRefused\":true,\"OrdinalAliasesAndNonbuiltinMapsRefused\":true,\"EtsCallbacksNotInvoked\":true,\"NonOwnZipRefused\":true,\"ProtectedSentinelUnchanged\":true,\"RealPackageCreated\":false,\"NoExecutableRun\":true,\"NoRelease\":true}"
+    ],
+    "exitCode": 0,
+    "syntheticOnly": true,
+    "NoRealCredentialAccess": true,
+    "NoRealPackage": true,
+    "NoProductionActivation": true,
+    "Id": "PKG-10",
+    "Status": "BLOCKED",
+    "FixtureGateTestStatus": "PASS",
+    "PackageAcceptance": "BLOCKED",
+    "OwnZipSha256": "94e6dbdf1cbe091c862a0a0417b9e5d9d35d1587a0a8433a72db3200bea7e13c",
+    "OwnZipBytes": 546,
+    "MemberCount": 3,
+    "ExactMemberList": true,
+    "AllMemberHashesVerified": true,
+    "ExtractedToFreshFixture": true,
+    "SourceUnchanged": true,
+    "Deterministic": true,
+    "NoOverwrite": true,
+    "MissingChecksumRefused": true,
+    "TamperedChecksumRefused": true,
+    "TraversalRefused": true,
+    "OrdinalAliasesAndNonbuiltinMapsRefused": true,
+    "EtsCallbacksNotInvoked": true,
+    "NonOwnZipRefused": true,
+    "ProtectedSentinelUnchanged": true,
+    "RealPackageCreated": false,
+    "NoExecutableRun": true,
+    "NoRelease": true
+  },
+  "ordinaryCI": {
+    "total": 126,
+    "pass": 126,
+    "fail": 0,
+    "liveRcloneBuildAndRuntimeSkipped": true,
+    "noProhibitedRuntimeMarkers": true,
+    "finalExactHeadCIRequired": true
+  },
+  "blocker": "PKG-09 #215 open; no genuine release candidate ZIP or approved release.",
+  "scope": "Only bounded owned known synthetic fixture and pure data-only clean-install plan; no actual package/artifact/archive retrieval, untrusted archive extraction, Rclone EXE, installer, user config/cache/credential, real data, Drive, mount, release or production. Issue stays OPEN."
+}

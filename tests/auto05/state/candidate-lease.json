@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "releaseKey": "aa623c6560bf0b571fe9c63d668c5fa157530b792d0cad72d4347caab188532c",
+  "tag": "v0.0.1",
+  "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "profile": "core",
+  "patchDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "ownerRunId": "52901460950",
+  "ownerAttempt": "1",
+  "runnerInstanceId": "74b74f030e72463c874351934ab880fb",
+  "ownerPid": 7416,
+  "ownerStartedAtUtc": "2026-12-31T04:28:26.4907083Z",
+  "leaseId": "571a8495d8f34244a5149cbe8ade740f",
+  "generation": 1,
+  "acquiredAtUtc": "2026-12-31T04:28:46.0050109Z",
+  "expiresAtUtc": "2026-12-31T04:58:46.0050109Z",
+  "ttlSeconds": 1800
+}

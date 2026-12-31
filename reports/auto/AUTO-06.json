@@ -1,0 +1,46 @@
+{
+  "id": "AUTO-06",
+  "issue": 257,
+  "pull_request": 359,
+  "status": "BLOCKED",
+  "fixture_status": "PASS",
+  "command": "pwsh -NoProfile -NonInteractive -File tests/unit/AUTO-06.Tests.ps1",
+  "runner": "GitHub-hosted Windows ordinary pull_request CI",
+  "tested_head": "66a933ab1a239da87a2845676fe33b2b3fdfd549",
+  "task_commit": "66a933ab1a239da87a2845676fe33b2b3fdfd549",
+  "tested_blob_shas": {
+    "scripts/components/auto/AUTO-06.ps1": "3e513fd6fe3b505fe660c23bf0b96774409a7411",
+    "tests/unit/AUTO-06.Tests.ps1": "d33b1e5dfc23d2f4efb7dd49948bee9ff56f89f1",
+    "docs/AUTO-06-candidate-state.md": "9413b387054e4fd65bcc31f5cb1922ad221c09d3"
+  },
+  "run_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52910098864",
+  "job_url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52910098864/job/163805228014",
+  "artifact": {
+    "id": 18306758036,
+    "digest": "sha256:c1af321766ec9e40caa527997f3dae4e7a2f6016167500c2f8fe8a2bf2ca65f6",
+    "bytes": 47713,
+    "url": "https://github.com/hvduong2k5/GGDrivePartition/actions/runs/52910098864/artifacts/18306758036"
+  },
+  "ordinaryCI": {
+    "total": 114,
+    "pass": 114,
+    "fail": 0,
+    "liveRcloneBuildAndRuntimeSkipped": true,
+    "noProhibitedRuntimeMarkers": true,
+    "finalExactHeadCIRequired": true
+  },
+  "expected": "Real local Windows synthetic Pending→FAIL/BLOCKED, strict invalid transitions and lock/path/hash safeguards; no persisted candidate PASS without actual accepted mandatory release gate.",
+  "actual": "Actual local fixture marker confirms PendingToFAIL and PendingToBLOCKED, fake PASS refused, terminal immutable, lock contention and unsafe path/hardlink refused; no production state. Full issue remains blocked because #243 UPD-20 is not accepted.",
+  "actualVerifiedMetadata": {
+    "FixtureOnly": true,
+    "PendingToFAIL": true,
+    "PendingToBLOCKED": true,
+    "fakePASSRejected": true,
+    "terminalImmutable": true,
+    "lockContentionRejected": true,
+    "invalidPathAndHardlinksRejected": true,
+    "productionState": false
+  },
+  "blocker": "#243 UPD-20 mandatory per-ID release gate is open/not accepted. Candidate PASS intentionally unavailable; no fabricated successful gate.",
+  "scope": "Local disposable synthetic record/lock fixture only; no production state, upstream polling, release, build, Rclone execution, account/data, config or schedule. Issue stays open."
+}
